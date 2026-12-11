@@ -1,0 +1,151 @@
+---
+/** Галерея из публичной папки Google Drive: клиентская загрузка порциями (кнопка + IntersectionObserver). */
+interface Props { folderId: string; apiKey: string; pageSize: number; albums: boolean }
+const { folderId, apiKey, pageSize, albums } = Astro.props;
+---
+<div class="dg" data-drive-gallery data-folder={folderId} data-key={apiKey} data-page-size={pageSize} data-albums={albums ? '1' : '0'}>
+  <div class="dg__albums" role="group" aria-label="Альбомы" hidden></div>
+  <ul class="dg__grid" aria-label="Фотографии"></ul>
+  <div class="state state--error dg__error" role="alert" hidden>
+    Не удалось загрузить фото. <button type="button" class="dg__retry">Повторить</button>
+  </div>
+  <div class="state dg__empty" role="status" hidden>В этой папке пока нет фото.</div>
+  <p class="dg__status muted" role="status">Загрузка…</p>
+  <div class="dg__more" hidden>
+    <button type="button" class="dg__btn">Показать ещё</button>
+    <div class="dg__sentinel" aria-hidden="true"></div>
+  </div>
+  <noscript><p class="state">Для просмотра галереи нужен JavaScript.</p></noscript>
+</div>
+<script>
+  import { altFromName, fullFallbackUrl, fullUrl, listPage, thumbUrl, type DriveFile } from '../lib/drive';
+
+  const root = document.querySelector<HTMLElement>('[data-drive-gallery]');
+  if (root) {
+    const folder = root.dataset.folder!;
+    const key = root.dataset.key!;
+    const pageSize = Number(root.dataset.pageSize) || 60;
+    const grid = root.querySelector<HTMLUListElement>('.dg__grid')!;
+    const status = root.querySelector<HTMLElement>('.dg__status')!;
+    const more = root.querySelector<HTMLElement>('.dg__more')!;
+    const moreBtn = root.querySelector<HTMLButtonElement>('.dg__btn')!;
+    const sentinel = root.querySelector<HTMLElement>('.dg__sentinel')!;
+    const errBox = root.querySelector<HTMLElement>('.dg__error')!;
+    const emptyBox = root.querySelector<HTMLElement>('.dg__empty')!;
+    const albumsBox = root.querySelector<HTMLElement>('.dg__albums')!;
+    let current = folder;
+    let token: string | undefined;
+    let loading = false;
+    let count = 0;
+    let gen = 0;
+
+    const addFiles = (files: DriveFile[]) => {
+      const frag = document.createDocumentFragment();
+      for (const f of files) {
+        const li = document.createElement('li');
+        li.className = 'dg__item';
+        const a = document.createElement('a');
+        a.href = fullUrl(f.id);
+        a.dataset.lightboxItem = '';
+        a.dataset.fallback = fullFallbackUrl(f.id);
+        a.dataset.caption = altFromName(f.name);
+        a.setAttribute('aria-label', `Открыть: ${altFromName(f.name)}`);
+        const img = document.createElement('img');
+        img.src = thumbUrl(f.id, 600);
+        img.alt = altFromName(f.name);
+        img.loading = count < 4 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        a.append(img);
+        li.append(a);
+        frag.append(li);
+        count++;
+      }
+      grid.append(frag);
+    };
+
+    const load = async () => {
+      if (loading) return;
+      loading = true;
+      const g = gen;
+      errBox.hidden = true;
+      status.textContent = 'Загрузка…';
+      try {
+        const page = await listPage({ folderId: current, apiKey: key, pageSize, pageToken: token });
+        if (g !== gen) return;
+        addFiles(page.files);
+        token = page.nextPageToken;
+        more.hidden = !token;
+        emptyBox.hidden = count > 0;
+        status.textContent = count > 0 ? `Показано фото: ${count}` : '';
+      } catch {
+        if (g !== gen) return;
+        errBox.hidden = false;
+        status.textContent = '';
+      } finally {
+        if (g === gen) loading = false;
+      }
+    };
+
+    const reset = (id: string) => {
+      gen++;
+      loading = false;
+      current = id;
+      token = undefined;
+      count = 0;
+      grid.replaceChildren();
+      more.hidden = true;
+      emptyBox.hidden = true;
+      load();
+    };
+
+    moreBtn.addEventListener('click', load);
+    root.querySelector('.dg__retry')?.addEventListener('click', load);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && token) load(); }, { rootMargin: '600px' }).observe(sentinel);
+    }
+
+    const loadAlbums = async () => {
+      if (root.dataset.albums !== '1') return;
+      try {
+        const res = await listPage({ folderId: folder, apiKey: key, kind: 'folders', pageSize: 50 });
+        if (!res.files.length) return;
+        const mk = (label: string, id: string, pressed: boolean) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dg__chip';
+          b.textContent = label;
+          b.setAttribute('aria-pressed', String(pressed));
+          b.addEventListener('click', () => {
+            albumsBox.querySelectorAll('.dg__chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+            reset(id);
+          });
+          return b;
+        };
+        albumsBox.append(mk('Все работы', folder, true), ...res.files.map((f) => mk(f.name, f.id, false)));
+        albumsBox.hidden = false;
+      } catch { /* альбомы — необязательное улучшение */ }
+    };
+
+    load();
+    loadAlbums();
+  }
+</script>
+<style is:global>
+  .dg__albums { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+  .dg__chip, .dg__btn, .dg__retry {
+    min-height: var(--tap); padding: var(--space-2) var(--space-5); font: inherit; cursor: pointer;
+    background: transparent; color: var(--fg); border: var(--border-w) solid var(--border); border-radius: var(--radius-card);
+  }
+  .dg__chip:hover, .dg__btn:hover, .dg__retry:hover { border-color: var(--accent); }
+  .dg__chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  .dg__grid { list-style: none; margin: 0; padding: 0; columns: 1; column-gap: var(--gallery-gap); }
+  .dg__item { break-inside: avoid; margin-bottom: var(--gallery-gap); background: var(--surface); min-height: 8rem; }
+  .dg__item a { display: block; line-height: 0; cursor: zoom-in; }
+  .dg__item img { width: 100%; height: auto; }
+  .dg__item a:hover img { opacity: 0.9; }
+  .dg__more { text-align: center; margin-block: var(--space-6); }
+  .dg__status { text-align: center; }
+  @media (min-width: 40rem) { .dg__grid { columns: 2; } }
+  @media (min-width: 64rem) { .dg__grid { columns: 3; } }
+  @media (min-width: 100rem) { .dg__grid { columns: 4; } }
+</style>

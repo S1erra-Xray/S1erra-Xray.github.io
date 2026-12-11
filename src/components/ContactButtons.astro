@@ -1,0 +1,23 @@
+---
+import { contacts, contactHref, type ContactKey } from '../config/contacts';
+import Button from './Button.astro';
+import Badge from './Badge.astro';
+interface Props { keys?: ContactKey[]; variant?: 'primary' | 'secondary'; heading?: string }
+const { keys = ['telegram', 'whatsapp', 'email'], variant = 'primary', heading } = Astro.props;
+const label = (k: ContactKey) => contacts[k].label;
+---
+<div class="contacts">
+  {heading && <h2 id="contacts-title">{heading}</h2>}
+  <ul class="contacts__list" aria-label="Способы связи">
+    {keys.map((k) => (
+      <li><Button href={contactHref(k)} variant={variant} external={k !== 'email'}>{label(k)}</Button></li>
+    ))}
+  </ul>
+  {contacts.isPlaceholder && <p class="contacts__note"><Badge kind="placeholder" /> Контакты — заглушки в <code>src/config/contacts.ts</code></p>}
+</div>
+<style>
+  .contacts__list { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .contacts__list li { flex: 1 1 10rem; max-width: 16rem; }
+  .contacts__list :global(.btn) { width: 100%; }
+  .contacts__note { font-size: var(--text-xs); color: var(--muted); }
+</style>

@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import DevLayout from '../layouts/DevLayout.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import Badge from '../components/Badge.astro';
+import ContactButtons from '../components/ContactButtons.astro';
+import { contactHref } from '../config/contacts';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const stack = [
+  { group: 'Языки', items: ['Python', 'TypeScript', 'JavaScript', 'SQL'] },
+  { group: 'Фреймворки и библиотеки', items: ['PyQt6 / PySide6', 'Telethon', 'SQLAlchemy', 'Astro', 'React'] },
+  { group: 'Инструменты', items: ['Git', 'GitHub Actions', 'SQLite', 'pnpm'] },
+];
+---
+<DevLayout
+  title="S1erra Xray — разработчик"
+  description="Проекты, стек и контакты разработчика S1erra Xray: Python, TypeScript, десктоп- и веб-приложения."
+  ogImageAlt="S1erra Xray — разработчик"
+>
+  <section class="container hero">
+    <p class="eyebrow">$ whoami</p>
+    <h1>S1erra Xray — разработчик</h1>
+    <p>Python и TypeScript: десктопные приложения с GUI, парсеры, интеграции с Telegram, интерфейсы и прототипы.</p>
+    <p class="cta">
+      <Button href="#projects">Проекты</Button>
+      <Button href="https://github.com/S1erra-Xray" variant="secondary" external>GitHub</Button>
+      <Button href={contactHref('telegram')} variant="secondary" external>Telegram</Button>
+    </p>
+  </section>
+
+  <section id="projects" class="container section" aria-labelledby="projects-h">
+    <h2 id="projects-h">Проекты</h2>
+    {projects.length === 0
+      ? <div class="state" role="status">Проекты скоро появятся.</div>
+      : <div class="grid">
+          {projects.map((p) => (
+            <Card title={p.data.title} href={p.data.repo} external tags={p.data.stack}>
+              <p>{p.data.description}</p>
+              <p slot="footer" class="links">
+                {p.data.repo && <a class="over" href={p.data.repo} target="_blank" rel="noopener noreferrer">Код</a>}
+                {p.data.demo && <a class="over" href={p.data.demo} target="_blank" rel="noopener noreferrer">Демо</a>}
+              </p>
+            </Card>
+          ))}
+        </div>}
+  </section>
+
+  <section id="stack" class="container section" aria-labelledby="stack-h">
+    <h2 id="stack-h">Стек</h2>
+    <div class="stack">
+      {stack.map((g) => (
+        <div>
+          <h3>{g.group}</h3>
+          <ul class="tags">{g.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="about" class="container section" aria-labelledby="about-h">
+    <h2 id="about-h">Обо мне</h2>
+    <p><Badge kind="placeholder" /> Раздел заполняется владельцем сайта: здесь будет короткий рассказ об опыте и подходе к работе.</p>
+    <p>Открытые проекты — на <a href="https://github.com/S1erra-Xray" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  </section>
+
+  <section id="contacts" class="container section" aria-labelledby="contacts-h">
+    <h2 id="contacts-h">Контакты</h2>
+    <ContactButtons />
+  </section>
+</DevLayout>
+<style>
+  .hero { padding-block: var(--space-8) var(--space-6); }
+  .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .links { display: flex; gap: var(--space-4); margin: 0; position: relative; z-index: 1; }
+  .links a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-mono); font-size: var(--text-sm); }
+  .stack { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .tags li { font-family: var(--font-mono); font-size: var(--text-sm); border: var(--border-w) solid var(--border); border-radius: var(--radius-card); padding: 0.2rem 0.6rem; background: var(--surface); }
+  @media (min-width: 40rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

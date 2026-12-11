@@ -1,0 +1,7 @@
+{
+  "title": "pyqt-telegram-software",
+  "description": "Десктопное GUI-приложение для работы с Telegram на PyQt6/PySide6: Telethon-юзербот, локальная база данных на SQLAlchemy + SQLite.",
+  "stack": ["Python", "PyQt6", "PySide6", "Telethon", "SQLAlchemy", "SQLite"],
+  "repo": "https://github.com/S1erra-Xray/pyqt-telegram-software",
+  "order": 10
+}

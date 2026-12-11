@@ -1,0 +1,7 @@
+{
+  "title": "pyqt-google-parser",
+  "description": "Десктопное приложение на PyQt для парсинга поисковой выдачи Google.",
+  "stack": ["Python", "PyQt"],
+  "repo": "https://github.com/S1erra-Xray/pyqt-google-parser",
+  "order": 30
+}

@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import RentLayout from '../layouts/RentLayout.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import Badge from '../components/Badge.astro';
+import ContactButtons from '../components/ContactButtons.astro';
+import { contactHref } from '../config/contacts';
+
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const services = [
+  ['Размещение и оформление объявлений', 'Описание, структура удобств, порядок фото, правила проживания.'],
+  ['Ценообразование', 'Базовая цена, сезонность, выходные и события, минимальные сроки.'],
+  ['Общение с гостями', 'Ответы на запросы, подтверждение броней, вопросы по заселению и во время проживания.'],
+  ['Заселение и уборка', 'Встреча или самостоятельное заселение, график уборки, контроль состояния квартиры.'],
+  ['Отчётность', 'Календарь броней, доходы и расходы по объекту, понятный отчёт собственнику.'],
+];
+const platforms = [
+  ['Airbnb', 'Оформление объявления, календарь, переписка с гостями, отзывы.'],
+  ['Booking', 'Заведение и ведение объекта, тарифы и условия отмены, переписка.'],
+  ['Суточно', 'Размещение и поддержка актуальности объявления, обработка обращений.'],
+];
+const steps = [
+  ['Знакомство', 'Обсуждаем объект, цели и ожидания собственника.'],
+  ['Подготовка', 'Описание, фото-план, правила, цены, график уборки.'],
+  ['Запуск', 'Публикация на площадках и настройка календарей.'],
+  ['Ведение', 'Гости, заселения, уборка, цены — в рабочем режиме.'],
+  ['Отчёт', 'Регулярный отчёт и корректировка стратегии.'],
+];
+---
+<RentLayout
+  title="Управление посуточной арендой — S1erra Xray"
+  description="Управляю посуточной арендой: объявления на Airbnb, Booking и Суточно, ценообразование, гости, заселение и отчётность."
+  ogImageAlt="Управление посуточной арендой"
+>
+  <section class="container hero">
+    <h1>Управляю посуточной арендой: от объявления до отчёта</h1>
+    <p>Беру на себя рутину с гостями и площадками, чтобы собственник видел понятный результат.</p>
+    <p class="cta">
+      <Button href={contactHref('telegram')} external>Написать в Telegram</Button>
+      <Button href="#services" variant="secondary">Услуги</Button>
+    </p>
+    <ul class="trust" aria-label="Принципы работы">
+      <li>Прозрачная отчётность</li>
+      <li>Единая точка связи</li>
+      <li>Работа по договорённым правилам</li>
+    </ul>
+  </section>
+
+  <section id="services" class="container section" aria-labelledby="services-h">
+    <h2 id="services-h">Услуги</h2>
+    <div class="grid">
+      {services.map(([t, d]) => <Card title={t}><p>{d}</p></Card>)}
+    </div>
+  </section>
+
+  <section id="platforms" class="container section" aria-labelledby="platforms-h">
+    <h2 id="platforms-h">Площадки</h2>
+    <div class="grid">
+      {platforms.map(([t, d]) => <Card title={t}><p>{d}</p></Card>)}
+      <Card title="Авито / Островок" placeholder>
+        <p>Шаблон: здесь можно добавить другие площадки, с которыми вы работаете.</p>
+      </Card>
+    </div>
+  </section>
+
+  <section id="cases" class="container section" aria-labelledby="cases-h">
+    <h2 id="cases-h">Кейсы</h2>
+    <p class="muted">Ниже — демонстрационные примеры формата. Реальные цифры будут добавлены после согласования с собственниками.</p>
+    <div class="grid">
+      {cases.map((c) => (
+        <Card title={c.data.title} placeholder={c.data.placeholder}>
+          <p>{c.data.summary}</p>
+          <p><strong>{c.data.platform}</strong> · {c.data.period}</p>
+          <dl class="metrics" slot="footer">
+            {c.data.metrics.map((m) => (
+              <div>
+                <dt>{m.label}</dt>
+                <dd>{m.before} → {m.after} {c.data.placeholder && <Badge kind="example" />}</dd>
+              </div>
+            ))}
+          </dl>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  <section id="process" class="container section" aria-labelledby="process-h">
+    <h2 id="process-h">Как я работаю</h2>
+    <ol class="steps">
+      {steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+    </ol>
+  </section>
+
+  <section id="contacts" class="container section" aria-labelledby="contacts-h">
+    <h2 id="contacts-h">Контакты</h2>
+    <ContactButtons />
+    <p class="muted"><Badge kind="placeholder" /> Срок ответа будет указан владельцем сайта.</p>
+  </section>
+</RentLayout>
+<style>
+  .hero { padding-block: var(--space-8) var(--space-6); }
+  .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .trust { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .trust li { padding: var(--space-2) var(--space-4); border: var(--border-w) solid var(--border); border-radius: 999px; background: var(--surface); font-size: var(--text-sm); }
+  .metrics { margin: 0; display: grid; gap: var(--space-3); }
+  .metrics dt { font-size: var(--text-sm); color: var(--muted); }
+  .metrics dd { margin: 0; font-size: var(--text-xl); font-weight: 700; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); counter-reset: step; }
+  .steps li { counter-increment: step; position: relative; padding: var(--space-4) var(--space-4) var(--space-4) 4rem; border: var(--border-w) solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+  .steps li::before { content: counter(step); position: absolute; left: var(--space-4); top: var(--space-4); width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-weight: 700; }
+  .steps h3 { margin: 0 0 var(--space-1); font-size: var(--text-lg); }
+  .steps p { margin: 0; color: var(--muted); }
+  @media (min-width: 64rem) { .steps { grid-template-columns: repeat(5, 1fr); } }
+</style>

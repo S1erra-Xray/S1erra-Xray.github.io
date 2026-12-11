@@ -1,0 +1,11 @@
+---
+import BaseLayout, { type Props as BaseProps } from './BaseLayout.astro';
+type Props = Omit<BaseProps, 'section'>;
+/** Страница сама оборачивает секции в .container (hero может быть на всю ширину). */
+const props = Astro.props;
+---
+<BaseLayout {...props} section="rent">
+  <slot name="head" slot="head" />
+  <slot />
+  <slot name="footer" slot="footer" />
+</BaseLayout>

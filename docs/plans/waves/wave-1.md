@@ -1,6 +1,6 @@
 # Волна 1 — Портфолио-сайт (dev / photo / rent)
 
-Статус: в работе · начата 2026-12-11
+Статус: завершена · начата 2026-12-11
 
 Branching: model=gitflow, base=develop, pr-target=develop, wave-branch=feature/wave-1-portfolio, sync=merge from develop, merge=PR в develop
 Versioning: SemVer, старт 0.1.0, CHANGELOG.md (Keep a Changelog), релиз в main НЕ делается в этой волне
@@ -36,10 +36,17 @@ Tester: нет — статический сайт, достаточно сбо�
 Исполнитель: designer · Зависит от: — · Файлы: `docs/design/`, `src/styles/`, `src/components/` (основа) · Контракт: концепция главной и 3 разделов, токены, базовые компоненты в репо · DoD: коммит в ветку волны.
 ### W1-B — Реализация сайта, workflow, README, CHANGELOG, demo compose ✅
 Исполнитель: writer · Зависит от: W1-A · Файлы: весь проект · DoD: `pnpm build` и `pnpm astro check` без ключей; страницы /, /dev, /photo, /photo/poses, /rent, 404; в dist нет секретов; deploy.yml; CHANGELOG Unreleased; README.
-### W1-C — Ревью ⏳
+### W1-C — Ревью ✅
 Исполнитель: code-reviewer · Зависит от: W1-B.
-### W1-D — Превью и PR ⏳
+### W1-D — Превью и PR ✅
 Исполнитель: coordinator · Зависит от: W1-C.
 
 ## Порядок выполнения
 W1-A → W1-B → W1-C → (правки) → W1-D (регрессия, demo, push, PR в develop).
+
+## Итоги волны
+Ветка `feature/wave-1-portfolio`, PR в `develop` (релиз в main не делался).
+Регрессия на коммите 7d58d2c (без ключей): `pnpm astro check` — 0/0/0; `pnpm build` — 6 страниц; `vitest run` — 16/16; `grep PEXELS_API_KEY|UNSPLASH_ACCESS_KEY dist` — пусто.
+Ревью W1-C: 0 блокеров; major (версии actions) и minor (safeHttpUrl, лицензии Openverse, inline-стиль) исправлены в 7d58d2c.
+Не проверено (нет сети в sandbox): реальные данные стоков и Drive-галерея с ключом; деплой в Pages.
+Ручные шаги: включить Pages (Source: GitHub Actions), Secrets `PEXELS_API_KEY`/`UNSPLASH_ACCESS_KEY`, Variables `PUBLIC_DRIVE_FOLDER_ID`/`PUBLIC_DRIVE_API_KEY`, реальные контакты; deploy сработает после релиза в main.

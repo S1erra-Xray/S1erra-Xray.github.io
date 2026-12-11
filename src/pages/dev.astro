@@ -1,11 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
-import DevLayout from '../layouts/DevLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
-import Badge from '../components/Badge.astro';
-import ContactButtons from '../components/ContactButtons.astro';
-import { contactHref } from '../config/contacts';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const stack = [
@@ -14,9 +11,10 @@ const stack = [
   { group: 'Инструменты', items: ['Git', 'GitHub Actions', 'SQLite', 'pnpm'] },
 ];
 ---
-<DevLayout
+<BaseLayout
+  section="dev"
   title="S1erra Xray — разработчик"
-  description="Проекты, стек и контакты разработчика S1erra Xray: Python, TypeScript, десктоп- и веб-приложения."
+  description="Проекты и стек разработчика S1erra Xray: Python, TypeScript, десктоп- и веб-приложения."
   ogImageAlt="S1erra Xray — разработчик"
 >
   <section class="container hero">
@@ -26,7 +24,6 @@ const stack = [
     <p class="cta">
       <Button href="#projects">Проекты</Button>
       <Button href="https://github.com/S1erra-Xray" variant="secondary" external>GitHub</Button>
-      <Button href={contactHref('telegram')} variant="secondary" external>Telegram</Button>
     </p>
   </section>
 
@@ -59,17 +56,7 @@ const stack = [
     </div>
   </section>
 
-  <section id="about" class="container section" aria-labelledby="about-h">
-    <h2 id="about-h">Обо мне</h2>
-    <p><Badge kind="placeholder" /> Раздел заполняется владельцем сайта: здесь будет короткий рассказ об опыте и подходе к работе.</p>
-    <p>Открытые проекты — на <a href="https://github.com/S1erra-Xray" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-  </section>
-
-  <section id="contacts" class="container section" aria-labelledby="contacts-h">
-    <h2 id="contacts-h">Контакты</h2>
-    <ContactButtons />
-  </section>
-</DevLayout>
+</BaseLayout>
 <style>
   .hero { padding-block: var(--space-8) var(--space-6); }
   .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }

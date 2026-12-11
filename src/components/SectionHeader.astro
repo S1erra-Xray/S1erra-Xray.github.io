@@ -1,42 +1,10 @@
 ---
-import { sections, type SectionId } from '../config/sections';
-interface Props { section: SectionId; current?: string }
-const { section, current = Astro.url.pathname } = Astro.props;
-const def = sections[section];
-const isCurrent = (href: string) => !href.includes('#') && current.replace(/\/$/, '') === href;
+interface Props { id?: string; eyebrow?: string; level?: 2 | 3 }
+const { id, eyebrow, level = 2 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
 ---
-<header class="hdr" data-header={section}>
-  <div class="container hdr__in" class:list={{ 'container--wide': section === 'photo' }}>
-    <a class="hdr__brand" href={def.home} aria-label={`${def.title} — на главную раздела`}>{def.title}</a>
-    <input type="checkbox" id="nav-toggle" class="hdr__chk sr-only" aria-label="Открыть меню" />
-    <label for="nav-toggle" class="hdr__burger" aria-hidden="true"><span></span></label>
-    <nav class="hdr__nav" aria-label="Меню раздела">
-      <ul>
-        {def.nav.map((i) => <li><a href={i.href} aria-current={isCurrent(i.href) ? 'page' : undefined}>{i.label}</a></li>)}
-        {section !== 'hub' && <li class="hdr__hub"><a href="/">← Все разделы</a></li>}
-      </ul>
-    </nav>
-  </div>
-</header>
-<style>
-  .hdr { border-bottom: var(--border-w) solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 50; }
-  .hdr__in { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; position: relative; }
-  .hdr__brand { font-family: var(--font-heading); font-weight: 700; font-size: var(--text-lg); color: var(--fg); text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
-  [data-section="dev"] .hdr__brand::before { content: "~/"; color: var(--accent); }
-  [data-section="photo"] .hdr__brand { font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; font-size: var(--text-base); }
-  .hdr__burger { display: inline-flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap); cursor: pointer; }
-  .hdr__burger span, .hdr__burger span::before, .hdr__burger span::after { display: block; width: 1.4rem; height: 2px; background: var(--fg); position: relative; content: ""; }
-  .hdr__burger span::before { position: absolute; top: -6px; } .hdr__burger span::after { position: absolute; top: 6px; }
-  .hdr__chk:focus-visible + .hdr__burger { outline: var(--focus-ring); }
-  .hdr__nav { display: none; position: absolute; inset: 100% 0 auto 0; background: var(--bg); border-bottom: var(--border-w) solid var(--border); padding: var(--space-3) var(--gutter); }
-  .hdr__chk:checked ~ .hdr__nav { display: block; }
-  .hdr__nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .hdr__nav a { display: flex; align-items: center; min-height: var(--tap); color: var(--fg); text-decoration: none; padding-inline: var(--space-2); }
-  .hdr__nav a:hover, .hdr__nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 0.35em; }
-  .hdr__hub a { color: var(--muted); font-size: var(--text-sm); }
-  @media (min-width: 48rem) {
-    .hdr__burger { display: none; }
-    .hdr__nav { display: block; position: static; border: 0; padding: 0; background: none; }
-    .hdr__nav ul { flex-direction: row; gap: var(--space-2); align-items: center; }
-  }
-</style>
+<div class="sh">
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <H id={id}><slot /></H>
+</div>
+<style>.sh :global(h2), .sh :global(h3) { margin-bottom: var(--space-4); } .sh { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }</style>

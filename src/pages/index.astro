@@ -1,8 +1,10 @@
 ---
-import HubLayout from '../layouts/HubLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import Card from '../components/Card.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import { sections } from '../config/sections';
+import { about } from '../config/about';
+import Badge from '../components/Badge.astro';
 
 const entries = [
   { id: 'dev', text: 'Для работодателей и заказчиков: проекты, стек, код.' },
@@ -10,14 +12,14 @@ const entries = [
   { id: 'rent', text: 'Для собственников жилья: управление посуточной арендой.' },
 ] as const;
 ---
-<HubLayout
+<BaseLayout
   title="S1erra Xray — разработка, фотография, аренда"
   description="Портфолио S1erra Xray: разработка интерфейсов и сервисов, фотография и управление посуточной арендой."
   ogImageAlt="S1erra Xray — разработка, фотография, аренда"
 >
   <section class="hero container">
     <p class="eyebrow">Портфолио</p>
-    <h1>S1erra Xray</h1>
+    <h1>Sierra</h1>
     <p class="lead">Разработка · Фотография · Аренда</p>
   </section>
   <section class="container" aria-labelledby="choose">
@@ -32,14 +34,19 @@ const entries = [
       ))}
     </div>
   </section>
-  <section class="container section" aria-labelledby="contacts">
-    <h2 id="contacts">Связаться</h2>
+  <section id="about" class="container section" aria-labelledby="about-h">
+    <h2 id="about-h">{about.title}</h2>
+    {about.isPlaceholder && <p><Badge kind="placeholder" /></p>}
+    {about.paragraphs.map((t) => <p>{t}</p>)}
+  </section>
+  <section id="contacts" class="container section" aria-labelledby="contacts-h">
+    <h2 id="contacts-h">Связаться</h2>
     <ContactButtons variant="secondary" />
   </section>
-</HubLayout>
+</BaseLayout>
 <style>
   .hero { padding-block: var(--space-8) var(--space-6); }
-  h1 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(2.6rem, 2rem + 5vw, 5rem); }
+  h1 { font-size: clamp(2.6rem, 2rem + 5vw, 5rem); }
   .lead { font-size: var(--text-xl); color: var(--muted); }
   .arrow { font-size: var(--text-xl); color: var(--accent); }
   @media (min-width: 48rem) { .grid { grid-template-columns: repeat(3, 1fr); } }

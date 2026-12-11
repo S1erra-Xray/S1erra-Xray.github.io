@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### Added
+- Общая шапка «Sierra» с навигацией `Разработчик | Фотограф | Менеджер недвижимости` (`SiteHeader`), `SectionHeader` для заголовков секций.
+- Правый sticky-сайдбар оглавления `TocSidebar` (статические h2/h3, подсветка через IntersectionObserver) на `/photo` и `/photo/poses`.
+- Блок «Обо мне» на главной; текст-плейсхолдер в `src/config/about.ts`.
+
+### Changed
+- Все разделы на едином `BaseLayout` и общих токенах; отдельные темы и layout'ы разделов удалены.
+- Контакты (Telegram, WhatsApp, e-mail) показываются только на главной.
+
 ## [0.1.0] - 2026-12-12
 
 Первый релиз портфолио на https://s1erra-xray.github.io/.

@@ -32,7 +32,7 @@ Tester: нет — статический сайт, достаточно сбо�
 Релиз в main, CMS, бэкенд, формы, Google Картинки/Pinterest.
 
 ## Задачи волны
-### W1-A — Дизайн-основа (токены, компоненты, концепция) ⏳
+### W1-A — Дизайн-основа (токены, компоненты, концепция) ✅
 Исполнитель: designer · Зависит от: — · Файлы: `docs/design/`, `src/styles/`, `src/components/` (основа) · Контракт: концепция главной и 3 разделов, токены, базовые компоненты в репо · DoD: коммит в ветку волны.
 ### W1-B — Реализация сайта, workflow, README, CHANGELOG, demo compose ⏳
 Исполнитель: writer · Зависит от: W1-A · Файлы: весь проект · DoD: `pnpm build` и `pnpm astro check` без ключей; страницы /, /dev, /photo, /photo/poses, /rent, 404; в dist нет секретов; deploy.yml; CHANGELOG Unreleased; README.

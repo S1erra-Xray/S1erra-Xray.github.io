@@ -1,0 +1,148 @@
+/* Design tokens. Совместимо с Tailwind v4 @theme (имена --color-*, --font-*, --space-*),
+   но Tailwind не обязателен. Тема раздела: <body data-section="hub|dev|photo|rent">.
+   Тема цвета: авто по prefers-color-scheme; принудительно — <html data-theme="light|dark">. */
+
+:root {
+  /* --- Шрифты: системные, без внешних запросов --- */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* --- Шкала размеров (fluid, mobile first) --- */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
+  --text-xl: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  --text-2xl: clamp(1.8rem, 1.4rem + 2vw, 2.8rem);
+  --text-3xl: clamp(2.2rem, 1.5rem + 3.5vw, 4rem);
+
+  --leading-tight: 1.15;
+  --leading-normal: 1.6;
+
+  /* --- Пространство (шаг 4px) --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  --container: 72rem;      /* dev / rent / hub */
+  --container-wide: 96rem; /* photo */
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --tap: 2.75rem;          /* 44px — минимальная зона нажатия */
+
+  --radius: 0.5rem;
+  --radius-lg: 0.875rem;
+  --border-w: 1px;
+  --focus-ring: 3px solid var(--accent);
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --dur: 160ms;
+
+  /* --- Семантические цвета (значения задаёт раздел ниже) --- */
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --fg: #1b1b1f;
+  --muted: #5a5a63;
+  --border: #dcdad4;
+  --accent: #0f6b5c;
+  --accent-fg: #ffffff;
+  --warn-bg: #fff3cd;
+  --warn-fg: #5c4400;
+
+  /* --- Типографика раздела (переопределяется) --- */
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --heading-weight: 700;
+  --heading-tracking: -0.01em;
+  --radius-card: var(--radius);
+  --gallery-gap: var(--space-3);
+}
+
+/* ============ HUB: тёплая нейтраль + тёмно-бирюзовый ============ */
+[data-section="hub"] { --font-heading: var(--font-serif); --heading-weight: 600; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-section="hub"] {
+    --bg: #131415; --surface: #1c1d1f; --fg: #ececea; --muted: #a6a6a0;
+    --border: #2e2f31; --accent: #4fd1b5; --accent-fg: #06201a;
+    --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
+  }
+}
+:root[data-theme="dark"] [data-section="hub"] {
+  --bg: #131415; --surface: #1c1d1f; --fg: #ececea; --muted: #a6a6a0;
+  --border: #2e2f31; --accent: #4fd1b5; --accent-fg: #06201a;
+  --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
+}
+
+/* ============ DEV: строго, моно, терминальный зелёный. Тёмная по умолчанию ============ */
+[data-section="dev"] {
+  --font-heading: var(--font-mono);
+  --font-body: var(--font-sans);
+  --heading-weight: 600;
+  --heading-tracking: -0.02em;
+  --radius-card: 0.25rem;
+  --bg: #0d1117; --surface: #161b22; --fg: #e6edf3; --muted: #9aa7b4;
+  --border: #30363d; --accent: #3fb950; --accent-fg: #04210b;
+  --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) [data-section="dev"] {
+    --bg: #ffffff; --surface: #f6f8fa; --fg: #1f2328; --muted: #57606a;
+    --border: #d0d7de; --accent: #0a7a2f; --accent-fg: #ffffff;
+    --warn-bg: #fff3cd; --warn-fg: #5c4400;
+  }
+}
+:root[data-theme="light"] [data-section="dev"] {
+  --bg: #ffffff; --surface: #f6f8fa; --fg: #1f2328; --muted: #57606a;
+  --border: #d0d7de; --accent: #0a7a2f; --accent-fg: #ffffff;
+  --warn-bg: #fff3cd; --warn-fg: #5c4400;
+}
+
+/* ============ PHOTO: минимализм, серифные заголовки, фото — единственный цвет ============ */
+[data-section="photo"] {
+  --font-heading: var(--font-serif);
+  --heading-weight: 400;
+  --heading-tracking: 0;
+  --radius-card: 0;
+  --gallery-gap: clamp(0.25rem, 1vw, 0.75rem);
+  --bg: #fafafa; --surface: #ffffff; --fg: #111111; --muted: #5c5c5c;
+  --border: #e4e4e4; --accent: #111111; --accent-fg: #ffffff;
+  --warn-bg: #fff3cd; --warn-fg: #5c4400;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-section="photo"] {
+    --bg: #0a0a0a; --surface: #141414; --fg: #f2f2f2; --muted: #a0a0a0;
+    --border: #262626; --accent: #ffffff; --accent-fg: #000000;
+    --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
+  }
+}
+:root[data-theme="dark"] [data-section="photo"] {
+  --bg: #0a0a0a; --surface: #141414; --fg: #f2f2f2; --muted: #a0a0a0;
+  --border: #262626; --accent: #ffffff; --accent-fg: #000000;
+  --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
+}
+
+/* ============ RENT: деловой, доверие — глубокий синий, светлый фон ============ */
+[data-section="rent"] {
+  --heading-weight: 700;
+  --radius-card: var(--radius-lg);
+  --bg: #f7f9fb; --surface: #ffffff; --fg: #12263a; --muted: #4f5f75;
+  --border: #d9e1ea; --accent: #1d4f91; --accent-fg: #ffffff;
+  --warn-bg: #fff3cd; --warn-fg: #5c4400;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-section="rent"] {
+    --bg: #0e1722; --surface: #162331; --fg: #e8eef5; --muted: #a3b2c4;
+    --border: #25364a; --accent: #7ab2f0; --accent-fg: #07192e;
+    --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
+  }
+}
+:root[data-theme="dark"] [data-section="rent"] {
+  --bg: #0e1722; --surface: #162331; --fg: #e8eef5; --muted: #a3b2c4;
+  --border: #25364a; --accent: #7ab2f0; --accent-fg: #07192e;
+  --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
+}

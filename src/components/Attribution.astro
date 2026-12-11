@@ -1,0 +1,19 @@
+---
+/** Обязательная атрибуция фото из стоков (Pexels / Unsplash / Openverse). */
+interface Props {
+  author: string; authorUrl?: string; source: 'Pexels' | 'Unsplash' | 'Openverse'; sourceUrl: string;
+  license?: string; licenseUrl?: string; compact?: boolean;
+}
+const { author, authorUrl, source, sourceUrl, license, licenseUrl, compact = false } = Astro.props;
+---
+<p class:list={['attr', { 'attr--compact': compact }]}>
+  Фото:
+  {authorUrl ? <a href={authorUrl} rel="noopener noreferrer" target="_blank">{author}</a> : author}
+  на <a href={sourceUrl} rel="noopener noreferrer" target="_blank">{source}</a>
+  {license && <>{' · '}{licenseUrl ? <a href={licenseUrl} rel="noopener noreferrer" target="_blank">{license}</a> : license}</>}
+</p>
+<style>
+  .attr { margin: 0; font-size: var(--text-xs); color: var(--muted); }
+  .attr a { color: inherit; }
+  .attr--compact { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>

@@ -1,0 +1,23 @@
+---
+interface Props { href?: string; variant?: 'primary' | 'secondary' | 'ghost'; external?: boolean; class?: string }
+const { href, variant = 'primary', external = false, class: cls = '' } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const extra = href && external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+<Tag class:list={['btn', `btn--${variant}`, cls]} href={href} type={href ? undefined : 'button'} {...extra}><slot /></Tag>
+<style>
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    min-height: var(--tap); padding: var(--space-2) var(--space-5);
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+    border: var(--border-w) solid var(--accent); border-radius: var(--radius-card);
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease), opacity var(--dur);
+  }
+  .btn--primary { background: var(--accent); color: var(--accent-fg); }
+  .btn--primary:hover { opacity: 0.88; }
+  .btn--secondary { background: transparent; color: var(--accent); }
+  .btn--secondary:hover { background: var(--accent); color: var(--accent-fg); }
+  .btn--ghost { background: transparent; border-color: transparent; color: var(--fg); }
+  .btn--ghost:hover { border-color: var(--border); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+</style>

@@ -1,0 +1,9 @@
+services:
+  web:
+    image: demo-runtime
+    environment:
+      DEMO_STACK: static
+    volumes:
+      - ./dist:/app:ro
+    expose:
+      - "8080"

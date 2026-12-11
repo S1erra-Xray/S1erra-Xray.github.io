@@ -1,0 +1,36 @@
+---
+import Attribution from './Attribution.astro';
+import type { ComponentProps } from 'astro/types';
+/** Сетка фото. Каждый элемент — ссылка на полный размер; Lightbox подхватывает [data-lightbox]. */
+export interface GalleryItem { src: string; full?: string; alt: string; width?: number; height?: number; caption?: string; attr?: ComponentProps<typeof Attribution> }
+interface Props { items: GalleryItem[]; label?: string; layout?: 'masonry' | 'uniform'; emptyText?: string }
+const { items, label = 'Галерея', layout = 'masonry', emptyText = 'Фото пока нет.' } = Astro.props;
+---
+{items.length === 0
+  ? <div class="state" role="status">{emptyText}</div>
+  : <ul class:list={['gal', `gal--${layout}`]} aria-label={label} data-lightbox>
+      {items.map((it, i) => (
+        <li class="gal__item" style={it.width && it.height ? `aspect-ratio:${it.width}/${it.height}` : undefined}>
+          <a href={it.full ?? it.src} data-lightbox-item data-caption={it.caption ?? it.alt} aria-label={`Открыть: ${it.alt}`}>
+            <img src={it.src} alt={it.alt} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" width={it.width} height={it.height} />
+          </a>
+          {it.attr && <Attribution {...it.attr} compact />}
+        </li>
+      ))}
+    </ul>}
+<style>
+  .gal { list-style: none; margin: 0; padding: 0; gap: var(--gallery-gap); }
+  /* mobile: 1 колонка, крупно; ≥40rem — 2; ≥64rem — 3; ≥100rem — 4 */
+  .gal--masonry { columns: 1; column-gap: var(--gallery-gap); }
+  .gal--masonry .gal__item { break-inside: avoid; margin-bottom: var(--gallery-gap); }
+  .gal--uniform { display: grid; grid-template-columns: 1fr; }
+  .gal--uniform .gal__item img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+  @media (min-width: 40rem) { .gal--masonry { columns: 2; } .gal--uniform { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .gal--masonry { columns: 3; } .gal--uniform { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 100rem) { .gal--masonry { columns: 4; } .gal--uniform { grid-template-columns: repeat(4, 1fr); } }
+  .gal__item { background: var(--surface); overflow: hidden; }
+  .gal__item a { display: block; line-height: 0; cursor: zoom-in; }
+  .gal__item img { width: 100%; height: auto; transition: opacity var(--dur) var(--ease); }
+  .gal__item :global(.attr) { padding: var(--space-2) var(--space-3); white-space: normal; }
+  .gal__item a:hover img { opacity: 0.9; }
+</style>

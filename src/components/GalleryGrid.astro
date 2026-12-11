@@ -1,6 +1,8 @@
 ---
+import Attribution from './Attribution.astro';
+import type { ComponentProps } from 'astro/types';
 /** Сетка фото. Каждый элемент — ссылка на полный размер; Lightbox подхватывает [data-lightbox]. */
-export interface GalleryItem { src: string; full?: string; alt: string; width?: number; height?: number; caption?: string }
+export interface GalleryItem { src: string; full?: string; alt: string; width?: number; height?: number; caption?: string; attr?: ComponentProps<typeof Attribution> }
 interface Props { items: GalleryItem[]; label?: string; layout?: 'masonry' | 'uniform'; emptyText?: string }
 const { items, label = 'Галерея', layout = 'masonry', emptyText = 'Фото пока нет.' } = Astro.props;
 ---
@@ -12,6 +14,7 @@ const { items, label = 'Галерея', layout = 'masonry', emptyText = 'Фот
           <a href={it.full ?? it.src} data-lightbox-item data-caption={it.caption ?? it.alt} aria-label={`Открыть: ${it.alt}`}>
             <img src={it.src} alt={it.alt} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" width={it.width} height={it.height} />
           </a>
+          {it.attr && <Attribution {...it.attr} compact />}
         </li>
       ))}
     </ul>}
@@ -28,5 +31,6 @@ const { items, label = 'Галерея', layout = 'masonry', emptyText = 'Фот
   .gal__item { background: var(--surface); overflow: hidden; }
   .gal__item a { display: block; line-height: 0; cursor: zoom-in; }
   .gal__item img { width: 100%; height: auto; transition: opacity var(--dur) var(--ease); }
+  .gal__item :global(.attr) { padding: var(--space-2) var(--space-3); white-space: normal; }
   .gal__item a:hover img { opacity: 0.9; }
 </style>

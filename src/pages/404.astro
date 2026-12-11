@@ -1,0 +1,15 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+import Button from '../components/Button.astro';
+---
+<HubLayout title="Страница не найдена — S1erra Xray" description="Такой страницы нет." noindex>
+  <section class="container nf">
+    <p class="eyebrow">404</p>
+    <h1>Страница не найдена</h1>
+    <p>Возможно, ссылка устарела. Вернитесь на главную и выберите раздел.</p>
+    <Button href="/">На главную</Button>
+  </section>
+</HubLayout>
+<style>
+  .nf { padding-block: var(--space-8); }
+</style>

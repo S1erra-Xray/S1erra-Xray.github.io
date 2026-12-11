@@ -16,16 +16,41 @@
   if (dlg) {
     const img = dlg.querySelector<HTMLImageElement>('.lb__img')!;
     const cap = dlg.querySelector<HTMLElement>('.lb__cap')!;
-    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-lightbox-item]'));
+    let links: HTMLAnchorElement[] = [];
     let idx = 0;
+    // Список собирается при открытии: учитывает элементы, подгруженные позже, и скрытые фильтром.
+    const collect = () =>
+      Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-lightbox-item]')).filter(
+        (a) => !a.closest('[hidden]'),
+      );
     const show = (i: number) => {
       if (!links.length) return;
       idx = (i + links.length) % links.length;
       const a = links[idx];
-      img.src = a.href; img.alt = a.querySelector('img')?.alt ?? '';
+      img.onerror = () => {
+        const fb = a.dataset.fallback;
+        if (fb && img.src !== fb) img.src = fb;
+      };
+      img.src = a.href;
+      img.alt = a.querySelector('img')?.alt ?? '';
       cap.textContent = a.dataset.caption ?? '';
+      // Атрибуция фото из стоков должна быть видна и в лайтбоксе.
+      const attr = a.closest('li')?.querySelector('.attr');
+      if (attr) {
+        const copy = attr.cloneNode(true) as HTMLElement;
+        copy.classList.remove('attr--compact');
+        copy.style.color = '#d0d0d0';
+        cap.append(document.createElement('br'), copy);
+      }
     };
-    links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); show(i); dlg.showModal(); }));
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-lightbox-item]');
+      if (!a) return;
+      e.preventDefault();
+      links = collect();
+      show(links.indexOf(a));
+      dlg.showModal();
+    });
     dlg.addEventListener('click', (e) => {
       const t = e.target as HTMLElement;
       const act = t.dataset.lb;
@@ -43,6 +68,7 @@
   .lb__fig { margin: 0; grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); max-height: 100dvh; padding-block: var(--space-4); }
   .lb__img { max-width: 100%; max-height: calc(100dvh - 6rem); width: auto; height: auto; object-fit: contain; }
   .lb__cap { font-size: var(--text-sm); color: #d0d0d0; text-align: center; }
+  .lb__cap :global(a) { color: #fff; }
   .lb__btn { background: none; border: 0; color: #fff; font-size: 2.5rem; line-height: 1; min-width: var(--tap); min-height: var(--tap); cursor: pointer; }
   .lb__btn:hover { color: #ccc; }
   .lb__btn:focus-visible { outline: 3px solid #fff; }

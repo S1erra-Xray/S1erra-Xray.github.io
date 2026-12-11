@@ -14,5 +14,5 @@ export async function fetchPexels(apiKey: string, o: ProviderOptions): Promise<P
     o.fetchImpl,
     'pexels',
   );
-  return (data?.photos ?? []).map(fromPexels);
+  return (data?.photos ?? []).map(fromPexels).filter((x): x is PoseImage => x !== null);
 }

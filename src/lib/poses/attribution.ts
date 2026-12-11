@@ -1,6 +1,22 @@
 import { APP_NAME } from '../../config/poses';
 import type { PoseImage } from './types';
 
+/** Возвращает нормализованный URL, только если схема http/https; иначе undefined. */
+export function safeHttpUrl(u: string | null | undefined): string | undefined {
+  if (!u) return undefined;
+  try {
+    const x = new URL(u);
+    return x.protocol === 'http:' || x.protocol === 'https:' ? x.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function safeUtm(u: string | null | undefined): string | undefined {
+  const s = safeHttpUrl(u);
+  return s ? withUtm(s) : undefined;
+}
+
 /** Добавляет utm-параметры, требуемые Unsplash. */
 export function withUtm(url: string, app: string = APP_NAME): string {
   const u = new URL(url);
@@ -20,7 +36,9 @@ interface UnsplashPhoto {
   user: { name: string; links?: { html?: string } };
 }
 
-export function fromUnsplash(p: UnsplashPhoto): PoseImage {
+export function fromUnsplash(p: UnsplashPhoto): PoseImage | null {
+  const sourceUrl = safeUtm(p.links.html);
+  if (!sourceUrl) return null;
   return {
     id: `unsplash-${p.id}`,
     src: p.urls.small,
@@ -29,9 +47,9 @@ export function fromUnsplash(p: UnsplashPhoto): PoseImage {
     width: p.width,
     height: p.height,
     author: p.user.name,
-    authorUrl: p.user.links?.html ? withUtm(p.user.links.html) : undefined,
+    authorUrl: safeUtm(p.user.links?.html),
     source: 'Unsplash',
-    sourceUrl: withUtm(p.links.html),
+    sourceUrl,
     license: 'Unsplash License',
     licenseUrl: 'https://unsplash.com/license',
   };
@@ -48,7 +66,9 @@ interface PexelsPhoto {
   src: { medium: string; large: string; large2x?: string };
 }
 
-export function fromPexels(p: PexelsPhoto): PoseImage {
+export function fromPexels(p: PexelsPhoto): PoseImage | null {
+  const sourceUrl = safeHttpUrl(p.url);
+  if (!sourceUrl) return null;
   return {
     id: `pexels-${p.id}`,
     src: p.src.medium,
@@ -57,9 +77,9 @@ export function fromPexels(p: PexelsPhoto): PoseImage {
     width: p.width,
     height: p.height,
     author: p.photographer,
-    authorUrl: p.photographer_url,
+    authorUrl: safeHttpUrl(p.photographer_url),
     source: 'Pexels',
-    sourceUrl: p.url,
+    sourceUrl,
     license: 'Pexels License',
     licenseUrl: 'https://www.pexels.com/license/',
   };
@@ -83,9 +103,16 @@ interface OpenverseItem {
 /** Возвращает null, если не хватает данных для корректной атрибуции или картинка не https. */
 export function fromOpenverse(p: OpenverseItem): PoseImage | null {
   const thumb = p.thumbnail || p.url;
-  if (!thumb || !thumb.startsWith('https://') || !p.foreign_landing_url || !p.license) return null;
+  const sourceUrl = safeHttpUrl(p.foreign_landing_url);
+  if (!thumb || !thumb.startsWith('https://') || !sourceUrl || !p.license) return null;
   const full = p.url && p.url.startsWith('https://') ? p.url : thumb;
-  const lic = `CC ${p.license.toUpperCase()}${p.license_version ? ' ' + p.license_version : ''}`;
+  const code = p.license.toLowerCase();
+  const lic =
+    code === 'cc0'
+      ? 'CC0 1.0'
+      : code === 'pdm'
+        ? 'Public Domain Mark'
+        : `CC ${code.toUpperCase()}${p.license_version ? ' ' + p.license_version : ''}`;
   return {
     id: `openverse-${p.id}`,
     src: thumb,
@@ -94,10 +121,10 @@ export function fromOpenverse(p: OpenverseItem): PoseImage | null {
     width: p.width ?? 3,
     height: p.height ?? 2,
     author: p.creator || 'автор не указан',
-    authorUrl: p.creator_url || undefined,
+    authorUrl: safeHttpUrl(p.creator_url),
     source: 'Openverse',
-    sourceUrl: p.foreign_landing_url,
+    sourceUrl,
     license: lic,
-    licenseUrl: p.license_url || undefined,
+    licenseUrl: safeHttpUrl(p.license_url),
   };
 }

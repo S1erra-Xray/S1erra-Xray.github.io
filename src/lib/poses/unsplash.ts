@@ -14,5 +14,5 @@ export async function fetchUnsplash(accessKey: string, o: ProviderOptions): Prom
     o.fetchImpl,
     'unsplash',
   );
-  return (data?.results ?? []).map(fromUnsplash);
+  return (data?.results ?? []).map(fromUnsplash).filter((x): x is PoseImage => x !== null);
 }

@@ -59,7 +59,7 @@ node scripts/gen-og.mjs   # перегенерировать public/og/*.png (12
 - `UNSPLASH_ACCESS_KEY` — Access Key Unsplash (demo-лимит 50 запросов/час: сборка делает не более одного запроса на категорию-источник);
 - без ключей (или при ошибке) — Openverse (CC), ключ не нужен.
 
-Задайте их в Settings → Secrets and variables → Actions → **Secrets**. Ключи читаются только в сборке и не попадают в `dist/` (проверка: `grep -rE "PEXELS_API_KEY|UNSPLASH_ACCESS_KEY" dist` — пусто). Фото подключаются ссылками на CDN источников, в репозиторий ничего не скачивается; у каждого фото видна атрибуция (Unsplash — со ссылками `utm_source/utm_medium=referral`).
+Задайте их в Settings → Secrets and variables → Actions → **Secrets**. Ключи читаются только в сборке и не попадают в `dist/` (проверка: `grep -rE "PEXELS_API_KEY|UNSPLASH_ACCESS_KEY" dist` — пусто). Фото подключаются ссылками на CDN источников, в репозиторий ничего не скачивается; у каждого фото видна атрибуция (Unsplash — со ссылками `utm_source/utm_medium=referral`). Unsplash `download_location` не вызывается осознанно: фото только показываются по hotlink-ссылкам, не скачиваются.
 
 ## Контакты
 

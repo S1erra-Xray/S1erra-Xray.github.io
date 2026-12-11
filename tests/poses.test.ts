@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fromOpenverse, fromPexels, fromUnsplash, withUtm } from '../src/lib/poses/attribution';
+import { fromOpenverse, fromPexels, fromUnsplash, safeHttpUrl, withUtm } from '../src/lib/poses/attribution';
 import { dedupe, interleave, loadPoses } from '../src/lib/poses';
 
 const unsplash = {
@@ -15,14 +15,14 @@ const pexels = {
 
 describe('attribution', () => {
   it('adds utm to unsplash links', () => {
-    const im = fromUnsplash(unsplash);
+    const im = fromUnsplash(unsplash)!;
     expect(im.sourceUrl).toContain('utm_source=s1erra-xray-portfolio');
     expect(im.sourceUrl).toContain('utm_medium=referral');
     expect(im.authorUrl).toContain('utm_medium=referral');
     expect(withUtm('https://unsplash.com/?a=1')).toContain('a=1');
   });
   it('pexels links to photo page', () => {
-    const im = fromPexels(pexels);
+    const im = fromPexels(pexels)!;
     expect(im.sourceUrl).toBe('https://www.pexels.com/photo/7/');
     expect(im.author).toBe('Bob');
     expect(im.source).toBe('Pexels');
@@ -32,9 +32,28 @@ describe('attribution', () => {
     const im = fromOpenverse({ id: 'x', thumbnail: 'https://a/t', foreign_landing_url: 'https://l', license: 'by', license_version: '4.0', creator: 'C' });
     expect(im?.license).toBe('CC BY 4.0');
   });
+  it('openverse license labels', () => {
+    const base = { id: 'x', thumbnail: 'https://a/t', foreign_landing_url: 'https://l' };
+    expect(fromOpenverse({ ...base, license: 'cc0', license_version: '1.0' })?.license).toBe('CC0 1.0');
+    expect(fromOpenverse({ ...base, license: 'pdm', license_version: '1.0' })?.license).toBe('Public Domain Mark');
+    expect(fromOpenverse({ ...base, license: 'by-sa', license_version: '4.0' })?.license).toBe('CC BY-SA 4.0');
+  });
+  it('rejects unsafe urls', () => {
+    expect(safeHttpUrl('javascript:alert(1)')).toBeUndefined();
+    expect(safeHttpUrl('not a url')).toBeUndefined();
+    expect(safeHttpUrl('https://a.b/c')).toBe('https://a.b/c');
+    const base = { id: 'x', thumbnail: 'https://a/t', license: 'by' };
+    expect(fromOpenverse({ ...base, foreign_landing_url: 'javascript:alert(1)' })).toBeNull();
+    const im = fromOpenverse({ ...base, foreign_landing_url: 'https://l', creator_url: 'javascript:x', license_url: 'data:text/html,x' });
+    expect(im?.authorUrl).toBeUndefined();
+    expect(im?.licenseUrl).toBeUndefined();
+    expect(fromPexels({ ...pexels, url: 'javascript:alert(1)' })).toBeNull();
+    expect(fromPexels({ ...pexels, photographer_url: 'javascript:x' })?.authorUrl).toBeUndefined();
+    expect(fromUnsplash({ ...unsplash, links: { html: 'javascript:alert(1)' } })).toBeNull();
+  });
   it('dedupe and interleave', () => {
     expect(interleave([[1, 3], [2]])).toEqual([1, 2, 3]);
-    const a = fromPexels(pexels);
+    const a = fromPexels(pexels)!;
     expect(dedupe([a, a])).toHaveLength(1);
   });
 });

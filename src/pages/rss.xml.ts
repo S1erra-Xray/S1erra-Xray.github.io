@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   const posts = publishedSorted(await getCollection('blog'));
   return rss({
     title: 'Sierra — блог',
-    description: 'Заметки о коде, фотографии и посуточной аренде.',
+    description: 'Блог Sierra: заметки о коде, кадре и аренде.',
     site: context.site ?? 'https://s1erra-xray.github.io',
     items: posts.map((p) => ({
       title: p.data.title,

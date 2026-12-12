@@ -1,46 +1,74 @@
 ---
-import HubLayout from '../layouts/HubLayout.astro';
-import Card from '../components/Card.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Avatar from '../components/Avatar.astro';
 import ContactButtons from '../components/ContactButtons.astro';
+import Badge from '../components/Badge.astro';
 import { sections } from '../config/sections';
+import { about } from '../config/about';
 
-const entries = [
-  { id: 'dev', text: 'Для работодателей и заказчиков: проекты, стек, код.' },
-  { id: 'photo', text: 'Для клиентов и моделей: галерея и подборка референсов поз.' },
-  { id: 'rent', text: 'Для собственников жилья: управление посуточной арендой.' },
+const roles = [
+  { id: 'dev', tag: '01 / код', text: 'Python и TypeScript: десктоп-приложения, парсеры, интеграции с Telegram, интерфейсы.' },
+  { id: 'photo', tag: '02 / кадр', text: 'Портфолио кадров и подборка референсов поз с указанием авторов.' },
+  { id: 'rent', tag: '03 / пространство', text: 'Посуточная аренда: объявления, гости, заселение, отчётность.' },
+  { id: 'blog', tag: '04 / заметки', text: 'Короткие тексты о коде, кадре и аренде. Доступна RSS-лента.' },
 ] as const;
 ---
-<HubLayout
+<BaseLayout
   title="S1erra Xray — разработка, фотография, аренда"
   description="Портфолио S1erra Xray: разработка интерфейсов и сервисов, фотография и управление посуточной арендой."
   ogImageAlt="S1erra Xray — разработка, фотография, аренда"
+  toc={[{ id: 'sections', label: 'Разделы' }, { id: 'about', label: about.title }, { id: 'contacts', label: 'Контакты' }]}
 >
-  <section class="hero container">
-    <p class="eyebrow">Портфолио</p>
-    <h1>S1erra Xray</h1>
-    <p class="lead">Разработка · Фотография · Аренда</p>
+  <section class="hero hero-p">
+    <div>
+      <p class="eyebrow">Sierra — три профессии, один взгляд</p>
+      <h1>Строю код, <em>ловлю свет</em>, обустраиваю пространство.</h1>
+      <p class="lead">Разработка, фотография и управление посуточной арендой: везде нужны структура, кадр и внимание к тому, как человек этим пользуется.</p>
+    </div>
+    <figure class="film">
+      <span class="cm tl"></span><span class="cm tr"></span><span class="cm bl"></span><span class="cm br"></span>
+      <div class="film-top"><span>▸ 000</span><span>000A</span></div>
+      <Avatar size={212} height={265} variant="portrait" />
+      <figcaption>№ 000 · Sierra · Portrait</figcaption>
+    </figure>
   </section>
-  <section class="container" aria-labelledby="choose">
-    <h2 id="choose" class="sr-only">Выберите раздел</h2>
-    <div class="grid">
-      {entries.map((e) => (
-        <Card title={sections[e.id].title} href={sections[e.id].home}>
-          <p>{sections[e.id].tagline}</p>
-          <p>{e.text}</p>
-          <span slot="footer" class="arrow" aria-hidden="true">→</span>
-        </Card>
+
+  <section id="sections" class="sec">
+    <h2><span class="idx">—</span>Разделы</h2>
+    <div class="roles">
+      {roles.map((r) => (
+        <a class="role" href={sections[r.id].home}>
+          <span class="mono">{r.tag}</span>
+          <strong>{sections[r.id].title}</strong>
+          <span>{r.text}</span>
+          <span class="go">Открыть →</span>
+        </a>
       ))}
     </div>
   </section>
-  <section class="container section" aria-labelledby="contacts">
-    <h2 id="contacts">Связаться</h2>
-    <ContactButtons variant="secondary" />
+
+  <section id="about" class="sec">
+    <h2><span class="idx">—</span>{about.title}</h2>
+    <p class="sub">{about.subtitle}</p>
+    {about.isPlaceholder && <p><Badge kind="placeholder" /></p>}
+    {about.paragraphs.map((t) => <p>{t}</p>)}
   </section>
-</HubLayout>
+
+  <section id="contacts" class="sec">
+    <h2><span class="idx">—</span>Контакты</h2>
+    <p class="sub">Выберите удобный канал</p>
+    <ContactButtons />
+  </section>
+</BaseLayout>
 <style>
-  .hero { padding-block: var(--space-8) var(--space-6); }
-  h1 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(2.6rem, 2rem + 5vw, 5rem); }
-  .lead { font-size: var(--text-xl); color: var(--muted); }
-  .arrow { font-size: var(--text-xl); color: var(--accent); }
-  @media (min-width: 48rem) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .roles { display: grid; gap: var(--space-4); grid-template-columns: repeat(2, 1fr); }
+  .role { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); background: var(--surface); border: 1px solid var(--text); color: var(--text); text-decoration: none; position: relative; min-height: 14rem; }
+  .role::before, .role::after { content: "+"; position: absolute; font: var(--text-sm) var(--font-mono); color: var(--accent); }
+  .role::before { top: 0.4rem; left: 0.5rem; }
+  .role::after { bottom: 0.4rem; right: 0.5rem; }
+  .role strong { font: 600 var(--text-xl)/1.15 var(--font-display); }
+  .role .mono { color: var(--muted); }
+  .role .go { margin-top: auto; color: var(--accent); font-weight: 600; }
+  .role:hover { background: var(--accent-soft); }
+  @media (max-width: 40rem) { .roles { grid-template-columns: 1fr; } .role { min-height: 0; } }
 </style>

@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { collectTags, postsByTag } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const all = await getCollection('blog');
+  return collectTags(all).map(({ tag }) => ({ params: { tag }, props: { all } }));
+}
+const { tag } = Astro.params;
+const { all } = Astro.props;
+const posts = postsByTag(all, tag);
+---
+<BaseLayout
+  section="blog"
+  title={`Тег «${tag}» — Блог Sierra`}
+  description={`Записи блога Sierra с тегом «${tag}».`}
+  toc={[{ id: 'posts-h', label: 'Записи' }]}
+>
+  <section class="hero">
+    <p class="eyebrow">Тег</p>
+    <h1>#{tag}</h1>
+    <p class="lead"><a href="/blog">← Все записи</a></p>
+  </section>
+  <section class="sec" aria-labelledby="posts-h">
+    <h2 id="posts-h"><span class="idx">{String(posts.length).padStart(2, '0')}</span>Записи</h2>
+    <PostList posts={posts} all={all} />
+  </section>
+</BaseLayout>

@@ -1,25 +1,18 @@
 ---
-import { sections, type SectionId } from '../config/sections';
-import ContactButtons from './ContactButtons.astro';
-interface Props { section: SectionId; showContacts?: boolean }
-const { section, showContacts = false } = Astro.props;
+import { nav, SITE_NAME } from '../config/sections';
 const year = new Date().getFullYear();
 ---
-<footer class="ftr">
-  <div class="container" class:list={{ 'container--wide': section === 'photo' }}>
-    {showContacts && <div class="ftr__contacts"><ContactButtons variant="secondary" /></div>}
-    <nav aria-label="Разделы сайта" class="ftr__nav">
-      <a href="/">Главная</a>
-      {(['dev', 'photo', 'rent'] as const).map((s) => <a href={sections[s].home} aria-current={s === section ? 'true' : undefined}>{sections[s].title}</a>)}
-    </nav>
-    <p class="ftr__copy muted">© {year} S1erra Xray. <slot /></p>
-  </div>
+<footer class="site-footer">
+  <nav aria-label="Разделы сайта (подвал)" class="fnav">
+    <a href="/">Главная</a>
+    {nav.map((i) => <a href={i.href}>{i.label}</a>)}
+    <a href="/rss.xml">RSS</a>
+  </nav>
+  <p class="mono copy">© {year} {SITE_NAME}. <slot /></p>
 </footer>
 <style>
-  .ftr { border-top: var(--border-w) solid var(--border); padding-block: var(--space-6); margin-top: var(--space-8); font-size: var(--text-sm); }
-  .ftr__contacts { margin-bottom: var(--space-5); }
-  .ftr__nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-3); }
-  .ftr__nav a { color: var(--fg); display: inline-flex; align-items: center; min-height: var(--tap); }
-  .ftr__nav a[aria-current] { color: var(--accent); }
-  .ftr__copy { margin: 0; }
+  .site-footer { width: 100%; max-width: var(--maxw); margin: auto; padding: var(--space-5) var(--space-4); border-top: 2px solid var(--text); color: var(--muted); font-size: var(--text-sm); }
+  .fnav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-bottom: var(--space-2); }
+  .fnav a { color: var(--text); display: inline-flex; align-items: center; min-height: var(--tap); }
+  .copy { margin: 0; max-width: none; }
 </style>

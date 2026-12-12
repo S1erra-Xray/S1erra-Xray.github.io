@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { collectTags, publishedSorted } from '../../lib/blog';
+
+const all = await getCollection('blog');
+const posts = publishedSorted(all);
+const tags = collectTags(all);
+const toc = [{ id: 'posts-h', label: 'Записи' }, ...(tags.length ? [{ id: 'tags-h', label: 'Теги' }] : [])];
+---
+<BaseLayout
+  section="blog"
+  title="Блог — Sierra"
+  description="Заметки о коде, фотографии и посуточной аренде."
+  ogImageAlt="Блог Sierra"
+  toc={toc}
+>
+  <section class="hero">
+    <p class="eyebrow">Журнал чертежей</p>
+    <h1>Блог</h1>
+    <p class="lead">Заметки о коде, кадре и аренде. <a href="/rss.xml">RSS-лента</a>.</p>
+  </section>
+  <section class="sec" aria-labelledby="posts-h">
+    <h2 id="posts-h"><span class="idx">{String(posts.length).padStart(2, '0')}</span>Записи</h2>
+    {posts.length === 0
+      ? <div class="state" role="status">Записей пока нет.</div>
+      : <PostList posts={posts} all={all} />}
+  </section>
+  {tags.length > 0 && (
+    <section class="sec" aria-labelledby="tags-h">
+      <h2 id="tags-h"><span class="idx">#</span>Теги</h2>
+      <ul class="tagcloud">
+        {tags.map((t) => <li><a href={`/blog/tags/${encodeURIComponent(t.tag)}`}>{t.tag} <span class="mono">{t.count}</span></a></li>)}
+      </ul>
+    </section>
+  )}
+</BaseLayout>
+<style>
+  .tagcloud { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .tagcloud a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tap); padding: 0 var(--space-4); border: 1px solid var(--text); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); text-decoration: none; }
+  .tagcloud a:hover { background: var(--accent-soft); }
+  .tagcloud .mono { color: var(--muted); }
+</style>

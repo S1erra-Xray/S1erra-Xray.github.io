@@ -1,5 +1,5 @@
 ---
-import PhotoLayout from '../../layouts/PhotoLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryGrid from '../../components/GalleryGrid.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import Button from '../../components/Button.astro';
@@ -12,19 +12,26 @@ const keys = {
   unsplash: (process.env.UNSPLASH_ACCESS_KEY ?? '').trim() || undefined,
 };
 const groups = await loadPosesOnce(poseCategories, keys);
+const toc = [
+  ...groups.map((g) => ({ id: `h-${g.category.id}`, label: g.category.label })),
+  { id: 'src-h', label: 'Источники и лицензии' },
+];
 const total = groups.reduce((n, g) => n + g.images.length, 0);
 ---
-<PhotoLayout
-  title="Позы для съёмки — референсы | S1erra Xray"
+<BaseLayout
+  section="photo"
+  toc={toc}
+  title="Позы для съёмки — референсы | Sierra"
   description="Подборка референсов поз для фотосъёмки из Pexels, Unsplash и Openverse с указанием авторов."
   ogImageAlt="Позы для съёмки"
 >
-  <section class="container container--wide hero">
+  <section class="hero">
+    <p class="eyebrow">Референсы</p>
     <h1>Позы для съёмки</h1>
-    <p class="muted">Подборка референсов из Pexels, Unsplash и Openverse (CC). Фото загружаются с CDN источников, у каждого указан автор.</p>
+    <p class="lead">Подборка референсов из Pexels, Unsplash и Openverse (CC). Фото загружаются с CDN источников, у каждого указан автор.</p>
   </section>
 
-  <section class="container container--wide" aria-labelledby="filter-h">
+  <section aria-labelledby="filter-h">
     <h2 id="filter-h" class="sr-only">Категории</h2>
     <nav class="chips" aria-label="Фильтр по категориям" data-filter>
       <a href="#all" class="chip" data-cat="all" aria-pressed="true">Все</a>
@@ -32,11 +39,11 @@ const total = groups.reduce((n, g) => n + g.images.length, 0);
     </nav>
   </section>
 
-  <div class="container container--wide" id="all">
+  <div id="all">
     {total === 0 && <div class="state state--error" role="status">Не удалось загрузить подборку: источники недоступны. Повторите позже.</div>}
-    {groups.map((g) => (
+    {groups.map((g, i) => (
       <section class="cat" id={`cat-${g.category.id}`} data-category={g.category.id} aria-labelledby={`h-${g.category.id}`}>
-        <h2 id={`h-${g.category.id}`}>{g.category.label}</h2>
+        <h2 id={`h-${g.category.id}`}><span class="idx">{String(i + 1).padStart(2, '0')}</span>{g.category.label}</h2>
         <GalleryGrid
           layout="uniform"
           label={g.category.label}
@@ -53,18 +60,18 @@ const total = groups.reduce((n, g) => n + g.images.length, 0);
     ))}
   </div>
 
-  <section class="container container--wide section" aria-labelledby="src-h">
-    <h2 id="src-h">Источники и лицензии</h2>
+  <section class="sec" aria-labelledby="src-h">
+    <h2 id="src-h"><span class="idx">—</span>Источники и лицензии</h2>
     <ul>
       <li><a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a> — фото с <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a>.</li>
       <li><a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a> — фото с <a href="https://unsplash.com/?utm_source=s1erra-xray-portfolio&utm_medium=referral" target="_blank" rel="noopener noreferrer">Unsplash</a>.</li>
       <li><a href="https://openverse.org" target="_blank" rel="noopener noreferrer">Openverse</a> — работы под лицензиями Creative Commons; лицензия указана у каждого фото.</li>
     </ul>
     <p class="muted">Подборка собирается при сборке сайта и обновляется раз в сутки. Фото не копируются на этот сайт.</p>
-    <Button href="/photo" variant="secondary">← К галерее</Button>
+    <Button href="/photo">← К галерее</Button>
   </section>
   <Lightbox />
-</PhotoLayout>
+</BaseLayout>
 <script>
   // Прогрессивное улучшение: без JS работают якорные ссылки на секции категорий.
   const chips = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-filter] .chip'));
@@ -82,11 +89,10 @@ const total = groups.reduce((n, g) => n + g.images.length, 0);
   if (cats.some((s) => s.dataset.category === fromHash)) apply(fromHash);
 </script>
 <style>
-  .hero { padding-block: var(--space-8) var(--space-5); }
-  .chips { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-2); margin-bottom: var(--space-6); }
-  .chip { flex: none; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-4); border: var(--border-w) solid var(--border); color: var(--fg); text-decoration: none; }
-  .chip:hover { border-color: var(--accent); }
-  .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0; }
+  .chip { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-4); border: 1px solid var(--text); border-radius: var(--radius-pill); color: var(--text); text-decoration: none; background: var(--surface); font-size: var(--text-sm); }
+  .chip:hover { background: var(--accent-soft); }
+  .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
   .cat { margin-bottom: var(--space-7); }
   .cat[hidden] { display: none; }
 </style>

@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import type { SectionId } from '../config/sections';
-import SectionHeader from '../components/SectionHeader.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import TocSidebar, { type TocItem } from '../components/TocSidebar.astro';
 import Footer from '../components/Footer.astro';
 
 export interface Props {
@@ -13,13 +14,14 @@ export interface Props {
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
-  showFooterContacts?: boolean;
+  /** Оглавление: только статические h2/h3 страницы (id должны существовать в разметке). */
+  toc?: TocItem[];
 }
-const { title, description, section = 'hub', ogImage, ogImageAlt, ogType = 'website', noindex = false, showFooterContacts = false } = Astro.props;
+const { title, description, section = 'hub', ogImage, ogImageAlt, ogType = 'website', noindex = false, toc = [] } = Astro.props;
 const site = Astro.site ?? new URL('https://s1erra-xray.github.io');
 const canonical = new URL(Astro.url.pathname, site).href;
-const image = new URL(ogImage ?? `/og/${section}.png`, site).href;
-const themeColor = { hub: '#131415', dev: '#0d1117', photo: '#0a0a0a', rent: '#1d4f91' }[section];
+const ogSection = section === 'blog' ? 'hub' : section; // отдельной OG-картинки блога нет
+const image = new URL(ogImage ?? `/og/${ogSection}.png`, site).href;
 ---
 <!doctype html>
 <html lang="ru">
@@ -28,12 +30,13 @@ const themeColor = { hub: '#131415', dev: '#0d1117', photo: '#0a0a0a', rent: '#1
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content={themeColor} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Sierra — блог" href="/rss.xml" />
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="S1erra Xray" />
+    <meta property="og:site_name" content="Sierra" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -48,10 +51,13 @@ const themeColor = { hub: '#131415', dev: '#0d1117', photo: '#0a0a0a', rent: '#1
     <meta name="twitter:image" content={image} />
     <slot name="head" />
   </head>
-  <body data-section={section}>
+  <body>
     <a class="skip-link" href="#main">К содержимому</a>
-    <SectionHeader section={section} />
-    <main id="main"><slot /></main>
-    <Footer section={section} showContacts={showFooterContacts}><slot name="footer" /></Footer>
+    <SiteHeader />
+    <div class:list={['shell', { 'shell--toc': toc.length > 0 }]}>
+      <main id="main"><slot /></main>
+      <TocSidebar items={toc} />
+    </div>
+    <Footer><slot name="footer" /></Footer>
   </body>
 </html>

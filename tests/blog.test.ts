@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { collectTags, formatDate, postLang, postNumber, postSlug, postsByTag, postsInLang, publishedSorted, translationOf, type PostLike } from '../src/lib/blog';
+import { collectTags, formatDate, isoDate, postLang, postNumber, postSlug, postsByTag, postsInLang, publishedSorted, translationOf, type PostLike } from '../src/lib/blog';
 
 const mk = (id: string, date: string, draft = false, tags: string[] = []): PostLike => ({
   id,
@@ -58,6 +58,8 @@ describe('blog utils', () => {
     expect(collectTags(l, 'en').map((t) => t.tag)).toEqual(['a', 'b']);
   });
   it('formats date as ISO day', () => {
-    expect(formatDate(new Date('2026-12-12T10:00:00Z'))).toBe('2026-12-12');
+    expect(formatDate(new Date('2026-12-12T10:00:00Z'))).toBe('12.12.2026');
+    expect(formatDate(new Date('2026-03-05T00:00:00Z'))).toBe('05.03.2026');
+    expect(isoDate(new Date('2026-12-12T10:00:00Z'))).toBe('2026-12-12');
   });
 });

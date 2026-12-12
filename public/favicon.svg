@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>rect{fill:#a8420f}line{stroke:#fff}@media (prefers-color-scheme:dark){rect{fill:#ff9a62}line{stroke:#1b1c19}}</style>
-  <rect width="64" height="64" rx="12"/>
-  <line x1="42" y1="14" x2="22" y2="50" stroke-width="8" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2640"/>
+      <stop offset="1" stop-color="#0d0c14"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="url(#bg)"/>
+  <line x1="42" y1="14" x2="22" y2="50" stroke="#ff9a62" stroke-width="8" stroke-linecap="round"/>
 </svg>

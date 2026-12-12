@@ -3,6 +3,8 @@ import Shape from '../../components/Shape.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Card from '../../components/Card.astro';
+import CardsSection from '../../components/CardsSection.astro';
+import ProcessSection from '../../components/ProcessSection.astro';
 import Button from '../../components/Button.astro';
 import { loc, locales, t, type Lang } from '../../i18n/index';
 import { localeUrl } from '../../i18n/url';
@@ -12,7 +14,6 @@ const lang = Astro.params.lang as Lang;
 const d = t(lang);
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const services = d.dev.services;
 const stack = d.dev.stackGroups;
 ---
 <BaseLayout
@@ -21,32 +22,22 @@ const stack = d.dev.stackGroups;
   title={d.dev.title}
   description={d.dev.description}
   ogImageAlt={d.dev.ogAlt}
-  toc={[{ id: 'services-h', label: d.dev.servicesH }, { id: 'projects-h', label: d.dev.projectsH }, { id: 'stack-h', label: d.dev.stackH }, ...stack.map((g, i) => ({ id: `stack-${i}`, label: g.group, level: 3 as const }))]}
+  toc={[{ id: 'services-h', label: d.dev.servicesH }, { id: 'projects-h', label: d.dev.projectsH }, { id: 'stack-h', label: d.dev.stackH }, { id: 'process-h', label: d.common.processH }]}
 >
   <section class="hero">
     <p class="eyebrow">$ whoami</p>
-    <h1>{d.sections.dev.slogan}</h1>
-    <p>{d.sections.dev.lead}</p>
+    <h1>{d.sections.dev.sloganBefore} <em>{d.sections.dev.sloganAccent}</em></h1>
+    <p class="lead">{d.sections.dev.leadBefore} <span class="accent">{d.sections.dev.leadAccent}</span></p>
     <p class="cta">
       <Button href="#projects">{d.dev.projectsBtn}</Button>
       <Button href="https://github.com/S1erra-Xray" variant="secondary" external>GitHub</Button>
     </p>
   </section>
 
-  <section id="services" class="sec" aria-labelledby="services-h">
-    <h2 id="services-h"><Shape index={0} />{d.dev.servicesH}</h2>
-    <div class="svcs">
-      {services.map((s, i) => (
-        <article class="svc">
-          <h3><Shape index={i} />{s.title}</h3>
-          <p>{s.description}</p>
-          {s.stack && s.stack.length > 0 && <ul class="tags" aria-label={d.common.stack}>{s.stack.map((t) => <li>{t}</li>)}</ul>}
-        </article>
-      ))}
-    </div>
+  <CardsSection lang={lang} id="services" heading={d.dev.servicesH} items={d.dev.services}>
     <p class="svc-note">{d.dev.servicesNote}</p>
     <p><Button href={`${localeUrl(lang)}#contacts`}>{d.dev.discuss}</Button></p>
-  </section>
+  </CardsSection>
 
   <section id="projects" class="sec" aria-labelledby="projects-h">
     <h2 id="projects-h"><Shape index={1} />{d.dev.projectsH}</h2>
@@ -68,22 +59,18 @@ const stack = d.dev.stackGroups;
   <section id="stack" class="sec" aria-labelledby="stack-h">
     <h2 id="stack-h"><Shape index={2} />{d.dev.stackH}</h2>
     <div class="stack">
-      {stack.map((g, i) => (
+      {stack.map((g) => (
         <div>
-          <h3 id={`stack-${i}`}>{g.group}</h3>
+          <h3>{g.group}</h3>
           <ul class="tags">{g.items.map((i) => <li>{i}</li>)}</ul>
         </div>
       ))}
     </div>
   </section>
 
+  <ProcessSection lang={lang} steps={d.dev.steps} index={3} />
 </BaseLayout>
 <style>
-  .svcs { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-  .svc { background: var(--surface); border: 1px solid var(--text); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
-  .svc h3 { margin: 0; font: 600 1.1rem var(--font-mono); display: flex; align-items: center; gap: var(--space-2); }
-  .svc p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
-  .svc .tags { margin-top: auto; }
   .svc-note { color: var(--muted); margin: var(--space-4) 0 var(--space-3); }
   .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .projs { display: grid; gap: var(--space-4); }

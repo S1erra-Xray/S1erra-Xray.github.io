@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate, postNumber, postSlug } from '../lib/blog';
+import { formatDate, isoDate, postNumber, postSlug } from '../lib/blog';
 import { t, type Lang } from '../i18n/index';
 import { localeUrl } from '../i18n/url';
 interface Props { lang: Lang; posts: CollectionEntry<'blog'>[]; all: CollectionEntry<'blog'>[] }
@@ -10,7 +10,7 @@ const d = t(lang);
 <ol class="posts">
   {posts.map((p) => (
     <li class="post">
-      <p class="meta mono"><span class="no">№ {postNumber(all, p.id)}</span><time datetime={formatDate(p.data.pubDate)}>{formatDate(p.data.pubDate)}</time></p>
+      <p class="meta mono"><span class="no">№ {postNumber(all, p.id)}</span><time datetime={isoDate(p.data.pubDate)}>{formatDate(p.data.pubDate)}</time></p>
       <h3><a href={localeUrl(lang, `/blog/${postSlug(p.id)}`)}>{p.data.title}</a></h3>
       <p class="desc">{p.data.description}</p>
       {p.data.tags.length > 0 && (

@@ -4,6 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryGrid from '../../components/GalleryGrid.astro';
 import DriveGallery from '../../components/DriveGallery.astro';
 import Lightbox from '../../components/Lightbox.astro';
+import CardsSection from '../../components/CardsSection.astro';
+import ProcessSection from '../../components/ProcessSection.astro';
 import Badge from '../../components/Badge.astro';
 import Button from '../../components/Button.astro';
 import { designConfig, designConfigured } from '../../config/design';
@@ -23,13 +25,19 @@ const m = d.design;
   description={m.description}
   ogImageAlt={m.ogAlt}
   toc={[
-    { id: 'what-h', label: m.whatH },
+    { id: 'services-h', label: m.servicesH },
     { id: 'gallery-h', label: m.worksH },
-    { id: 'process-h', label: m.processH },
+    { id: 'process-h', label: d.common.processH },
   ]}
 >
   <section class="hero">
-    <p class="eyebrow">{m.eyebrow}</p>
+    <p class="eyebrow eyebrow-icon">
+      <svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L13 13.8 10.2 11z" />
+        <path d="M10.2 11c-2 0-3.6 1.6-3.6 3.6 0 1.7-1.1 3.1-2.6 3.6 1 1.4 2.6 2.3 4.4 2.3 3.2 0 5.6-2.4 5.6-5.6 0-.4 0-.8-.1-1.1" />
+      </svg>
+      {m.eyebrow}
+    </p>
     <h1>{m.h1Before} <em>{m.h1Em}</em></h1>
     <p class="lead">{m.lead}</p>
     <p class="cta">
@@ -38,12 +46,7 @@ const m = d.design;
     </p>
   </section>
 
-  <section id="what" class="sec" aria-labelledby="what-h">
-    <h2 id="what-h"><Shape index={0} />{m.whatH}</h2>
-    <ul class="rows">
-      {m.what.map((x) => <li><strong>{x.t}</strong><span>{x.d}</span></li>)}
-    </ul>
-  </section>
+  <CardsSection lang={lang} id="services" heading={m.servicesH} items={m.services} />
 
   <section id="gallery" class="sec" aria-labelledby="gallery-h">
     <h2 id="gallery-h"><Shape index={1} />{m.worksH}</h2>
@@ -55,24 +58,10 @@ const m = d.design;
         </>}
   </section>
 
-  <section id="process" class="sec" aria-labelledby="process-h">
-    <h2 id="process-h"><Shape index={2} />{m.processH}</h2>
-    <ol class="steps">
-      {m.steps.map((x) => <li><strong>{x.t}</strong><span>{x.d}</span></li>)}
-    </ol>
-  </section>
+  <ProcessSection lang={lang} steps={m.steps} index={2} />
 
   <Lightbox lang={lang} />
 </BaseLayout>
 <style>
   .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .rows, .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
-  .rows li, .steps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
-  .steps li { counter-increment: s; grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.6fr); }
-  .steps li::before { content: "0" counter(s); font: var(--text-sm) var(--font-mono); color: var(--accent); padding-top: 0.2rem; }
-  @media (max-width: 52rem) {
-    .rows li, .steps li { grid-template-columns: 1fr; }
-    .steps li { grid-template-columns: 2.5rem 1fr; }
-    .steps li span { grid-column: 2; }
-  }
 </style>

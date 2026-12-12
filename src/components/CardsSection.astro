@@ -1,0 +1,31 @@
+---
+import Shape from './Shape.astro';
+import PlatformLogo, { type PlatformLogoName } from './PlatformLogo.astro';
+import { t, type Lang } from '../i18n/index';
+export interface CardItem { t: string; d: string; stack?: readonly string[]; logo?: PlatformLogoName }
+interface Props { lang: Lang; id: string; heading: string; items: readonly CardItem[]; index?: number }
+const { lang, id, heading, items, index = 0 } = Astro.props;
+const d = t(lang);
+---
+<section id={id} class="sec" aria-labelledby={`${id}-h`}>
+  <h2 id={`${id}-h`}><Shape index={index} />{heading}</h2>
+  <div class="svcs">
+    {items.map((s, i) => (
+      <article class="svc hover-card">
+        {s.logo && <PlatformLogo name={s.logo} />}
+        <h3>{!s.logo && <Shape index={i} />}{s.t}</h3>
+        <p>{s.d}</p>
+        {s.stack && s.stack.length > 0 && <ul class="tags" aria-label={d.common.stack}>{s.stack.map((x) => <li>{x}</li>)}</ul>}
+      </article>
+    ))}
+  </div>
+  <slot />
+</section>
+<style>
+  .svcs { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .svc { background: var(--surface); border: 1px solid var(--text); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+  .svc h3 { margin: 0; font: 600 1.1rem var(--font-mono); display: flex; align-items: center; gap: var(--space-2); }
+  .svc p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+  .tags { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .tags li { font: var(--text-sm) var(--font-mono); border: 1px solid var(--text); padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); background: var(--surface); }
+</style>

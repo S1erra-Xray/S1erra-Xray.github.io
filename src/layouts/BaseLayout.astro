@@ -62,7 +62,7 @@ const xDefault = hreflangs.find((h) => h.l === 'ru') ?? hreflangs[0];
         } catch (e) {}
       })();
     </script>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
     {hreflangs.map((h) => <link rel="alternate" hreflang={h.l} href={h.href} />)}
     {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.href} />}
     <link rel="alternate" type="application/rss+xml" title={d.common.blogRssTitle} href={`/${lang}/rss.xml`} />

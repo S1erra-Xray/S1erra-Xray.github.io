@@ -19,22 +19,6 @@ const projects = defineCollection({
   }),
 });
 
-/** Кейсы аренды. Метрики — плейсхолдеры (placeholder: true → бейдж «Пример»). */
-const cases = defineCollection({
-  loader: glob({ pattern: '*.json', base: './src/content/cases' }),
-  schema: z.object({
-    title: text,
-    summary: text,
-    platform: text,
-    period: text,
-    placeholder: z.boolean().default(true),
-    order: z.number().default(100),
-    metrics: z
-      .array(z.object({ label: text, before: z.string(), after: z.string() }))
-      .default([]),
-  }),
-});
-
 /** Блог: по файлу на язык и пост: src/content/blog/<ru|en>/<slug>.md (перевод связан одинаковым slug). draft: true — не попадает в список, RSS и sitemap. */
 const blog = defineCollection({
   loader: glob({ pattern: '{ru,en}/*.md', base: './src/content/blog' }),
@@ -49,4 +33,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { projects, cases, blog };
+export const collections = { projects, blog };

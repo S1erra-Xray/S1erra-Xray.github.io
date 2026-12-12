@@ -1,13 +1,12 @@
 ---
 import { contacts, contactHref, type ContactKey } from '../config/contacts';
-import Badge from './Badge.astro';
 import { t, type Lang } from '../i18n/index';
 interface Props { lang: Lang; keys?: ContactKey[] }
-const { lang, keys = ['telegram', 'whatsapp', 'email'] } = Astro.props;
+const { lang, keys = ['telegram', 'email'] } = Astro.props;
 const d = t(lang).contacts;
 const label = (k: ContactKey) => d.labels[k];
 const detail = (k: ContactKey) =>
-  k === 'telegram' ? `@${contacts.telegram.handle}` : k === 'whatsapp' ? `+${contacts.whatsapp.phone}` : contacts.email.address;
+  k === 'telegram' ? `@${contacts.telegram.handle}` : contacts.email.address;
 ---
 <div class="contacts-wrap">
   <ul class="contacts" aria-label={d.aria}>
@@ -19,7 +18,6 @@ const detail = (k: ContactKey) =>
       </li>
     ))}
   </ul>
-  {contacts.isPlaceholder && <p class="note"><Badge kind="placeholder" lang={lang} /> {d.noteBefore} <code>src/config/contacts.ts</code></p>}
 </div>
 <style>
   .contacts { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; gap: var(--space-4); flex-wrap: wrap; }

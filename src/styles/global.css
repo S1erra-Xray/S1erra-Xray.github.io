@@ -29,6 +29,17 @@ a:hover { text-decoration-thickness: 2px; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition: none !important; }
 }
 
+/* Общая лёгкая реакция карточек на наведение: сдвиг вверх-влево и жёсткая акцентная тень.
+   - translate (а не transform) не конфликтует с позиционированием через transform;
+   - steps: сдвиг целыми пикселями, без дрожания 1px-рамки на дробных смещениях;
+   - ::after под содержимым закрывает полосу, освобождённую сдвигом: курсор у края
+     не выпадает из карточки, и наведение не мигает. */
+.hover-card { position: relative; transition: translate 0.2s steps(3, end), box-shadow 0.2s ease; }
+@media (hover: hover) {
+  .hover-card:hover, .hover-card:focus-within { translate: -3px -3px; box-shadow: 3px 3px 0 var(--accent); }
+  .hover-card:hover::after { content: ""; position: absolute; inset: 0 -4px -4px 0; z-index: -1; }
+}
+
 .mono { font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.02em; }
 .muted, .note { color: var(--muted); }
 .note { font-size: var(--text-sm); }
@@ -48,9 +59,12 @@ h3 { font-size: var(--text-xl); }
 h4 { font-size: var(--text-lg); }
 p { margin: 0 0 var(--space-4); max-width: 68ch; text-wrap: pretty; }
 .eyebrow { font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.02em; color: var(--accent); text-transform: uppercase; margin: 0 0 var(--space-3); }
+.eyebrow-icon { display: flex; align-items: center; gap: 0.5em; }
 .lead { font-size: 1.25rem; max-width: 40rem; }
 .sub { font: italic 1.2rem var(--font-display); color: var(--muted); margin: -0.5rem 0 var(--space-4); }
 code { font-family: var(--font-mono); background: var(--accent-soft); padding: 0 0.3em; }
+/* акцентное выделение в текстах из i18n: <span class="accent">…</span> */
+.accent { color: var(--accent); font-weight: 700; }
 hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-5) 0; }
 
 /* ---------- каркас ---------- */
@@ -88,7 +102,8 @@ main { min-width: 0; }
 .cm.br { right: -14px; bottom: -14px; border-left-width: 1px; border-top-width: 1px; }
 .hero-p { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: var(--space-5); align-items: center; }
 .hero-p .film { justify-self: end; transform: rotate(1.5deg); }
-@media (max-width: 64rem) { .hero-p { grid-template-columns: minmax(0, 1fr); } .hero-p .film { justify-self: start; transform: none; margin-top: var(--space-5); } }
+.hero-p h1 { font-size: clamp(2rem, 4.6vw, 3.6rem); }
+@media (max-width: 64rem) { .hero-p { grid-template-columns: minmax(0, 1fr); } .hero-p .film { justify-self: start; transform: none; margin-top: var(--space-5); } .hero-p h1 { font-size: var(--text-hero); } }
 
 /* ---------- состояния ---------- */
 .state { border: 1px dashed var(--mat-line); background: var(--surface); padding: var(--space-6); text-align: center; color: var(--muted); }

@@ -5,6 +5,8 @@ import GalleryGrid from '../../../components/GalleryGrid.astro';
 import DriveGallery from '../../../components/DriveGallery.astro';
 import Lightbox from '../../../components/Lightbox.astro';
 import Badge from '../../../components/Badge.astro';
+import CardsSection from '../../../components/CardsSection.astro';
+import ProcessSection from '../../../components/ProcessSection.astro';
 import Button from '../../../components/Button.astro';
 import { driveConfigured, photoConfig } from '../../../config/photo';
 import { demoItems } from '../../../lib/demo';
@@ -17,20 +19,28 @@ const d = t(lang);
 <BaseLayout
   lang={lang}
   section="photo"
-  toc={[{ id: 'gallery-h', label: d.photo.worksH }]}
+  toc={[{ id: 'services-h', label: d.photo.servicesH }, { id: 'gallery-h', label: d.photo.worksH }, { id: 'process-h', label: d.common.processH }]}
   title={d.photo.title}
   description={d.photo.description}
   ogImageAlt={d.photo.ogAlt}
 >
   <section class="hero">
-    <p class="eyebrow">{d.photo.eyebrow}</p>
-    <h1>{d.sections.photo.slogan}</h1>
+    <p class="eyebrow eyebrow-icon">
+      <svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" />
+        <circle cx="12" cy="13" r="4" />
+      </svg>
+      {d.photo.eyebrow}
+    </p>
+    <h1>{d.sections.photo.sloganBefore}<br /> <em>{d.sections.photo.sloganEm}</em></h1>
     <p class="lead">{d.sections.photo.lead}</p>
     <p class="cta"><Button href="#gallery">{d.photo.galleryBtn}</Button></p>
   </section>
 
+  <CardsSection lang={lang} id="services" heading={d.photo.servicesH} items={d.photo.services} />
+
   <section id="gallery" class="sec" aria-labelledby="gallery-h">
-    <h2 id="gallery-h"><Shape index={0} />{d.photo.worksH}</h2>
+    <h2 id="gallery-h"><Shape index={1} />{d.photo.worksH}</h2>
     {driveConfigured
       ? <DriveGallery lang={lang} folderId={photoConfig.folderId} apiKey={photoConfig.apiKey} pageSize={photoConfig.pageSize} albums={photoConfig.albums} />
       : <>
@@ -38,6 +48,8 @@ const d = t(lang);
           <GalleryGrid lang={lang} items={demoItems(lang)} label={d.photo.demoLabel} />
         </>}
   </section>
+
+  <ProcessSection lang={lang} steps={d.photo.steps} index={2} />
 
   <Lightbox lang={lang} />
 </BaseLayout>

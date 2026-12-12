@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import minify from './src/integrations/minify.mjs';
 
 // Статический сайт для GitHub Pages (user-site: корень домена, base = /).
 // Два языка: /ru/... и /en/... (встроенный i18n Astro), корень `/` — страница выбора языка.
@@ -32,6 +33,8 @@ export default defineConfig({
         return !/\/404\/?$/.test(p) && p !== '/';
       },
     }),
+    // последней: минификация HTML и обфускация JS в готовом dist/
+    minify(),
   ],
   // Для dev в Docker (compose.dev.yml): опрос файлов, чтобы HMR видел правки
   // в примонтированной папке на Windows/WSL2 и macOS. На сборку не влияет.

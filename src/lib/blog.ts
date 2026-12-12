@@ -54,4 +54,8 @@ export function postNumber<T extends PostLike>(posts: readonly T[], id: string):
   return String(i + 1).padStart(3, '0');
 }
 
-export const formatDate = (d: Date): string => d.toISOString().slice(0, 10);
+/** ISO-дата «ГГГГ-ММ-ДД» для атрибута datetime. */
+export const isoDate = (d: Date): string => d.toISOString().slice(0, 10);
+
+/** Отображаемая дата «ДД.ММ.ГГГГ» (UTC, как и во frontmatter). */
+export const formatDate = (d: Date): string => isoDate(d).split('-').reverse().join('.');

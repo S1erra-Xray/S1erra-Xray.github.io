@@ -1,0 +1,119 @@
+---
+import Shape from './Shape.astro';
+import { t, type Lang } from '../i18n/index';
+import { CYCLE_RADIUS, arrowShape, cycleArrowAngles, cycleNodes } from '../lib/cycle';
+export interface ProcessStep { t: string; d: string }
+interface Props { lang: Lang; steps: readonly ProcessStep[]; index?: number }
+const { lang, steps, index = 0 } = Astro.props;
+const d = t(lang);
+const nodes = cycleNodes(steps.length);
+const arrowAngles = cycleArrowAngles(steps.length);
+const arrow = arrowShape();
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section id="process" class="sec" aria-labelledby="process-h">
+  <h2 id="process-h"><Shape index={index} />{d.common.processH}</h2>
+  <div class="cycle-wrap"><div class="cycle">
+    <!-- кольцо, стрелки по часовой и номера шагов; последний шаг замыкается на первый -->
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <circle cx="50" cy="50" r={CYCLE_RADIUS} class="track" />
+      {arrowAngles.map((a) => (
+        <g class="arrow" data-angle={a} transform={`rotate(${a} 50 50)`}>
+          <path class="tail" d={arrow.tail} />
+          <polygon class="head" points={arrow.head} />
+        </g>
+      ))}
+      {nodes.map((p, i) => (
+        <g class="node">
+          <circle cx={p.x} cy={p.y} r="6" />
+          <text x={p.x} y={p.y} dy="0.35em">{num(i)}</text>
+        </g>
+      ))}
+      <!-- центр: замкнутый круг со стрелкой по часовой — цикл повторяется -->
+      <g class="loop">
+        <circle cx="50" cy="50" r="4.5" />
+        <polygon points="51.8,45.5 49.2,43.8 49.2,47.2" />
+      </g>
+    </svg>
+    <ol class="steps">
+      {steps.map((x, i) => (
+        <li class="hover-card" style={`--x:${nodes[i].x}%;--y:${nodes[i].y}%`}>
+          <span class="n">{num(i)}</span>
+          <strong>{x.t}</strong>
+          <span class="desc">{x.d}</span>
+        </li>
+      ))}
+    </ol>
+  </div></div>
+</section>
+<style>
+  .cycle-wrap { container-type: inline-size; }
+  .cycle { position: relative; }
+  .ring { width: min(100%, 15rem); margin: 0 auto var(--space-4); overflow: visible; }
+  .track { fill: none; stroke: var(--muted); stroke-opacity: 0.5; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .tail { fill: none; stroke: var(--accent); stroke-width: 1.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .head { fill: var(--accent); }
+  .node circle { fill: var(--bg); stroke: var(--accent); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .node text { text-anchor: middle; fill: var(--accent); font-family: var(--font-mono); font-size: 5px; }
+  .loop { transform-origin: 50px 50px; }
+  .loop circle { fill: none; stroke: var(--muted); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  .loop polygon { fill: var(--muted); }
+
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: grid; grid-template-columns: 2.5rem 1fr; column-gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+  .n { grid-row: span 2; font: var(--text-sm) var(--font-mono); color: var(--accent); padding-top: 0.2rem; }
+  .desc { color: var(--muted); }
+
+  /* узкий блок: шаги — строки списка, а не карточки, поэтому без реакции на наведение */
+  @container (max-width: 39.99rem) {
+    .steps li:hover, .steps li:focus-within { box-shadow: none; }
+  }
+
+  /* широкий блок: шаги-карточки стоят прямо на кольце */
+  @container (min-width: 40rem) {
+    .cycle { width: min(100%, 44rem); aspect-ratio: 1; margin-inline: auto; }
+    .ring { position: absolute; inset: 0; width: 100%; margin: 0; }
+    .node { display: none; }
+    .loop { transform: scale(0.7); }
+    .steps li {
+      position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+      width: 11rem; display: block; text-align: center; padding: var(--space-3);
+      background: var(--bg); border: 1px solid var(--line);
+    }
+    .n { display: block; padding: 0; }
+    .steps strong { display: block; }
+    .desc { display: block; font-size: var(--text-sm); line-height: 1.45; margin-top: 0.25rem; }
+  }
+</style>
+<script>
+  // Центрирует стрелки в видимом просвете кольца между карточками: карточки разной высоты,
+  // поэтому середина между центрами шагов не совпадает с серединой просвета. Без JS остаётся она.
+  import { arrowShape, gapArrow, type CycleRect } from '../lib/cycle';
+
+  function layout(cycle: HTMLElement): void {
+    const svg = cycle.querySelector<SVGSVGElement>('svg.ring');
+    const cards = [...cycle.querySelectorAll<HTMLElement>('.steps li')];
+    const arrows = [...cycle.querySelectorAll<SVGGElement>('.arrow')];
+    if (!svg || arrows.length !== cards.length) return;
+    const onRing = getComputedStyle(cards[0]).position === 'absolute';
+    const box = svg.getBoundingClientRect();
+    const k = 100 / box.width;
+    const rects: CycleRect[] = cards.map((c) => {
+      const r = c.getBoundingClientRect();
+      return { left: (r.left - box.left) * k, right: (r.right - box.left) * k, top: (r.top - box.top) * k, bottom: (r.bottom - box.top) * k };
+    });
+    arrows.forEach((g, i) => {
+      const { angle, span } = onRing ? gapArrow(i, rects) : { angle: Number(g.dataset.angle), span: undefined };
+      const shape = arrowShape(span);
+      g.setAttribute('transform', `rotate(${angle} 50 50)`);
+      g.querySelector('.tail')?.setAttribute('d', shape.tail);
+      g.querySelector('.head')?.setAttribute('points', shape.head);
+    });
+  }
+
+  for (const cycle of document.querySelectorAll<HTMLElement>('.cycle')) {
+    const observer = new ResizeObserver(() => layout(cycle));
+    observer.observe(cycle);
+    cycle.querySelectorAll('.steps li').forEach((li) => observer.observe(li));
+  }
+</script>

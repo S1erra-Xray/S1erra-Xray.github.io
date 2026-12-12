@@ -1,0 +1,26 @@
+# Локальная разработка в Docker с горячей перезагрузкой.
+#   docker compose -f compose.dev.yml up --build
+# Сайт: http://localhost:4321
+# Правки в src/, public/ и конфигах применяются сразу (HMR).
+# После изменения package.json / pnpm-lock.yaml:
+#   docker compose -f compose.dev.yml up --build --renew-anon-volumes
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "${DEV_PORT:-4321}:4321"
+    volumes:
+      # исходники с диска — изменения видны мгновенно
+      - ./:/app
+      # node_modules и кэш Astro — внутри контейнера, не с хоста
+      - /app/node_modules
+      - /app/.astro
+    environment:
+      # Опрос файлов вместо событий ФС. Нужен на Windows/WSL2 и macOS,
+      # где события об изменениях в примонтированных папках не доходят до контейнера.
+      ASTRO_DEV_POLLING: ${ASTRO_DEV_POLLING:-true}
+      PUBLIC_DRIVE_FOLDER_ID: ${PUBLIC_DRIVE_FOLDER_ID:-}
+      PUBLIC_DRIVE_API_KEY: ${PUBLIC_DRIVE_API_KEY:-}
+    restart: "no"

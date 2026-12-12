@@ -1,11 +1,14 @@
 {
-  "title": "Квартира-студия в центре",
-  "summary": "Пример структуры кейса: что было, что сделано, как изменились показатели. Данные демонстрационные.",
+  "title": { "ru": "Квартира-студия в центре", "en": "City-centre studio apartment" },
+  "summary": {
+    "ru": "Пример структуры кейса: что было, что сделано, как изменились показатели. Данные демонстрационные.",
+    "en": "A sample case structure: where we started, what was done, how the numbers changed. Demo data."
+  },
   "platform": "Airbnb · Booking",
-  "period": "3 месяца (пример)",
+  "period": { "ru": "3 месяца (пример)", "en": "3 months (example)" },
   "order": 10,
   "metrics": [
-    { "label": "Загрузка, %", "before": "00", "after": "00" },
-    { "label": "Средний чек, ₽", "before": "0000", "after": "0000" }
+    { "label": { "ru": "Загрузка, %", "en": "Occupancy, %" }, "before": "00", "after": "00" },
+    { "label": { "ru": "Средний чек, ₽", "en": "Average booking, ₽" }, "before": "0000", "after": "0000" }
   ]
 }

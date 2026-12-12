@@ -2,12 +2,15 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+/** Локализуемое поле: просто строка (одинакова для обоих языков) или { ru, en }. */
+const text = z.union([z.string(), z.object({ ru: z.string(), en: z.string() })]);
+
 /** Dev-проекты: один JSON-файл на проект в src/content/projects/. */
 const projects = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/projects' }),
   schema: z.object({
-    title: z.string(),
-    description: z.string(),
+    title: text,
+    description: text,
     stack: z.array(z.string()).default([]),
     repo: z.url().optional(),
     demo: z.url().optional(),
@@ -20,21 +23,21 @@ const projects = defineCollection({
 const cases = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/cases' }),
   schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    platform: z.string(),
-    period: z.string(),
+    title: text,
+    summary: text,
+    platform: text,
+    period: text,
     placeholder: z.boolean().default(true),
     order: z.number().default(100),
     metrics: z
-      .array(z.object({ label: z.string(), before: z.string(), after: z.string() }))
+      .array(z.object({ label: text, before: z.string(), after: z.string() }))
       .default([]),
   }),
 });
 
-/** Блог: один Markdown-файл на пост в src/content/blog/. draft: true — не попадает в список, RSS и sitemap. */
+/** Блог: по файлу на язык и пост: src/content/blog/<ru|en>/<slug>.md (перевод связан одинаковым slug). draft: true — не попадает в список, RSS и sitemap. */
 const blog = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
+  loader: glob({ pattern: '{ru,en}/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

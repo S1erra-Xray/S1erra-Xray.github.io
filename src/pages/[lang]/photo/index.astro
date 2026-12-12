@@ -11,6 +11,7 @@ import Button from '../../../components/Button.astro';
 import { driveConfigured, photoConfig } from '../../../config/photo';
 import { demoItems } from '../../../lib/demo';
 import { locales, t, type Lang } from '../../../i18n/index';
+import { localeUrl } from '../../../i18n/url';
 
 export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
@@ -34,7 +35,10 @@ const d = t(lang);
     </p>
     <h1>{d.sections.photo.sloganBefore}<br /> <em>{d.sections.photo.sloganEm}</em></h1>
     <p class="lead">{d.sections.photo.lead}</p>
-    <p class="cta"><Button href="#gallery">{d.photo.galleryBtn}</Button></p>
+    <p class="cta">
+      <Button href="#gallery">{d.photo.galleryBtn}</Button>
+      <Button href={`${localeUrl(lang)}#contacts`} variant="secondary">{d.photo.orderBtn}</Button>
+    </p>
   </section>
 
   <CardsSection lang={lang} id="services" heading={d.photo.servicesH} items={d.photo.services} />

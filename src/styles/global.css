@@ -24,6 +24,16 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* ---------- скроллбар под тему ---------- */
+:root { --sb-w: 12px; }
+@media (max-width: 40rem) { :root { --sb-w: 8px; } }
+html { scrollbar-color: var(--line) var(--bg); scrollbar-width: thin; }
+::-webkit-scrollbar { width: var(--sb-w); height: var(--sb-w); }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line); border: 2px solid var(--bg); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+::-webkit-scrollbar-corner { background: var(--bg); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition: none !important; }
@@ -116,6 +126,7 @@ main { min-width: 0; }
 .prose ul, .prose ol { padding-left: 1.4rem; margin: 0 0 var(--space-4); }
 .prose li { margin-bottom: var(--space-2); }
 .prose blockquote { margin: var(--space-4) 0; padding: var(--space-2) var(--space-4); border-left: 3px solid var(--accent); background: var(--surface); color: var(--muted); }
-.prose pre { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--text); padding: var(--space-3) var(--space-4); overflow: auto; font: 0.875rem/1.55 var(--font-mono); }
+.prose pre { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--text); padding: var(--space-3) var(--space-4); overflow: auto; font: 0.875rem/1.55 var(--font-mono); scrollbar-color: var(--line) var(--surface); }
+.prose pre::-webkit-scrollbar-track { background: var(--surface); }
 .prose pre code { background: none; padding: 0; }
 .prose img { border: 1px solid var(--mat-line); padding: 0.5rem; background: var(--mat); }

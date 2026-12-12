@@ -133,6 +133,7 @@ export const en: Dict = {
     ogAlt: 'Sierra — photographer',
     eyebrow: 'Photo gallery',
     galleryBtn: 'Gallery',
+    orderBtn: 'Order',
     servicesH: 'Services',
     services: [
       { t: 'Portraits', d: 'Individual and couple sessions outdoors or in a studio.' },
@@ -216,6 +217,7 @@ export const en: Dict = {
     h1Em: 'from listing to report',
     lead: 'I take over the day-to-day with guests and platforms, so owners get a clear, readable result.',
     servicesBtn: 'Services',
+    orderBtn: 'Order',
     servicesH: 'Services',
     services: [
       { t: 'Listing setup and copywriting', d: 'Description, amenities structure, photo order, house rules.' },

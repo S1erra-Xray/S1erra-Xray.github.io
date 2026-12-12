@@ -4,6 +4,7 @@ import Button from '../../components/Button.astro';
 import CardsSection from '../../components/CardsSection.astro';
 import ProcessSection from '../../components/ProcessSection.astro';
 import { locales, t, type Lang } from '../../i18n/index';
+import { localeUrl } from '../../i18n/url';
 
 export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
@@ -35,6 +36,7 @@ const m = d.manager;
     <p class="lead">{m.lead}</p>
     <p class="cta">
       <Button href="#services-h">{m.servicesBtn}</Button>
+      <Button href={`${localeUrl(lang)}#contacts`} variant="secondary">{m.orderBtn}</Button>
     </p>
   </section>
 

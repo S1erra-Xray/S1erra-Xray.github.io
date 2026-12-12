@@ -13,7 +13,7 @@ const d = t(lang);
     {items.map((s, i) => (
       <article class="svc hover-card">
         {s.logo && <PlatformLogo name={s.logo} />}
-        <h3>{!s.logo && <Shape index={i} />}{s.t}</h3>
+        <h3>{!s.logo && <span class="svc-num mono">{String(i + 1).padStart(2, '0')}</span>}{s.t}</h3>
         <p>{s.d}</p>
         {s.stack && s.stack.length > 0 && <ul class="tags" aria-label={d.common.stack}>{s.stack.map((x) => <li>{x}</li>)}</ul>}
       </article>
@@ -25,6 +25,7 @@ const d = t(lang);
   .svcs { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
   .svc { background: var(--surface); border: 1px solid var(--text); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
   .svc h3 { margin: 0; font: 600 1.1rem var(--font-mono); display: flex; align-items: center; gap: var(--space-2); }
+  .svc-num { color: var(--accent); }
   .svc p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
   .tags { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .tags li { font: var(--text-sm) var(--font-mono); border: 1px solid var(--text); padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); background: var(--surface); }

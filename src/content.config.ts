@@ -32,4 +32,18 @@ const cases = defineCollection({
   }),
 });
 
-export const collections = { projects, cases };
+/** Блог: один Markdown-файл на пост в src/content/blog/. draft: true — не попадает в список, RSS и sitemap. */
+const blog = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+    cover: z.url().optional(),
+  }),
+});
+
+export const collections = { projects, cases, blog };

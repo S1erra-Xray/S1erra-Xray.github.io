@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-12
+
+### Changed
+- Нумерация заголовков разделов заменена геометрическими фигурами.
+- Иконка вкладки — оранжевый слеш.
+- Название вкладки — Sierra.
+
+### Removed
+- Подборка поз `/photo/poses` и интеграции с фотостоками (Pexels, Unsplash, Openverse); ежедневная пересборка по расписанию.
+
 ## [0.3.1] - 2026-12-12
 
 ### Changed
@@ -54,7 +64,8 @@
 - Подборка поз из Pexels/Unsplash с fallback на Openverse и атрибуцией.
 - OG-картинки и favicon, workflow деплоя на GitHub Pages, `docker-compose.demo.yml`.
 
-[Unreleased]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.1.0...v0.2.0

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#131412"/>
-  <line x1="42" y1="14" x2="22" y2="50" stroke="#ff9a62" stroke-width="8" stroke-linecap="round"/>
+  <style>rect{fill:#a8420f}line{stroke:#fff}@media (prefers-color-scheme:dark){rect{fill:#ff9a62}line{stroke:#1b1c19}}</style>
+  <rect width="64" height="64" rx="12"/>
+  <line x1="42" y1="14" x2="22" y2="50" stroke-width="8" stroke-linecap="round"/>
 </svg>

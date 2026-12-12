@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-12
+
+### Changed
+- Превью ссылок: единый стиль «Чертёж», заголовок «Sierra», отдельная картинка блога.
+- Ник «Sierra» вместо «S1erra Xray» в подписях и метаданных.
+- Подписи кадров в «Фотограф» — геометрические фигуры вместо номеров.
+- Цитата в подвале каждой страницы.
+
 ## [0.4.0] - 2026-12-12
 
 ### Changed
@@ -65,6 +73,7 @@
 - OG-картинки и favicon, workflow деплоя на GitHub Pages, `docker-compose.demo.yml`.
 
 [Unreleased]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.4.0...HEAD
+[0.4.1]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.2.0...v0.3.0

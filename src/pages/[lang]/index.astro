@@ -53,9 +53,9 @@ const roles = ['dev', 'photo', 'design', 'manager', 'blog'] as const;
   <section id="about" class="sec">
     <h2><Shape index={1} />{d.about.title}</h2>
     <p class="sub">{d.about.subtitle}</p>
-    <figure class="quote"><blockquote>{d.about.quote}</blockquote></figure>
     {about.isPlaceholder && <p><Badge kind="placeholder" lang={lang} /></p>}
     {d.about.paragraphs.map((t) => <p>{t}</p>)}
+    <figure class="quote"><blockquote>{d.about.quote}</blockquote></figure>
   </section>
 
   <section id="contacts" class="sec">
@@ -65,7 +65,7 @@ const roles = ['dev', 'photo', 'design', 'manager', 'blog'] as const;
   </section>
 </BaseLayout>
 <style>
-  .quote { margin: 0 0 var(--space-4); }
+  .quote { margin: var(--space-4) 0 0; }
   .quote blockquote { margin: 0; padding: 0.15rem 0 0.15rem var(--space-3); border-left: 2px solid var(--accent); font-family: var(--font-display, Fraunces, Georgia, serif); font-style: italic; font-size: var(--text-lg, 1.125rem); line-height: 1.4; color: var(--muted); max-width: 40ch; }
   .roles { display: grid; gap: var(--space-4); grid-template-columns: repeat(2, 1fr); }
   .role { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); background: var(--surface); border: 1px solid var(--text); color: var(--text); text-decoration: none; position: relative; min-height: 14rem; }

@@ -60,6 +60,7 @@ export const ru = {
     noteBefore: 'Контакты — заглушки в',
     labels: { telegram: 'Telegram', whatsapp: 'WhatsApp', email: 'E-mail' },
   },
+  // Тексты блока «Обо мне» на главной — редактируйте здесь.
   about: {
     title: 'Обо мне',
     subtitle: 'Коротко о человеке за тремя ремёслами',

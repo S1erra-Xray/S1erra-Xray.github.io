@@ -59,6 +59,7 @@ export const en: Dict = {
     noteBefore: 'Contacts are placeholders in',
     labels: { telegram: 'Telegram', whatsapp: 'WhatsApp', email: 'Email' },
   },
+  // Тексты блока «Обо мне» на главной — редактируйте здесь.
   about: {
     title: 'About me',
     subtitle: 'A short note on the person behind three crafts',

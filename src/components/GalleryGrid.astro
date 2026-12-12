@@ -1,9 +1,9 @@
 ---
+import Shape from './Shape.astro';
 /** Сетка фото «контактный лист»: кадр на паспарту + моно-номер. Каждый элемент — ссылка на полный размер; Lightbox подхватывает [data-lightbox]. */
 export interface GalleryItem { src: string; full?: string; alt: string; width?: number; height?: number; caption?: string }
 interface Props { items: GalleryItem[]; label?: string; layout?: 'masonry' | 'uniform'; emptyText?: string }
 const { items, label = 'Галерея', layout = 'masonry', emptyText = 'Фото пока нет.' } = Astro.props;
-const no = (i: number) => `№ ${String(i + 1).padStart(3, '0')}`;
 ---
 {items.length === 0
   ? <div class="state" role="status">{emptyText}</div>
@@ -15,7 +15,7 @@ const no = (i: number) => `№ ${String(i + 1).padStart(3, '0')}`;
               <img src={it.src} alt={it.alt} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" width={it.width} height={it.height} />
             </a>
           </div>
-          <p class="mono cap">{no(i)}</p>
+          <p class="cap"><Shape index={i} /></p>
         </li>
       ))}
     </ul>}
@@ -27,5 +27,5 @@ const no = (i: number) => `№ ${String(i + 1).padStart(3, '0')}`;
   .mat img { width: 100%; height: auto; background: #808080; transition: opacity var(--dur); }
   .gal--uniform .mat img { aspect-ratio: 3 / 2; object-fit: cover; }
   .mat a:hover img { opacity: 0.9; }
-  .cap { margin: 0.4rem 0 0; color: var(--muted); letter-spacing: 0.08em; }
+  .cap { margin: 0.5rem 0 0; display: flex; color: var(--muted); }
 </style>

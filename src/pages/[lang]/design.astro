@@ -1,0 +1,78 @@
+---
+import Shape from '../../components/Shape.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import DriveGallery from '../../components/DriveGallery.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+import { designConfig, designConfigured } from '../../config/design';
+import { demoItems } from '../../lib/demo';
+import { locales, t, type Lang } from '../../i18n/index';
+import { localeUrl } from '../../i18n/url';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const m = d.design;
+---
+<BaseLayout
+  lang={lang}
+  section="design"
+  title={m.title}
+  description={m.description}
+  ogImageAlt={m.ogAlt}
+  toc={[
+    { id: 'what-h', label: m.whatH },
+    { id: 'gallery-h', label: m.worksH },
+    { id: 'process-h', label: m.processH },
+  ]}
+>
+  <section class="hero">
+    <p class="eyebrow">{m.eyebrow}</p>
+    <h1>{m.h1Before} <em>{m.h1Em}</em></h1>
+    <p class="lead">{m.lead}</p>
+    <p class="cta">
+      <Button href="#gallery">{m.galleryBtn}</Button>
+      <Button href={`${localeUrl(lang)}#contacts`} variant="secondary">{m.orderBtn}</Button>
+    </p>
+  </section>
+
+  <section id="what" class="sec" aria-labelledby="what-h">
+    <h2 id="what-h"><Shape index={0} />{m.whatH}</h2>
+    <ul class="rows">
+      {m.what.map((x) => <li><strong>{x.t}</strong><span>{x.d}</span></li>)}
+    </ul>
+  </section>
+
+  <section id="gallery" class="sec" aria-labelledby="gallery-h">
+    <h2 id="gallery-h"><Shape index={1} />{m.worksH}</h2>
+    {designConfigured
+      ? <DriveGallery lang={lang} folderId={designConfig.folderId} apiKey={designConfig.apiKey} pageSize={designConfig.pageSize} albums={designConfig.albums} fallback={m.fallbackAlt} shown={m.shown} />
+      : <>
+          <p><Badge kind="placeholder" lang={lang} /> {m.demoNotice}</p>
+          <GalleryGrid lang={lang} items={demoItems(lang, 6, 'design')} label={m.demoLabel} />
+        </>}
+  </section>
+
+  <section id="process" class="sec" aria-labelledby="process-h">
+    <h2 id="process-h"><Shape index={2} />{m.processH}</h2>
+    <ol class="steps">
+      {m.steps.map((x) => <li><strong>{x.t}</strong><span>{x.d}</span></li>)}
+    </ol>
+  </section>
+
+  <Lightbox lang={lang} />
+</BaseLayout>
+<style>
+  .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .rows, .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .rows li, .steps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .steps li { counter-increment: s; grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.6fr); }
+  .steps li::before { content: "0" counter(s); font: var(--text-sm) var(--font-mono); color: var(--accent); padding-top: 0.2rem; }
+  @media (max-width: 52rem) {
+    .rows li, .steps li { grid-template-columns: 1fr; }
+    .steps li { grid-template-columns: 2.5rem 1fr; }
+    .steps li span { grid-column: 2; }
+  }
+</style>

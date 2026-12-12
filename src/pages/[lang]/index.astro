@@ -13,7 +13,7 @@ export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } })
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
 
-const roles = ['dev', 'photo', 'manager', 'blog'] as const;
+const roles = ['dev', 'photo', 'design', 'manager', 'blog'] as const;
 ---
 <BaseLayout
   lang={lang}

@@ -25,6 +25,7 @@ jobs:
           node-version: 24
         env:
           PUBLIC_DRIVE_FOLDER_ID: ${{ vars.PUBLIC_DRIVE_FOLDER_ID }}
+          PUBLIC_DRIVE_DESIGN_FOLDER_ID: ${{ vars.PUBLIC_DRIVE_DESIGN_FOLDER_ID }}
           PUBLIC_DRIVE_API_KEY: ${{ vars.PUBLIC_DRIVE_API_KEY }}
 
   deploy:

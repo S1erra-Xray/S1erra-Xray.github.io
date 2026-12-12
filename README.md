@@ -101,6 +101,10 @@ docker compose -f compose.dev.yml up --build
    PUBLIC_DRIVE_API_KEY=...
    ```
 
+### Дизайн: отдельная папка (`/<lang>/design`)
+
+Раздел «Дизайнер» берёт работы из **отдельной** папки Google Drive: ID — в `PUBLIC_DRIVE_DESIGN_FOLDER_ID` (GitHub Variables и `.env`, рядом с остальными), **тот же** API-ключ `PUBLIC_DRIVE_API_KEY`. Подпапки = категории («Логотипы», «Баннеры», «Обложки»), папка должна быть доступна «Всем, у кого есть ссылка». Параметры — `src/config/design.ts`. Без `PUBLIC_DRIVE_DESIGN_FOLDER_ID` страница показывает демо-заглушки с бейджем.
+
 Вся логика URL Drive — в `src/lib/drive.ts`, параметры (размер порции, альбомы) — в `src/config/photo.ts`. Фото грузятся порциями (кнопка «Показать ещё» + IntersectionObserver), миниатюры `loading=lazy`.
 
 ## Контакты

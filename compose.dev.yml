@@ -22,5 +22,6 @@ services:
       # где события об изменениях в примонтированных папках не доходят до контейнера.
       ASTRO_DEV_POLLING: ${ASTRO_DEV_POLLING:-true}
       PUBLIC_DRIVE_FOLDER_ID: ${PUBLIC_DRIVE_FOLDER_ID:-}
+      PUBLIC_DRIVE_DESIGN_FOLDER_ID: ${PUBLIC_DRIVE_DESIGN_FOLDER_ID:-}
       PUBLIC_DRIVE_API_KEY: ${PUBLIC_DRIVE_API_KEY:-}
     restart: "no"

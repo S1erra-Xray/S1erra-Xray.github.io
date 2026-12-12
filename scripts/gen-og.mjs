@@ -1,5 +1,5 @@
 // Генерация OG-картинок 1200×630 (SVG → PNG через sharp, без внешних изображений).
-// Запуск: node scripts/gen-og.mjs  → public/og/{hub,dev,photo,manager,blog}.png
+// Запуск: node scripts/gen-og.mjs  → public/og/{hub,dev,photo,design,manager,blog}.png
 import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
 
@@ -8,6 +8,7 @@ const sub = {
   hub: 'Разработчик | Фотограф | Менеджер недвижимости',
   dev: 'Разработчик',
   photo: 'Фотограф',
+  design: 'Дизайнер',
   manager: 'Менеджер недвижимости',
   blog: 'Блог',
 };

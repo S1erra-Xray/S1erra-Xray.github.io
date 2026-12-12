@@ -1,11 +1,11 @@
 ---
 /** Галерея из публичной папки Google Drive: клиентская загрузка порциями (кнопка + IntersectionObserver). */
 import { t, type Lang } from '../i18n/index';
-interface Props { lang: Lang; folderId: string; apiKey: string; pageSize: number; albums: boolean }
-const { lang, folderId, apiKey, pageSize, albums } = Astro.props;
+interface Props { lang: Lang; folderId: string; apiKey: string; pageSize: number; albums: boolean; fallback?: string; shown?: string }
+const { lang, folderId, apiKey, pageSize, albums, fallback, shown } = Astro.props;
 const d = t(lang).drive;
 /** Строки для клиентского скрипта (он не импортирует словарь). */
-const strings = JSON.stringify({ loading: d.loading, all: d.all, shown: d.shown, open: d.open, photo: d.photo });
+const strings = JSON.stringify({ loading: d.loading, all: d.all, shown: shown ?? d.shown, open: d.open, photo: fallback ?? d.photo });
 ---
 <div class="dg" data-drive-gallery data-folder={folderId} data-key={apiKey} data-page-size={pageSize} data-albums={albums ? '1' : '0'} data-strings={strings}>
   <div class="dg__albums" role="group" aria-label={d.albums} hidden></div>

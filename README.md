@@ -17,6 +17,23 @@ node scripts/gen-og.mjs   # перегенерировать public/og/*.png (12
 
 Сборка работает без ключей: галерея `/photo` показывает демо-заглушки. Сборка не требует сетевых ключей.
 
+## Разработка в Docker
+
+Если не хочется ставить Node и pnpm локально, можно запустить dev-сервер в контейнере. Нужен только Docker.
+
+```bash
+docker compose -f compose.dev.yml up --build
+```
+
+Сайт откроется на <http://localhost:4321>. Папка проекта подключена в контейнер напрямую, поэтому правки в `src/`, `public/` и конфигах сразу видны в браузере (горячая перезагрузка), пересобирать образ не нужно.
+
+- Другой порт: `DEV_PORT=3000 docker compose -f compose.dev.yml up`.
+- После изменения `package.json` или `pnpm-lock.yaml`: `docker compose -f compose.dev.yml up --build --renew-anon-volumes`.
+- Опрос файлов (`ASTRO_DEV_POLLING`) включён по умолчанию — без него на Windows/WSL2 и macOS контейнер не замечает правки. На Linux можно выключить: `ASTRO_DEV_POLLING=false`.
+- Галерея Google Drive: передайте `PUBLIC_DRIVE_FOLDER_ID` и `PUBLIC_DRIVE_API_KEY` через окружение или файл `.env` рядом с `compose.dev.yml`.
+
+Этот образ только для разработки. Сайт публикуется на GitHub Pages через Actions (см. ниже).
+
 ## Как добавить проект (`/dev`)
 
 Создайте файл `src/content/projects/<slug>.json`:

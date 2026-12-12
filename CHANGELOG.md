@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Added
+- Docker-окружение для разработки (`Dockerfile.dev`, `compose.dev.yml`): `astro dev` с горячей перезагрузкой, без локальных Node и pnpm.
+
 ## [0.5.0] - 2026-12-12
 
 ### Added

@@ -1,0 +1,21 @@
+# Образ ТОЛЬКО для разработки: astro dev с горячей перезагрузкой.
+# Исходники не копируются в образ — они монтируются с диска (см. compose.dev.yml),
+# поэтому любые правки сразу видны в браузере без пересборки.
+# Для продакшена не использовать: сайт публикуется на GitHub Pages через Actions.
+FROM node:24-alpine
+
+ENV ASTRO_TELEMETRY_DISABLED=1
+
+WORKDIR /app
+
+# Зависимости ставятся при сборке образа и живут в отдельном томе node_modules,
+# чтобы не смешиваться с node_modules на хосте (другая ОС/архитектура).
+COPY package.json pnpm-lock.yaml ./
+# pnpm той же версии, что в package.json (поле packageManager)
+RUN npm install -g "$(node -p "require('./package.json').packageManager")" \
+ && pnpm install --frozen-lockfile
+
+EXPOSE 4321
+
+# --host 0.0.0.0 — чтобы сервер был доступен снаружи контейнера
+CMD ["pnpm", "dev", "--host", "0.0.0.0", "--port", "4321"]

@@ -9,6 +9,7 @@
 
   --bg: #f2efe8; --surface: #faf8f3; --text: #1b1c1e; --muted: #55564f; --line: #c9c5b8;
   --accent: #a8420f; --accent-ink: #ffffff; --accent-soft: #ebdccf;
+  --grid-line: #efece5; /* line, заранее смешанный с bg (миллиметровка) */
   --mat: #e4e2dd; --mat-line: #b9b7b0; /* нейтральное паспарту для фото */
   --warn-bg: #fff3cd; --warn-fg: #5c4400;
 
@@ -34,11 +35,11 @@
   :root:not([data-theme="light"]) {
     --bg: #131412; --surface: #1b1c19; --text: #ece9e1; --muted: #a9a89f; --line: #3a3b36;
     --accent: #ff9a62; --accent-ink: #1b1c19; --accent-soft: #3a2a20;
-    --mat: #262626; --mat-line: #3d3d3d; --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
+    --grid-line: #161715; --mat: #262626; --mat-line: #3d3d3d; --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
   }
 }
 :root[data-theme="dark"] {
   --bg: #131412; --surface: #1b1c19; --text: #ece9e1; --muted: #a9a89f; --line: #3a3b36;
   --accent: #ff9a62; --accent-ink: #1b1c19; --accent-soft: #3a2a20;
-  --mat: #262626; --mat-line: #3d3d3d; --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
+  --grid-line: #161715; --mat: #262626; --mat-line: #3d3d3d; --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
 }

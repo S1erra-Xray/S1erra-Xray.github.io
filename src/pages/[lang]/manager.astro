@@ -1,87 +1,73 @@
 ---
-import Shape from '../components/Shape.astro';
+import Shape from '../../components/Shape.astro';
 import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Card from '../components/Card.astro';
-import Button from '../components/Button.astro';
-import Badge from '../components/Badge.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+import Button from '../../components/Button.astro';
+import Badge from '../../components/Badge.astro';
+import { loc, locales, t, type Lang } from '../../i18n/index';
 
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+
+const m = d.manager;
 const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
-const services = [
-  ['Размещение и оформление объявлений', 'Описание, структура удобств, порядок фото, правила проживания.'],
-  ['Ценообразование', 'Базовая цена, сезонность, выходные и события, минимальные сроки.'],
-  ['Общение с гостями', 'Ответы на запросы, подтверждение броней, вопросы по заселению и во время проживания.'],
-  ['Заселение и уборка', 'Встреча или самостоятельное заселение, график уборки, контроль состояния квартиры.'],
-  ['Отчётность', 'Календарь броней, доходы и расходы по объекту, понятный отчёт собственнику.'],
-];
-const platforms = [
-  ['Airbnb', 'Оформление объявления, календарь, переписка с гостями, отзывы.'],
-  ['Booking', 'Заведение и ведение объекта, тарифы и условия отмены, переписка.'],
-  ['Суточно', 'Размещение и поддержка актуальности объявления, обработка обращений.'],
-];
-const steps = [
-  ['Знакомство', 'Обсуждаем объект, цели и ожидания собственника.'],
-  ['Подготовка', 'Описание, фото-план, правила, цены, график уборки.'],
-  ['Запуск', 'Публикация на площадках и настройка календарей.'],
-  ['Ведение', 'Гости, заселения, уборка, цены — в рабочем режиме.'],
-  ['Отчёт', 'Регулярный отчёт и корректировка стратегии.'],
-];
 ---
 <BaseLayout
-  section="rent"
-  title="Sierra — менеджер недвижимости"
-  description="Sierra — управление посуточной арендой."
-  ogImageAlt="Sierra — менеджер недвижимости"
+  lang={lang}
+  section="manager"
+  title={m.title}
+  description={m.description}
+  ogImageAlt={m.ogAlt}
   toc={[
-    { id: 'services-h', label: 'Услуги' },
-    { id: 'platforms-h', label: 'Площадки' },
-    { id: 'cases-h', label: 'Кейсы' },
-    { id: 'process-h', label: 'Как я работаю' },
+    { id: 'services-h', label: m.servicesH },
+    { id: 'platforms-h', label: m.platformsH },
+    { id: 'cases-h', label: m.casesH },
+    { id: 'process-h', label: m.processH },
   ]}
 >
   <section class="hero">
-    <p class="eyebrow">Посуточная аренда</p>
-    <h1>Управляю арендой: <em>от объявления до отчёта</em></h1>
-    <p class="lead">Беру на себя рутину с гостями и площадками, чтобы собственник видел понятный результат.</p>
+    <p class="eyebrow">{m.eyebrow}</p>
+    <h1>{m.h1Before} <em>{m.h1Em}</em></h1>
+    <p class="lead">{m.lead}</p>
     <p class="cta">
-      <Button href="#services-h">Услуги</Button>
-      <Button href="#cases-h" variant="secondary">Кейсы</Button>
+      <Button href="#services-h">{m.servicesBtn}</Button>
+      <Button href="#cases-h" variant="secondary">{m.casesBtn}</Button>
     </p>
-    <ul class="trust" aria-label="Принципы работы">
-      <li>Прозрачная отчётность</li>
-      <li>Единая точка связи</li>
-      <li>Работа по договорённым правилам</li>
+    <ul class="trust" aria-label={m.trustLabel}>
+      {m.trust.map((x) => <li>{x}</li>)}
     </ul>
   </section>
 
   <section id="services" class="sec" aria-labelledby="services-h">
-    <h2 id="services-h"><Shape index={0} />Услуги</h2>
+    <h2 id="services-h"><Shape index={0} />{m.servicesH}</h2>
     <ul class="rows">
-      {services.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
+      {m.services.map((x) => <li><strong>{x.t}</strong><span>{x.d}</span></li>)}
     </ul>
   </section>
 
   <section id="platforms" class="sec" aria-labelledby="platforms-h">
-    <h2 id="platforms-h"><Shape index={1} />Площадки</h2>
+    <h2 id="platforms-h"><Shape index={1} />{m.platformsH}</h2>
     <ul class="rows">
-      {platforms.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
-      <li><strong>Авито / Островок <Badge kind="placeholder" /></strong><span>Шаблон: здесь можно добавить другие площадки, с которыми вы работаете.</span></li>
+      {m.platforms.map((x) => <li><strong>{x.t}</strong><span>{x.d}</span></li>)}
+      <li><strong>{m.platformExtra.t} <Badge kind="placeholder" lang={lang} /></strong><span>{m.platformExtra.d}</span></li>
     </ul>
   </section>
 
   <section id="cases" class="sec" aria-labelledby="cases-h">
-    <h2 id="cases-h"><Shape index={2} />Кейсы</h2>
-    <p class="note">Ниже — демонстрационные примеры формата. Реальные цифры будут добавлены после согласования с собственниками.</p>
+    <h2 id="cases-h"><Shape index={2} />{m.casesH}</h2>
+    <p class="note">{m.casesNote}</p>
     <div class="cases">
       {cases.map((c) => (
-        <Card kind="case" title={c.data.title} placeholder={c.data.placeholder}>
-          <p>{c.data.summary}</p>
-          <p><strong>{c.data.platform}</strong> · {c.data.period}</p>
+        <Card lang={lang} kind="case" title={loc(c.data.title, lang)} placeholder={c.data.placeholder}>
+          <p>{loc(c.data.summary, lang)}</p>
+          <p><strong>{loc(c.data.platform, lang)}</strong> · {loc(c.data.period, lang)}</p>
           <dl class="metrics" slot="footer">
-            {c.data.metrics.map((m) => (
+            {c.data.metrics.map((x) => (
               <div>
-                <dt>{m.label}</dt>
-                <dd><s>{m.before}</s> → {m.after} {c.data.placeholder && <Badge kind="example" />}</dd>
+                <dt>{loc(x.label, lang)}</dt>
+                <dd><s>{x.before}</s> → {x.after} {c.data.placeholder && <Badge kind="example" lang={lang} />}</dd>
               </div>
             ))}
           </dl>
@@ -91,9 +77,9 @@ const steps = [
   </section>
 
   <section id="process" class="sec" aria-labelledby="process-h">
-    <h2 id="process-h"><Shape index={3} />Как я работаю</h2>
+    <h2 id="process-h"><Shape index={3} />{m.processH}</h2>
     <ol class="steps">
-      {steps.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
+      {m.steps.map((x) => <li><strong>{x.t}</strong><span>{x.d}</span></li>)}
     </ol>
   </section>
 </BaseLayout>

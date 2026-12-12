@@ -1,27 +1,32 @@
 ---
 /** Галерея из публичной папки Google Drive: клиентская загрузка порциями (кнопка + IntersectionObserver). */
-interface Props { folderId: string; apiKey: string; pageSize: number; albums: boolean }
-const { folderId, apiKey, pageSize, albums } = Astro.props;
+import { t, type Lang } from '../i18n/index';
+interface Props { lang: Lang; folderId: string; apiKey: string; pageSize: number; albums: boolean }
+const { lang, folderId, apiKey, pageSize, albums } = Astro.props;
+const d = t(lang).drive;
+/** Строки для клиентского скрипта (он не импортирует словарь). */
+const strings = JSON.stringify({ loading: d.loading, all: d.all, shown: d.shown, open: d.open, photo: d.photo });
 ---
-<div class="dg" data-drive-gallery data-folder={folderId} data-key={apiKey} data-page-size={pageSize} data-albums={albums ? '1' : '0'}>
-  <div class="dg__albums" role="group" aria-label="Альбомы" hidden></div>
-  <ul class="dg__grid" aria-label="Фотографии"></ul>
+<div class="dg" data-drive-gallery data-folder={folderId} data-key={apiKey} data-page-size={pageSize} data-albums={albums ? '1' : '0'} data-strings={strings}>
+  <div class="dg__albums" role="group" aria-label={d.albums} hidden></div>
+  <ul class="dg__grid" aria-label={d.photos}></ul>
   <div class="state state--error dg__error" role="alert" hidden>
-    Не удалось загрузить фото. <button type="button" class="dg__retry">Повторить</button>
+    {d.error} <button type="button" class="dg__retry">{d.retry}</button>
   </div>
-  <div class="state dg__empty" role="status" hidden>В этой папке пока нет фото.</div>
-  <p class="dg__status muted" role="status">Загрузка…</p>
+  <div class="state dg__empty" role="status" hidden>{d.empty}</div>
+  <p class="dg__status muted" role="status">{d.loading}</p>
   <div class="dg__more" hidden>
-    <button type="button" class="dg__btn">Показать ещё</button>
+    <button type="button" class="dg__btn">{d.more}</button>
     <div class="dg__sentinel" aria-hidden="true"></div>
   </div>
-  <noscript><p class="state">Для просмотра галереи нужен JavaScript.</p></noscript>
+  <noscript><p class="state">{d.noscript}</p></noscript>
 </div>
 <script>
   import { altFromName, fullFallbackUrl, fullUrl, listPage, thumbUrl, type DriveFile } from '../lib/drive';
 
   const root = document.querySelector<HTMLElement>('[data-drive-gallery]');
   if (root) {
+    const str = JSON.parse(root.dataset.strings ?? '{}') as { loading: string; all: string; shown: string; open: string; photo: string };
     const folder = root.dataset.folder!;
     const key = root.dataset.key!;
     const pageSize = Number(root.dataset.pageSize) || 60;
@@ -48,11 +53,11 @@ const { folderId, apiKey, pageSize, albums } = Astro.props;
         a.href = fullUrl(f.id);
         a.dataset.lightboxItem = '';
         a.dataset.fallback = fullFallbackUrl(f.id);
-        a.dataset.caption = altFromName(f.name);
-        a.setAttribute('aria-label', `Открыть: ${altFromName(f.name)}`);
+        a.dataset.caption = altFromName(f.name, str.photo);
+        a.setAttribute('aria-label', `${str.open} ${altFromName(f.name, str.photo)}`);
         const img = document.createElement('img');
         img.src = thumbUrl(f.id, 600);
-        img.alt = altFromName(f.name);
+        img.alt = altFromName(f.name, str.photo);
         img.loading = count < 4 ? 'eager' : 'lazy';
         img.decoding = 'async';
         a.append(img);
@@ -68,7 +73,7 @@ const { folderId, apiKey, pageSize, albums } = Astro.props;
       loading = true;
       const g = gen;
       errBox.hidden = true;
-      status.textContent = 'Загрузка…';
+      status.textContent = str.loading;
       try {
         const page = await listPage({ folderId: current, apiKey: key, pageSize, pageToken: token });
         if (g !== gen) return;
@@ -76,7 +81,7 @@ const { folderId, apiKey, pageSize, albums } = Astro.props;
         token = page.nextPageToken;
         more.hidden = !token;
         emptyBox.hidden = count > 0;
-        status.textContent = count > 0 ? `Показано фото: ${count}` : '';
+        status.textContent = count > 0 ? `${str.shown} ${count}` : '';
       } catch {
         if (g !== gen) return;
         errBox.hidden = false;
@@ -121,7 +126,7 @@ const { folderId, apiKey, pageSize, albums } = Astro.props;
           });
           return b;
         };
-        albumsBox.append(mk('Все работы', folder, true), ...res.files.map((f) => mk(f.name, f.id, false)));
+        albumsBox.append(mk(str.all, folder, true), ...res.files.map((f) => mk(f.name, f.id, false)));
         albumsBox.hidden = false;
       } catch { /* альбомы — необязательное улучшение */ }
     };

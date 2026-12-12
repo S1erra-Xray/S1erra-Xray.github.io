@@ -1,0 +1,43 @@
+---
+// Корень `/`: статическая страница выбора языка. JS: localStorage 'lang' → navigator.language (en* → /en/, иначе /ru/).
+// Без JS (боты, noscript) — meta refresh на /ru/ и ссылки на обе версии.
+import '../styles/global.css';
+import { SITE_URL, TAB_TITLE } from '../config/site';
+import { locales } from '../i18n/index';
+import { localeUrl } from '../i18n/url';
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{TAB_TITLE}</title>
+    <meta name="description" content="Sierra — разработчик, фотограф, менеджер недвижимости / developer, photographer, property manager" />
+    <link rel="canonical" href={`${SITE_URL}${localeUrl('ru')}`} />
+    {locales.map((l) => <link rel="alternate" hreflang={l} href={`${SITE_URL}${localeUrl(l)}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${localeUrl('ru')}`} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      (function () {
+        try {
+          var l = null;
+          try { l = localStorage.getItem('lang'); } catch (e) {}
+          if (l !== 'ru' && l !== 'en') l = /^en/i.test(navigator.language || '') ? 'en' : 'ru';
+          location.replace('/' + l + '/' + location.hash);
+        } catch (e) {}
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0;url=/ru/" /></noscript>
+  </head>
+  <body>
+    <main id="main" class="pick">
+      <h1>Sierra</h1>
+      <p><a href={localeUrl('ru')} hreflang="ru" lang="ru">Русский</a> · <a href={localeUrl('en')} hreflang="en" lang="en">English</a></p>
+    </main>
+  </body>
+</html>
+<style>
+  .pick { max-width: 30rem; margin: 20vh auto 0; padding: 0 var(--space-4); text-align: center; }
+  .pick p { font-size: 1.25rem; }
+</style>

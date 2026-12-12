@@ -1,31 +1,46 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, postNumber, publishedSorted } from '../../lib/blog';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { formatDate, postNumber, postSlug, postsInLang, publishedSorted, translationOf } from '../../../lib/blog';
+import { locales, t, type Lang } from '../../../i18n/index';
+import { localeUrl } from '../../../i18n/url';
 
 export async function getStaticPaths() {
-  const all = await getCollection('blog');
-  return publishedSorted(all).map((post) => ({ params: { slug: post.id }, props: { post, all } }));
+  const everything = await getCollection('blog');
+  return locales.flatMap((lang) =>
+    publishedSorted(postsInLang(everything, lang)).map((post) => ({
+      params: { lang, slug: postSlug(post.id) },
+      props: { post, everything },
+    })),
+  );
 }
-const { post, all } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const { post, everything } = Astro.props;
+const all = postsInLang(everything, lang);
 const { Content, headings } = await render(post);
 const toc = headings
   .filter((h) => h.depth === 2 || h.depth === 3)
   .map((h) => ({ id: h.slug, label: h.text, level: h.depth as 2 | 3 }));
 const { title, description, pubDate, updatedDate, tags, cover } = post.data;
+// Переключатель: перевод с тем же slug; нет перевода — индекс блога другого языка.
+const slug = postSlug(post.id);
+const alternates = Object.fromEntries(
+  locales.filter((l) => l === lang || translationOf(everything, post.id, l)).map((l) => [l, `/blog/${slug}`]),
+);
 ---
-<BaseLayout section="blog" title={`${title} — Блог Sierra`} description={description} ogType="article" ogImageAlt={title} toc={toc}>
+<BaseLayout lang={lang} section="blog" title={`${title} — ${d.blog.postTitleSuffix}`} description={description} ogType="article" ogImageAlt={title} toc={toc} alternates={alternates} switchFallback="/blog">
   <article>
     <header class="hero">
-      <p class="eyebrow mono"><a href="/blog">Блог</a> · № {postNumber(all, post.id)}</p>
+      <p class="eyebrow mono"><a href={localeUrl(lang, '/blog')}>{d.nav.blog}</a> · № {postNumber(all, post.id)}</p>
       <h1>{title}</h1>
       <p class="meta mono">
         <time datetime={formatDate(pubDate)}>{formatDate(pubDate)}</time>
-        {updatedDate && <span>обновлено <time datetime={formatDate(updatedDate)}>{formatDate(updatedDate)}</time></span>}
+        {updatedDate && <span>{d.blog.updated} <time datetime={formatDate(updatedDate)}>{formatDate(updatedDate)}</time></span>}
       </p>
       {tags.length > 0 && (
-        <ul class="tags" aria-label="Теги">
-          {tags.map((t) => <li><a href={`/blog/tags/${encodeURIComponent(t)}`}>{t}</a></li>)}
+        <ul class="tags" aria-label={d.common.tags}>
+          {tags.map((tag) => <li><a href={localeUrl(lang, `/blog/tags/${encodeURIComponent(tag)}`)}>{tag}</a></li>)}
         </ul>
       )}
     </header>

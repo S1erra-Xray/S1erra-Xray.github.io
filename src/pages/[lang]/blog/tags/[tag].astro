@@ -1,31 +1,47 @@
 ---
-import Shape from '../../../components/Shape.astro';
+import Shape from '../../../../components/Shape.astro';
 import { getCollection } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import PostList from '../../../components/PostList.astro';
-import { collectTags, postsByTag } from '../../../lib/blog';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PostList from '../../../../components/PostList.astro';
+import { collectTags, postsByTag, postsInLang } from '../../../../lib/blog';
+import { locales, t, type Lang } from '../../../../i18n/index';
+import { localeUrl } from '../../../../i18n/url';
 
 export async function getStaticPaths() {
-  const all = await getCollection('blog');
-  return collectTags(all).map(({ tag }) => ({ params: { tag }, props: { all } }));
+  const everything = await getCollection('blog');
+  return locales.flatMap((lang) =>
+    collectTags(postsInLang(everything, lang), lang).map(({ tag }) => ({ params: { lang, tag }, props: { everything } })),
+  );
 }
-const { tag } = Astro.params;
-const { all } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const tag = Astro.params.tag as string;
+const d = t(lang);
+const { everything } = Astro.props;
+const all = postsInLang(everything, lang);
 const posts = postsByTag(all, tag);
+// Тот же тег на другом языке — если он там есть; иначе переключатель ведёт на индекс блога.
+const alternates = Object.fromEntries(
+  locales
+    .filter((l) => l === lang || postsByTag(postsInLang(everything, l), tag).length > 0)
+    .map((l) => [l, `/blog/tags/${encodeURIComponent(tag)}`]),
+);
 ---
 <BaseLayout
+  lang={lang}
   section="blog"
-  title={`Тег «${tag}» — Блог Sierra`}
-  description={`Записи блога Sierra с тегом «${tag}».`}
-  toc={[{ id: 'posts-h', label: 'Записи' }]}
+  title={d.blog.tagTitle(tag)}
+  description={d.blog.tagDescription(tag)}
+  toc={[{ id: 'posts-h', label: d.blog.postsH }]}
+  alternates={alternates}
+  switchFallback="/blog"
 >
   <section class="hero">
-    <p class="eyebrow">Тег</p>
+    <p class="eyebrow">{d.blog.tagEyebrow}</p>
     <h1>#{tag}</h1>
-    <p class="lead"><a href="/blog">← Все записи</a></p>
+    <p class="lead"><a href={localeUrl(lang, '/blog')}>{d.blog.allPosts}</a></p>
   </section>
   <section class="sec" aria-labelledby="posts-h">
-    <h2 id="posts-h"><Shape index={0} />Записи</h2>
-    <PostList posts={posts} all={all} />
+    <h2 id="posts-h"><Shape index={0} />{d.blog.postsH}</h2>
+    <PostList lang={lang} posts={posts} all={all} />
   </section>
 </BaseLayout>

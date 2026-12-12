@@ -1,12 +1,14 @@
 ---
 export interface TocItem { id: string; label: string; level?: 2 | 3 }
-interface Props { items: TocItem[] }
-const { items } = Astro.props;
+import { t, type Lang } from '../i18n/index';
+interface Props { items: TocItem[]; lang: Lang }
+const { items, lang } = Astro.props;
+const d = t(lang);
 ---
 {items.length > 0 && (
-  <aside class="toc" aria-label="Оглавление страницы">
+  <aside class="toc" aria-label={d.common.tocLabel}>
     <details open>
-      <summary>На этой странице</summary>
+      <summary>{d.common.tocTitle}</summary>
       <ol>
         {items.map((i) => <li class={i.level === 3 ? 'l3' : 'l2'}><a href={`#${i.id}`}>{i.label}</a></li>)}
       </ol>

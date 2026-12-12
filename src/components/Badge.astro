@@ -1,10 +1,12 @@
 ---
 /** Бейдж «Пример» / «Плейсхолдер» — обязателен у любых выдуманных данных, цифр, кейсов. */
-interface Props { kind?: 'placeholder' | 'example' | 'info'; label?: string }
-const { kind = 'placeholder', label } = Astro.props;
-const text = label ?? (kind === 'example' ? 'Пример' : kind === 'placeholder' ? 'Плейсхолдер' : '');
+import { t, type Lang } from '../i18n/index';
+interface Props { kind?: 'placeholder' | 'example' | 'info'; label?: string; lang: Lang }
+const { kind = 'placeholder', label, lang } = Astro.props;
+const d = t(lang).common;
+const text = label ?? (kind === 'example' ? d.badgeExample : kind === 'placeholder' ? d.badgePlaceholder : '');
 ---
-<span class:list={['badge', `badge--${kind}`]} title={kind !== 'info' ? 'Демонстрационные данные, не реальные' : undefined}>{text}<slot /></span>
+<span class:list={['badge', `badge--${kind}`]} title={kind !== 'info' ? d.badgeHint : undefined}>{text}<slot /></span>
 <style>
   .badge { display: inline-block; padding: 0.1rem 0.55rem; border: 1px solid currentColor; font: 600 var(--text-xs)/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
   .badge--placeholder, .badge--example { background: var(--warn-bg); color: var(--warn-fg); }

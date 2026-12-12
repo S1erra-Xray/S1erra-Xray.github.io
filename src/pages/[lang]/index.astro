@@ -1,30 +1,32 @@
 ---
-import Shape from '../components/Shape.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Avatar from '../components/Avatar.astro';
-import ContactButtons from '../components/ContactButtons.astro';
-import Badge from '../components/Badge.astro';
-import { sections } from '../config/sections';
-import { about } from '../config/about';
+import Shape from '../../components/Shape.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Avatar from '../../components/Avatar.astro';
+import ContactButtons from '../../components/ContactButtons.astro';
+import Badge from '../../components/Badge.astro';
+import { sectionPath } from '../../config/sections';
+import { about } from '../../config/about';
+import { locales, t, type Lang } from '../../i18n/index';
+import { localeUrl } from '../../i18n/url';
 
-const roles = [
-  { id: 'dev', tag: '01 / код', text: 'Python и TypeScript: десктоп-приложения, парсеры, интеграции с Telegram, интерфейсы.' },
-  { id: 'photo', tag: '02 / кадр', text: 'Портфолио кадров: портреты и репортаж.' },
-  { id: 'rent', tag: '03 / пространство', text: 'Посуточная аренда: объявления, гости, заселение, отчётность.' },
-  { id: 'blog', tag: '04 / заметки', text: 'Короткие тексты о коде, кадре и аренде. Доступна RSS-лента.' },
-] as const;
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+
+const roles = ['dev', 'photo', 'manager', 'blog'] as const;
 ---
 <BaseLayout
-  title="Sierra — разработчик, фотограф, менеджер недвижимости"
-  description="Sierra: разработка, фотография и посуточная аренда."
-  ogImageAlt="Sierra — разработчик, фотограф, менеджер недвижимости"
-  toc={[{ id: 'sections', label: 'Разделы' }, { id: 'about', label: about.title }, { id: 'contacts', label: 'Контакты' }]}
+  lang={lang}
+  title={d.home.title}
+  description={d.home.description}
+  ogImageAlt={d.home.ogAlt}
+  toc={[{ id: 'sections', label: d.home.sectionsH }, { id: 'about', label: d.about.title }, { id: 'contacts', label: d.home.contactsH }]}
 >
   <section class="hero hero-p">
     <div>
-      <p class="eyebrow">Sierra — три профессии, один взгляд</p>
-      <h1>Строю код, <em>ловлю свет</em>, обустраиваю пространство.</h1>
-      <p class="lead">Разработка, фотография и управление посуточной арендой: везде нужны структура, кадр и внимание к тому, как человек этим пользуется.</p>
+      <p class="eyebrow">{d.home.eyebrow}</p>
+      <h1>{d.home.h1Before} <em>{d.home.h1Em}</em>{d.home.h1After}</h1>
+      <p class="lead">{d.home.lead}</p>
     </div>
     <figure class="film">
       <span class="cm tl"></span><span class="cm tr"></span><span class="cm bl"></span><span class="cm br"></span>
@@ -35,31 +37,31 @@ const roles = [
   </section>
 
   <section id="sections" class="sec">
-    <h2><Shape index={0} />Разделы</h2>
+    <h2><Shape index={0} />{d.home.sectionsH}</h2>
     <div class="roles">
       {roles.map((r) => (
-        <a class="role" href={sections[r.id].home}>
-          <span class="mono">{r.tag}</span>
-          <strong>{sections[r.id].title}</strong>
-          <span>{r.text}</span>
-          <span class="go">Открыть →</span>
+        <a class="role" href={localeUrl(lang, sectionPath[r])}>
+          <span class="mono">{d.home.roles[r].tag}</span>
+          <strong>{d.sections[r].title}</strong>
+          <span>{d.home.roles[r].text}</span>
+          <span class="go">{d.home.open}</span>
         </a>
       ))}
     </div>
   </section>
 
   <section id="about" class="sec">
-    <h2><Shape index={1} />{about.title}</h2>
-    <p class="sub">{about.subtitle}</p>
-    <figure class="quote"><blockquote>{about.quote}</blockquote></figure>
-    {about.isPlaceholder && <p><Badge kind="placeholder" /></p>}
-    {about.paragraphs.map((t) => <p>{t}</p>)}
+    <h2><Shape index={1} />{d.about.title}</h2>
+    <p class="sub">{d.about.subtitle}</p>
+    <figure class="quote"><blockquote>{d.about.quote}</blockquote></figure>
+    {about.isPlaceholder && <p><Badge kind="placeholder" lang={lang} /></p>}
+    {d.about.paragraphs.map((t) => <p>{t}</p>)}
   </section>
 
   <section id="contacts" class="sec">
-    <h2><Shape index={2} />Контакты</h2>
-    <p class="sub">Выберите удобный канал</p>
-    <ContactButtons />
+    <h2><Shape index={2} />{d.home.contactsH}</h2>
+    <p class="sub">{d.home.contactsSub}</p>
+    <ContactButtons lang={lang} />
   </section>
 </BaseLayout>
 <style>

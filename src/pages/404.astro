@@ -1,12 +1,23 @@
 ---
+// 404 для всего сайта: GitHub Pages отдаёт один файл, язык заранее неизвестен — показываем оба.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
+import { t } from '../i18n/index';
+import { localeUrl } from '../i18n/url';
+const ru = t('ru').notFound;
+const en = t('en').notFound;
 ---
-<BaseLayout title="Страница не найдена — Sierra" description="Такой страницы нет." noindex>
-  <section class="hero">
-    <p class="eyebrow">Ошибка 404</p>
-    <h1>Страница <em>не найдена</em></h1>
-    <p class="lead">Возможно, ссылка устарела. Вернитесь на главную и выберите раздел.</p>
-    <p class="cta"><Button href="/">На главную</Button></p>
+<BaseLayout lang="ru" title={ru.title} description={ru.description} noindex alternates={{ ru: '' }}>
+  <section class="hero" lang="ru">
+    <p class="eyebrow">{ru.eyebrow}</p>
+    <h1>{ru.h1Before} <em>{ru.h1Em}</em></h1>
+    <p class="lead">{ru.lead}</p>
+    <p class="cta"><Button href={localeUrl('ru')}>{ru.home}</Button></p>
+  </section>
+  <section class="hero" lang="en">
+    <p class="eyebrow">{en.eyebrow}</p>
+    <h2>{en.h1Before} <em>{en.h1Em}</em></h2>
+    <p class="lead">{en.lead}</p>
+    <p class="cta"><Button href={localeUrl('en')}>{en.home}</Button></p>
   </section>
 </BaseLayout>

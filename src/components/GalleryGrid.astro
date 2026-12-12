@@ -24,7 +24,7 @@ const no = (i: number) => `№ ${String(i + 1).padStart(3, '0')}`;
     </ul>}
 <style>
   .gal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--gallery-gap); align-items: start; }
-  .frame { margin: 0; }
+  .frame { margin: 0; content-visibility: auto; contain-intrinsic-size: auto 20rem; }
   .mat { background: var(--mat); border: 1px solid var(--mat-line); padding: 0.9rem; }
   .mat a { display: block; line-height: 0; cursor: zoom-in; }
   .mat img { width: 100%; height: auto; background: #808080; transition: opacity var(--dur); }

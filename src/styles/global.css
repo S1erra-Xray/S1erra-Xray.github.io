@@ -2,7 +2,8 @@
 @import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; color-scheme: light dark; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light dark; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 body {
@@ -10,11 +11,14 @@ body {
   background-color: var(--bg); color: var(--text);
   font: 400 var(--text-base)/1.65 var(--font-body);
   -webkit-font-smoothing: antialiased;
-  /* миллиметровая сетка: линии + полупрозрачная «бумага» поверх */
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 100% 3rem, 3rem 100%; background-position: -1px -1px; background-attachment: fixed;
 }
-body::before { content: ""; position: fixed; inset: 0; background: var(--bg); opacity: 0.93; z-index: -1; }
+/* миллиметровая сетка: отдельный композитный слой, цвет линий заранее смешан с «бумагой» (--grid-line) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 3rem, 3rem 100%; background-position: -1px -1px;
+  transform: translateZ(0); will-change: transform;
+}
 img, picture, video, svg { display: block; max-width: 100%; height: auto; }
 a { color: var(--accent); text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -95,8 +99,6 @@ main { min-width: 0; }
 /* ---------- состояния ---------- */
 .state { border: 1px dashed var(--mat-line); background: var(--surface); padding: var(--space-6); text-align: center; color: var(--muted); }
 .state--error { border-style: solid; border-color: var(--accent); color: var(--text); }
-.skeleton { background: linear-gradient(90deg, var(--surface), var(--line), var(--surface)); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
-@keyframes shimmer { to { background-position: -200% 0; } }
 
 /* ---------- текст статьи (блог) ---------- */
 .prose { max-width: 44rem; }

@@ -1,17 +1,18 @@
 ---
-import PhotoLayout from '../../layouts/PhotoLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryGrid from '../../components/GalleryGrid.astro';
 import DriveGallery from '../../components/DriveGallery.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import Badge from '../../components/Badge.astro';
 import Button from '../../components/Button.astro';
-import ContactButtons from '../../components/ContactButtons.astro';
 import { driveConfigured, photoConfig } from '../../config/photo';
 import { demoItems } from '../../lib/demo';
 ---
-<PhotoLayout
-  title="S1erra Xray — фотограф"
-  description="Фотографии S1erra Xray и подборка референсов поз для съёмок."
+<BaseLayout
+  section="photo"
+  toc={[{ id: 'gallery-h', label: 'Работы' }, { id: 'poses-h', label: 'Позы для съёмки' }]}
+  title="Sierra — фотограф"
+  description="Фотографии Sierra и подборка референсов поз для съёмок."
   ogImageAlt="S1erra Xray — фотограф"
 >
   <section class="hero container container--wide">
@@ -29,19 +30,13 @@ import { demoItems } from '../../lib/demo';
         </>}
   </section>
 
-  <section id="about" class="container section" aria-labelledby="about-h">
-    <h2 id="about-h">Обо мне</h2>
-    <p><Badge kind="placeholder" /> Короткий рассказ о подходе к съёмке заполняет владелец сайта.</p>
+  <section id="poses" class="container container--wide section" aria-labelledby="poses-h">
+    <h2 id="poses-h">Позы для съёмки</h2>
     <p>Готовитесь к съёмке? Посмотрите подборку референсов поз.</p>
-    <Button href="/photo/poses" variant="secondary">Позы для съёмки</Button>
-  </section>
-
-  <section id="contacts" class="container section" aria-labelledby="contacts-h">
-    <h2 id="contacts-h">Контакты</h2>
-    <ContactButtons variant="secondary" />
+    <Button href="/photo/poses" variant="secondary">Открыть подборку</Button>
   </section>
   <Lightbox />
-</PhotoLayout>
+</BaseLayout>
 <style>
   .hero { padding-block: var(--space-8) var(--space-5); }
   h1 { font-size: clamp(2.4rem, 2rem + 4vw, 4.5rem); }

@@ -1,0 +1,24 @@
+---
+import { nav, SITE_NAME } from '../config/sections';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="hdr__brand" href="/" aria-label={`${SITE_NAME} — на главную`}>{SITE_NAME}</a>
+    <nav class="hdr__nav" aria-label="Разделы сайта">
+      <ul>
+        {nav.map((i) => <li><a href={i.href} aria-current={isCurrent(i.href) ? 'page' : undefined}>{i.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>
+<style>
+  .hdr { border-bottom: var(--border-w) solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 50; }
+  .hdr__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-5); min-height: var(--header-h); max-width: var(--container-wide); margin-inline: auto; padding-inline: var(--gutter); }
+  .hdr__brand { font-family: var(--font-heading); font-weight: 700; font-size: var(--text-lg); color: var(--fg); text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
+  .hdr__nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+  .hdr__nav a { display: flex; align-items: center; min-height: var(--tap); color: var(--fg); text-decoration: none; padding-inline: var(--space-2); font-size: var(--text-sm); }
+  .hdr__nav a:hover, .hdr__nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 0.35em; }
+  @media (min-width: 48rem) { .hdr__nav a { font-size: var(--text-base); } }
+</style>

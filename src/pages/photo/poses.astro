@@ -1,5 +1,5 @@
 ---
-import PhotoLayout from '../../layouts/PhotoLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryGrid from '../../components/GalleryGrid.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import Button from '../../components/Button.astro';
@@ -12,10 +12,16 @@ const keys = {
   unsplash: (process.env.UNSPLASH_ACCESS_KEY ?? '').trim() || undefined,
 };
 const groups = await loadPosesOnce(poseCategories, keys);
+const toc = [
+  ...groups.map((g) => ({ id: `h-${g.category.id}`, label: g.category.label })),
+  { id: 'src-h', label: 'Источники и лицензии' },
+];
 const total = groups.reduce((n, g) => n + g.images.length, 0);
 ---
-<PhotoLayout
-  title="Позы для съёмки — референсы | S1erra Xray"
+<BaseLayout
+  section="photo"
+  toc={toc}
+  title="Позы для съёмки — референсы | Sierra"
   description="Подборка референсов поз для фотосъёмки из Pexels, Unsplash и Openverse с указанием авторов."
   ogImageAlt="Позы для съёмки"
 >
@@ -64,7 +70,7 @@ const total = groups.reduce((n, g) => n + g.images.length, 0);
     <Button href="/photo" variant="secondary">← К галерее</Button>
   </section>
   <Lightbox />
-</PhotoLayout>
+</BaseLayout>
 <script>
   // Прогрессивное улучшение: без JS работают якорные ссылки на секции категорий.
   const chips = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-filter] .chip'));

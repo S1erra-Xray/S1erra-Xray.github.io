@@ -8,9 +8,6 @@ html { -webkit-text-size-adjust: 100%; color-scheme: light dark; scroll-behavior
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
-/* dev по умолчанию тёмный, если пользователь не просил светлую */
-body[data-section="dev"] { color-scheme: dark; }
-
 body {
   margin: 0; min-height: 100dvh;
   display: flex; flex-direction: column;
@@ -18,7 +15,12 @@ body {
   font-family: var(--font-body); font-size: var(--text-base); line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
 }
-main { flex: 1; }
+.page { flex: 1; width: 100%; }
+.page--toc { max-width: var(--container-wide); margin-inline: auto; }
+main { min-width: 0; }
+@media (min-width: 64rem) {
+  .page--toc { display: grid; grid-template-columns: minmax(0, 1fr) var(--toc-width); column-gap: var(--space-6); padding-right: var(--gutter); }
+}
 img, picture, video, svg { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, h4 {
   font-family: var(--font-heading); font-weight: var(--heading-weight);

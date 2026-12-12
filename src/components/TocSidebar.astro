@@ -1,0 +1,44 @@
+---
+export interface TocItem { id: string; label: string; level?: 2 | 3 }
+interface Props { items: TocItem[] }
+const { items } = Astro.props;
+---
+{items.length > 0 && (
+  <aside class="toc" aria-label="Оглавление страницы">
+    <p class="toc__title">На странице</p>
+    <ul>
+      {items.map((i) => <li class:list={{ 'toc__l3': i.level === 3 }}><a href={`#${i.id}`} data-toc-link={i.id}>{i.label}</a></li>)}
+    </ul>
+  </aside>
+)}
+<style>
+  .toc { display: none; }
+  @media (min-width: 64rem) {
+    .toc { display: block; position: sticky; top: calc(var(--header-h) + var(--space-5)); align-self: start; max-height: calc(100dvh - var(--header-h) - var(--space-6)); overflow-y: auto; padding-block: var(--space-7); font-size: var(--text-sm); }
+  }
+  .toc__title { font-family: var(--font-mono); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 var(--space-3); }
+  .toc ul { list-style: none; margin: 0; padding: 0; border-left: var(--border-w) solid var(--border); }
+  .toc a { display: block; padding: var(--space-1) var(--space-3); margin-left: calc(-1 * var(--border-w)); border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
+  .toc__l3 a { padding-left: var(--space-5); }
+  .toc a:hover { color: var(--fg); }
+  .toc a[aria-current="true"] { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+</style>
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  const targets = links
+    .map((l) => document.getElementById(l.dataset.tocLink ?? ''))
+    .filter((e): e is HTMLElement => !!e);
+  if (targets.length && 'IntersectionObserver' in window) {
+    const set = (id: string) => links.forEach((l) => {
+      if (l.dataset.tocLink === id) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+    });
+    const visible = new Set<string>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
+      const first = targets.find((t) => visible.has(t.id));
+      if (first) set(first.id);
+    }, { rootMargin: '-72px 0px -60% 0px' });
+    targets.forEach((t) => io.observe(t));
+    set(targets[0].id);
+  }
+</script>

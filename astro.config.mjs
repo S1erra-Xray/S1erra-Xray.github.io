@@ -20,6 +20,7 @@ export default defineConfig({
   redirects: {
     '/dev': '/ru/dev/',
     '/photo': '/ru/photo/',
+    '/design': '/ru/design/',
     '/rent': '/ru/manager/',
     '/blog': '/ru/blog/',
   },

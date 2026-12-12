@@ -14,8 +14,8 @@ export function demoSvg(i: number, w: number, h: number): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-export function demoItems(lang: Lang, count = 6): GalleryItem[] {
-  const d = t(lang).photo;
+export function demoItems(lang: Lang, count = 6, section: 'photo' | 'design' = 'photo'): GalleryItem[] {
+  const d = t(lang)[section];
   return Array.from({ length: count }, (_, i) => {
     const [w, h] = sizes[i % sizes.length];
     const src = demoSvg(i, w, h);

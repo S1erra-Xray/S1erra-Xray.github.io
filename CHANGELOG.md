@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-12
+
+### Added
+- Раздел «Услуги» на странице разработчика.
+
+### Changed
+- Цитата перенесена из подвала в раздел «Обо мне».
+- Навигация подвала расположена справа от копирайта.
+
 ## [0.4.1] - 2026-12-12
 
 ### Changed
@@ -72,7 +81,8 @@
 - Подборка поз из Pexels/Unsplash с fallback на Openverse и атрибуцией.
 - OG-картинки и favicon, workflow деплоя на GitHub Pages, `docker-compose.demo.yml`.
 
-[Unreleased]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.3.0...v0.3.1

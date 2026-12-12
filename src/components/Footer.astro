@@ -3,19 +3,21 @@ import { nav, SITE_NAME } from '../config/sections';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <figure class="quote"><blockquote>Желание побеждать неуклонно. Успех — мой единственный исход</blockquote></figure>
+  <p class="mono copy">© {year} {SITE_NAME}. <slot /></p>
   <nav aria-label="Разделы сайта (подвал)" class="fnav">
     <a href="/">Главная</a>
     {nav.map((i) => <a href={i.href}>{i.label}</a>)}
     <a href="/rss.xml">RSS</a>
   </nav>
-  <p class="mono copy">© {year} {SITE_NAME}. <slot /></p>
 </footer>
 <style>
-  .site-footer { width: 100%; max-width: var(--maxw); margin: auto; padding: var(--space-5) var(--space-4); border-top: 2px solid var(--text); color: var(--muted); font-size: var(--text-sm); }
-  .fnav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-bottom: var(--space-2); }
+  .site-footer { width: 100%; max-width: var(--maxw); margin: auto; padding: var(--space-5) var(--space-4); border-top: 2px solid var(--text); color: var(--muted); font-size: var(--text-sm); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2) var(--space-5); }
+  .fnav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-1) var(--space-5); }
   .fnav a { color: var(--text); display: inline-flex; align-items: center; min-height: var(--tap); }
-  .quote { margin: 0 0 var(--space-4); }
-  .quote blockquote { margin: 0; padding: 0.15rem 0 0.15rem var(--space-3); border-left: 2px solid var(--accent); font-family: var(--font-display, Fraunces, Georgia, serif); font-style: italic; font-size: var(--text-lg, 1.125rem); line-height: 1.4; color: var(--muted); max-width: 40ch; }
-  .copy { margin: 0; max-width: none; }
+  .copy { margin: 0; max-width: none; white-space: nowrap; }
+  @media (max-width: 52rem) {
+    .site-footer { flex-direction: column-reverse; align-items: flex-start; }
+    .fnav { justify-content: flex-start; }
+    .copy { white-space: normal; }
+  }
 </style>

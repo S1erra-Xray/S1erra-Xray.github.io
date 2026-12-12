@@ -15,13 +15,15 @@ import { demoItems } from '../../lib/demo';
   description="Фотографии Sierra и подборка референсов поз для съёмок."
   ogImageAlt="S1erra Xray — фотограф"
 >
-  <section class="hero container container--wide">
+  <section class="hero">
+    <p class="eyebrow">Контактный лист</p>
     <h1>Фотография</h1>
-    <p class="muted">Портреты и репортаж. Съёмки по договорённости.</p>
+    <p class="lead">Портреты и репортаж. Съёмки по договорённости.</p>
+    <p class="cta"><Button href="#gallery">Галерея</Button><Button href="/photo/poses" variant="secondary">Подборка поз →</Button></p>
   </section>
 
-  <section id="gallery" class="container container--wide section" aria-labelledby="gallery-h">
-    <h2 id="gallery-h">Работы</h2>
+  <section id="gallery" class="sec" aria-labelledby="gallery-h">
+    <h2 id="gallery-h"><span class="idx">01</span>Работы</h2>
     {driveConfigured
       ? <DriveGallery folderId={photoConfig.folderId} apiKey={photoConfig.apiKey} pageSize={photoConfig.pageSize} albums={photoConfig.albums} />
       : <>
@@ -30,14 +32,13 @@ import { demoItems } from '../../lib/demo';
         </>}
   </section>
 
-  <section id="poses" class="container container--wide section" aria-labelledby="poses-h">
-    <h2 id="poses-h">Позы для съёмки</h2>
+  <section id="poses" class="sec" aria-labelledby="poses-h">
+    <h2 id="poses-h"><span class="idx">02</span>Позы для съёмки</h2>
     <p>Готовитесь к съёмке? Посмотрите подборку референсов поз.</p>
     <Button href="/photo/poses" variant="secondary">Открыть подборку</Button>
   </section>
   <Lightbox />
 </BaseLayout>
 <style>
-  .hero { padding-block: var(--space-8) var(--space-5); }
-  h1 { font-size: clamp(2.4rem, 2rem + 4vw, 4.5rem); }
+  .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 </style>

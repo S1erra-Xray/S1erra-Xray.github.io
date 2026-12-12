@@ -31,13 +31,20 @@ const steps = [
   title="Управление посуточной арендой — S1erra Xray"
   description="Управляю посуточной арендой: объявления на Airbnb, Booking и Суточно, ценообразование, гости, заселение и отчётность."
   ogImageAlt="Управление посуточной арендой"
+  toc={[
+    { id: 'services-h', label: 'Услуги' },
+    { id: 'platforms-h', label: 'Площадки' },
+    { id: 'cases-h', label: 'Кейсы' },
+    { id: 'process-h', label: 'Как я работаю' },
+  ]}
 >
-  <section class="container hero">
-    <h1>Управляю посуточной арендой: от объявления до отчёта</h1>
-    <p>Беру на себя рутину с гостями и площадками, чтобы собственник видел понятный результат.</p>
+  <section class="hero">
+    <p class="eyebrow">Посуточная аренда</p>
+    <h1>Управляю арендой: <em>от объявления до отчёта</em></h1>
+    <p class="lead">Беру на себя рутину с гостями и площадками, чтобы собственник видел понятный результат.</p>
     <p class="cta">
-      <Button href="#services">Услуги</Button>
-      <Button href="#cases" variant="secondary">Кейсы</Button>
+      <Button href="#services-h">Услуги</Button>
+      <Button href="#cases-h" variant="secondary">Кейсы</Button>
     </p>
     <ul class="trust" aria-label="Принципы работы">
       <li>Прозрачная отчётность</li>
@@ -46,36 +53,34 @@ const steps = [
     </ul>
   </section>
 
-  <section id="services" class="container section" aria-labelledby="services-h">
-    <h2 id="services-h">Услуги</h2>
-    <div class="grid">
-      {services.map(([t, d]) => <Card title={t}><p>{d}</p></Card>)}
-    </div>
+  <section id="services" class="sec" aria-labelledby="services-h">
+    <h2 id="services-h"><span class="idx">01</span>Услуги</h2>
+    <ul class="rows">
+      {services.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
+    </ul>
   </section>
 
-  <section id="platforms" class="container section" aria-labelledby="platforms-h">
-    <h2 id="platforms-h">Площадки</h2>
-    <div class="grid">
-      {platforms.map(([t, d]) => <Card title={t}><p>{d}</p></Card>)}
-      <Card title="Авито / Островок" placeholder>
-        <p>Шаблон: здесь можно добавить другие площадки, с которыми вы работаете.</p>
-      </Card>
-    </div>
+  <section id="platforms" class="sec" aria-labelledby="platforms-h">
+    <h2 id="platforms-h"><span class="idx">02</span>Площадки</h2>
+    <ul class="rows">
+      {platforms.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
+      <li><strong>Авито / Островок <Badge kind="placeholder" /></strong><span>Шаблон: здесь можно добавить другие площадки, с которыми вы работаете.</span></li>
+    </ul>
   </section>
 
-  <section id="cases" class="container section" aria-labelledby="cases-h">
-    <h2 id="cases-h">Кейсы</h2>
-    <p class="muted">Ниже — демонстрационные примеры формата. Реальные цифры будут добавлены после согласования с собственниками.</p>
-    <div class="grid">
+  <section id="cases" class="sec" aria-labelledby="cases-h">
+    <h2 id="cases-h"><span class="idx">03</span>Кейсы</h2>
+    <p class="note">Ниже — демонстрационные примеры формата. Реальные цифры будут добавлены после согласования с собственниками.</p>
+    <div class="cases">
       {cases.map((c) => (
-        <Card title={c.data.title} placeholder={c.data.placeholder}>
+        <Card kind="case" title={c.data.title} placeholder={c.data.placeholder}>
           <p>{c.data.summary}</p>
           <p><strong>{c.data.platform}</strong> · {c.data.period}</p>
           <dl class="metrics" slot="footer">
             {c.data.metrics.map((m) => (
               <div>
                 <dt>{m.label}</dt>
-                <dd>{m.before} → {m.after} {c.data.placeholder && <Badge kind="example" />}</dd>
+                <dd><s>{m.before}</s> → {m.after} {c.data.placeholder && <Badge kind="example" />}</dd>
               </div>
             ))}
           </dl>
@@ -84,26 +89,30 @@ const steps = [
     </div>
   </section>
 
-  <section id="process" class="container section" aria-labelledby="process-h">
-    <h2 id="process-h">Как я работаю</h2>
+  <section id="process" class="sec" aria-labelledby="process-h">
+    <h2 id="process-h"><span class="idx">04</span>Как я работаю</h2>
     <ol class="steps">
-      {steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      {steps.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
     </ol>
   </section>
-
 </BaseLayout>
 <style>
-  .hero { padding-block: var(--space-8) var(--space-6); }
   .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .trust { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .trust li { padding: var(--space-2) var(--space-4); border: var(--border-w) solid var(--border); border-radius: 999px; background: var(--surface); font-size: var(--text-sm); }
-  .metrics { margin: 0; display: grid; gap: var(--space-3); }
-  .metrics dt { font-size: var(--text-sm); color: var(--muted); }
-  .metrics dd { margin: 0; font-size: var(--text-xl); font-weight: 700; }
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); counter-reset: step; }
-  .steps li { counter-increment: step; position: relative; padding: var(--space-4) var(--space-4) var(--space-4) 4rem; border: var(--border-w) solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
-  .steps li::before { content: counter(step); position: absolute; left: var(--space-4); top: var(--space-4); width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-weight: 700; }
-  .steps h3 { margin: 0 0 var(--space-1); font-size: var(--text-lg); }
-  .steps p { margin: 0; color: var(--muted); }
-  @media (min-width: 64rem) { .steps { grid-template-columns: repeat(5, 1fr); } }
+  .trust { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .trust li { padding: 0.15rem 0.8rem; border: 1px solid var(--text); border-radius: var(--radius-pill); background: var(--surface); font: var(--text-sm) var(--font-mono); }
+  .rows, .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .rows li, .steps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .steps li { counter-increment: s; grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.6fr); }
+  .steps li::before { content: "0" counter(s); font: var(--text-sm) var(--font-mono); color: var(--accent); padding-top: 0.2rem; }
+  .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--space-4); }
+  .metrics { margin: 0; }
+  .metrics div { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px dashed var(--line); padding: 0.5rem 0; }
+  .metrics dt { color: var(--muted); font-size: var(--text-sm); }
+  .metrics dd { margin: 0; font-family: var(--font-mono); color: var(--text); }
+  .metrics s { color: var(--muted); }
+  @media (max-width: 52rem) {
+    .rows li, .steps li { grid-template-columns: 1fr; }
+    .steps li { grid-template-columns: 2.5rem 1fr; }
+    .steps li span { grid-column: 2; }
+  }
 </style>

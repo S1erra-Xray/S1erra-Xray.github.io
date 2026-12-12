@@ -13,9 +13,9 @@ import { localeUrl } from '../i18n/url';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{TAB_TITLE}</title>
     <meta name="description" content="Sierra — разработчик, фотограф, менеджер недвижимости / developer, photographer, property manager" />
-    <link rel="canonical" href={`${SITE_URL}${localeUrl('ru')}`} />
+    <link rel="canonical" href={`${SITE_URL}/`} />
     {locales.map((l) => <link rel="alternate" hreflang={l} href={`${SITE_URL}${localeUrl(l)}`} />)}
-    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${localeUrl('ru')}`} />
+    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>

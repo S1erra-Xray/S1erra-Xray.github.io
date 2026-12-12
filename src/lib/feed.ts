@@ -8,10 +8,11 @@ import { localeUrl } from '../i18n/url';
 export async function buildFeed(lang: Lang, site: URL | undefined) {
   const d = t(lang).blog;
   const posts = publishedSorted(postsInLang(await getCollection('blog'), lang));
+  const base = site ?? 'https://s1erra-xray.github.io';
   return rss({
     title: d.rssTitle,
     description: d.rssDescription,
-    site: site ?? 'https://s1erra-xray.github.io',
+    site: `${base.toString().replace(/\/+$/, '')}/${lang}/`, // channel <link> — языковая главная
     items: posts.map((p) => ({
       title: p.data.title,
       description: p.data.description,

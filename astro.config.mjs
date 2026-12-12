@@ -18,10 +18,10 @@ export default defineConfig({
   // Старые адреса без языка → русская версия. Динамические (/blog/<slug>, /blog/tags/<tag>) —
   // endpoint-страницы src/pages/blog/**/index.html.ts (i18n-middleware не даёт 404 endpoint-ам).
   redirects: {
-    '/dev': '/ru/dev',
-    '/photo': '/ru/photo',
-    '/rent': '/ru/manager',
-    '/blog': '/ru/blog',
+    '/dev': '/ru/dev/',
+    '/photo': '/ru/photo/',
+    '/rent': '/ru/manager/',
+    '/blog': '/ru/blog/',
   },
   integrations: [
     sitemap({

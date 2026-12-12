@@ -54,12 +54,6 @@ export const en: Dict = {
   },
   about: {
     title: 'About me',
-    subtitle: 'A short note on the person behind three crafts',
-    quote: 'An unwavering will to win. Success is my only outcome',
-    paragraphs: [
-      'A short story about me will go here: what I do, who I work with and how I build my process.',
-      'The site owner fills in this text in src/i18n/en.ts (the Russian version is ru.ts).',
-    ],
   },
   home: {
     title: 'Sierra — developer, photographer, property manager',

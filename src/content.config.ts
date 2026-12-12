@@ -49,4 +49,14 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { projects, cases, blog };
+/** «Обо мне» на главной: по файлу на язык — src/content/about/<ru|en>.md. Нет файла для языка — сборка падает. */
+const about = defineCollection({
+  loader: glob({ pattern: '{ru,en}.md', base: './src/content/about' }),
+  schema: z.object({
+    subtitle: z.string(),
+    quote: z.string().optional(),
+    placeholder: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, cases, blog, about };

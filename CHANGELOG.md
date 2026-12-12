@@ -11,6 +11,7 @@
 - Docker-окружение для разработки (`Dockerfile.dev`, `compose.dev.yml`): `astro dev` с горячей перезагрузкой, без локальных Node и pnpm.
 
 ### Changed
+- «Обо мне» на главной теперь рендерится из Markdown (`src/content/about/<ru|en>.md`) вместо строк в `src/i18n`; флаг заглушки — `placeholder` во frontmatter (`src/config/about.ts` удалён).
 - Раздел `/rent` переименован в `/manager` (менеджер недвижимости); старый адрес перенаправляет на `/ru/manager`.
 - Все адреса получили префикс языка (`/ru/…`, `/en/…`); старые `/dev`, `/photo`, `/blog`, `/blog/<slug>`, `/blog/tags/<tag>` перенаправляют на русскую версию. `/rss.xml` остаётся русской лентой.
 - Посты блога перенесены в `src/content/blog/<lang>/`.

@@ -5,13 +5,18 @@ import Avatar from '../../components/Avatar.astro';
 import ContactButtons from '../../components/ContactButtons.astro';
 import Badge from '../../components/Badge.astro';
 import { sectionPath } from '../../config/sections';
-import { about } from '../../config/about';
+import { getEntry, render } from 'astro:content';
 import { locales, t, type Lang } from '../../i18n/index';
 import { localeUrl } from '../../i18n/url';
 
 export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
+
+const aboutEntry = await getEntry('about', lang);
+if (!aboutEntry) throw new Error(`Нет файла src/content/about/${lang}.md для раздела «Обо мне»`);
+const { Content: AboutContent } = await render(aboutEntry);
+const aboutData = aboutEntry.data;
 
 const roles = ['dev', 'photo', 'manager', 'blog'] as const;
 ---
@@ -52,10 +57,10 @@ const roles = ['dev', 'photo', 'manager', 'blog'] as const;
 
   <section id="about" class="sec">
     <h2><Shape index={1} />{d.about.title}</h2>
-    <p class="sub">{d.about.subtitle}</p>
-    <figure class="quote"><blockquote>{d.about.quote}</blockquote></figure>
-    {about.isPlaceholder && <p><Badge kind="placeholder" lang={lang} /></p>}
-    {d.about.paragraphs.map((t) => <p>{t}</p>)}
+    <p class="sub">{aboutData.subtitle}</p>
+    {aboutData.placeholder && <p><Badge kind="placeholder" lang={lang} /></p>}
+    <div class="prose"><AboutContent /></div>
+    {aboutData.quote && <figure class="quote"><blockquote>{aboutData.quote}</blockquote></figure>}
   </section>
 
   <section id="contacts" class="sec">

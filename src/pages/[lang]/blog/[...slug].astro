@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { formatDate, postNumber, postSlug, postsInLang, publishedSorted, translationOf } from '../../../lib/blog';
+import { locales, t, type Lang } from '../../../i18n/index';
+import { localeUrl } from '../../../i18n/url';
+
+export async function getStaticPaths() {
+  const everything = await getCollection('blog');
+  return locales.flatMap((lang) =>
+    publishedSorted(postsInLang(everything, lang)).map((post) => ({
+      params: { lang, slug: postSlug(post.id) },
+      props: { post, everything },
+    })),
+  );
+}
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const { post, everything } = Astro.props;
+const all = postsInLang(everything, lang);
+const { Content, headings } = await render(post);
+const toc = headings
+  .filter((h) => h.depth === 2 || h.depth === 3)
+  .map((h) => ({ id: h.slug, label: h.text, level: h.depth as 2 | 3 }));
+const { title, description, pubDate, updatedDate, tags, cover } = post.data;
+// Переключатель: перевод с тем же slug; нет перевода — индекс блога другого языка.
+const slug = postSlug(post.id);
+const alternates = Object.fromEntries(
+  locales.filter((l) => l === lang || translationOf(everything, post.id, l)).map((l) => [l, `/blog/${slug}`]),
+);
+---
+<BaseLayout lang={lang} section="blog" title={`${title} — ${d.blog.postTitleSuffix}`} description={description} ogType="article" ogImageAlt={title} toc={toc} alternates={alternates} switchFallback="/blog">
+  <article>
+    <header class="hero">
+      <p class="eyebrow mono"><a href={localeUrl(lang, '/blog')}>{d.nav.blog}</a> · № {postNumber(all, post.id)}</p>
+      <h1>{title}</h1>
+      <p class="meta mono">
+        <time datetime={formatDate(pubDate)}>{formatDate(pubDate)}</time>
+        {updatedDate && <span>{d.blog.updated} <time datetime={formatDate(updatedDate)}>{formatDate(updatedDate)}</time></span>}
+      </p>
+      {tags.length > 0 && (
+        <ul class="tags" aria-label={d.common.tags}>
+          {tags.map((tag) => <li><a href={localeUrl(lang, `/blog/tags/${encodeURIComponent(tag)}`)}>{tag}</a></li>)}
+        </ul>
+      )}
+    </header>
+    {cover && <img class="cover" src={cover} alt="" loading="eager" decoding="async" />}
+    <div class="prose"><Content /></div>
+  </article>
+</BaseLayout>
+<style>
+  .hero { padding-bottom: var(--space-5); border-bottom: 1px solid var(--line); margin-bottom: var(--space-5); }
+  .meta { display: flex; gap: var(--space-4); color: var(--muted); margin: 0 0 var(--space-3); }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .tags a { display: inline-block; font: var(--text-sm) var(--font-mono); border: 1px solid var(--text); padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); background: var(--surface); color: var(--text); text-decoration: none; }
+  .tags a:hover { background: var(--accent-soft); }
+  .cover { width: 100%; max-height: 24rem; object-fit: cover; margin-bottom: var(--space-5); border: 1px solid var(--mat-line); }
+</style>

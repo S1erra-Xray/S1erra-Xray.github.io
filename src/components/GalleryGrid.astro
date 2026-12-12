@@ -1,9 +1,10 @@
 ---
 import Shape from './Shape.astro';
+import { t, type Lang } from '../i18n/index';
 /** Сетка фото «контактный лист»: кадр на паспарту + моно-номер. Каждый элемент — ссылка на полный размер; Lightbox подхватывает [data-lightbox]. */
 export interface GalleryItem { src: string; full?: string; alt: string; width?: number; height?: number; caption?: string }
-interface Props { items: GalleryItem[]; label?: string; layout?: 'masonry' | 'uniform'; emptyText?: string }
-const { items, label = 'Галерея', layout = 'masonry', emptyText = 'Фото пока нет.' } = Astro.props;
+interface Props { lang: Lang; items: GalleryItem[]; label?: string; layout?: 'masonry' | 'uniform'; emptyText?: string }
+const { lang, items, label = t(lang).gallery.label, layout = 'masonry', emptyText = t(lang).gallery.empty } = Astro.props;
 ---
 {items.length === 0
   ? <div class="state" role="status">{emptyText}</div>
@@ -11,7 +12,7 @@ const { items, label = 'Галерея', layout = 'masonry', emptyText = 'Фот
       {items.map((it, i) => (
         <li class="gal__item frame">
           <div class="mat">
-            <a href={it.full ?? it.src} data-lightbox-item data-caption={it.caption ?? it.alt} aria-label={`Открыть: ${it.alt}`}>
+            <a href={it.full ?? it.src} data-lightbox-item data-caption={it.caption ?? it.alt} aria-label={t(lang).gallery.open(it.alt)}>
               <img src={it.src} alt={it.alt} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" width={it.width} height={it.height} />
             </a>
           </div>

@@ -1,78 +1,43 @@
 ---
-import Shape from '../components/Shape.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Avatar from '../components/Avatar.astro';
-import ContactButtons from '../components/ContactButtons.astro';
-import Badge from '../components/Badge.astro';
-import { sections } from '../config/sections';
-import { about } from '../config/about';
-
-const roles = [
-  { id: 'dev', tag: '01 / код', text: 'Python и TypeScript: десктоп-приложения, парсеры, интеграции с Telegram, интерфейсы.' },
-  { id: 'photo', tag: '02 / кадр', text: 'Портфолио кадров: портреты и репортаж.' },
-  { id: 'rent', tag: '03 / пространство', text: 'Посуточная аренда: объявления, гости, заселение, отчётность.' },
-  { id: 'blog', tag: '04 / заметки', text: 'Короткие тексты о коде, кадре и аренде. Доступна RSS-лента.' },
-] as const;
+// Корень `/`: статическая страница выбора языка. JS: localStorage 'lang' → navigator.language (en* → /en/, иначе /ru/).
+// Без JS (боты, noscript) — meta refresh на /ru/ и ссылки на обе версии.
+import '../styles/global.css';
+import { SITE_URL, TAB_TITLE } from '../config/site';
+import { locales } from '../i18n/index';
+import { localeUrl } from '../i18n/url';
 ---
-<BaseLayout
-  title="Sierra — разработчик, фотограф, менеджер недвижимости"
-  description="Sierra: разработка, фотография и посуточная аренда."
-  ogImageAlt="Sierra — разработчик, фотограф, менеджер недвижимости"
-  toc={[{ id: 'sections', label: 'Разделы' }, { id: 'about', label: about.title }, { id: 'contacts', label: 'Контакты' }]}
->
-  <section class="hero hero-p">
-    <div>
-      <p class="eyebrow">Sierra — три профессии, один взгляд</p>
-      <h1>Строю код, <em>ловлю свет</em>, обустраиваю пространство.</h1>
-      <p class="lead">Разработка, фотография и управление посуточной арендой: везде нужны структура, кадр и внимание к тому, как человек этим пользуется.</p>
-    </div>
-    <figure class="film">
-      <span class="cm tl"></span><span class="cm tr"></span><span class="cm bl"></span><span class="cm br"></span>
-      <div class="film-top"><span>▸ 000</span><span>000A</span></div>
-      <Avatar size={212} />
-      <figcaption>№ 000 · Sierra · Portrait</figcaption>
-    </figure>
-  </section>
-
-  <section id="sections" class="sec">
-    <h2><Shape index={0} />Разделы</h2>
-    <div class="roles">
-      {roles.map((r) => (
-        <a class="role" href={sections[r.id].home}>
-          <span class="mono">{r.tag}</span>
-          <strong>{sections[r.id].title}</strong>
-          <span>{r.text}</span>
-          <span class="go">Открыть →</span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section id="about" class="sec">
-    <h2><Shape index={1} />{about.title}</h2>
-    <p class="sub">{about.subtitle}</p>
-    <figure class="quote"><blockquote>{about.quote}</blockquote></figure>
-    {about.isPlaceholder && <p><Badge kind="placeholder" /></p>}
-    {about.paragraphs.map((t) => <p>{t}</p>)}
-  </section>
-
-  <section id="contacts" class="sec">
-    <h2><Shape index={2} />Контакты</h2>
-    <p class="sub">Выберите удобный канал</p>
-    <ContactButtons />
-  </section>
-</BaseLayout>
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{TAB_TITLE}</title>
+    <meta name="description" content="Sierra — разработчик, фотограф, менеджер недвижимости / developer, photographer, property manager" />
+    <link rel="canonical" href={`${SITE_URL}/`} />
+    {locales.map((l) => <link rel="alternate" hreflang={l} href={`${SITE_URL}${localeUrl(l)}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      (function () {
+        try {
+          var l = null;
+          try { l = localStorage.getItem('lang'); } catch (e) {}
+          if (l !== 'ru' && l !== 'en') l = /^en/i.test(navigator.language || '') ? 'en' : 'ru';
+          location.replace('/' + l + '/' + location.hash);
+        } catch (e) {}
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0;url=/ru/" /></noscript>
+  </head>
+  <body>
+    <main id="main" class="pick">
+      <h1>Sierra</h1>
+      <p><a href={localeUrl('ru')} hreflang="ru" lang="ru">Русский</a> · <a href={localeUrl('en')} hreflang="en" lang="en">English</a></p>
+    </main>
+  </body>
+</html>
 <style>
-  .quote { margin: 0 0 var(--space-4); }
-  .quote blockquote { margin: 0; padding: 0.15rem 0 0.15rem var(--space-3); border-left: 2px solid var(--accent); font-family: var(--font-display, Fraunces, Georgia, serif); font-style: italic; font-size: var(--text-lg, 1.125rem); line-height: 1.4; color: var(--muted); max-width: 40ch; }
-  .roles { display: grid; gap: var(--space-4); grid-template-columns: repeat(2, 1fr); }
-  .role { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); background: var(--surface); border: 1px solid var(--text); color: var(--text); text-decoration: none; position: relative; min-height: 14rem; }
-  .role::before, .role::after { content: "+"; position: absolute; font: var(--text-sm) var(--font-mono); color: var(--accent); }
-  .role::before { top: 0.4rem; left: 0.5rem; }
-  .role::after { bottom: 0.4rem; right: 0.5rem; }
-  .role strong { font: 600 var(--text-xl)/1.15 var(--font-display); }
-  .role .mono { color: var(--muted); }
-  .role .go { margin-top: auto; color: var(--accent); font-weight: 600; }
-  .role:hover { background: var(--accent-soft); }
-  @media (max-width: 40rem) { .roles { grid-template-columns: 1fr; } .role { min-height: 0; } }
+  .pick { max-width: 30rem; margin: 20vh auto 0; padding: 0 var(--space-4); text-align: center; }
+  .pick p { font-size: 1.25rem; }
 </style>

@@ -1,18 +1,19 @@
 ---
 import Badge from './Badge.astro';
+import { t, type Lang } from '../i18n/index';
 /** Карточка-чертёж. num — моно-номер («01»), kind: "proj" (нумерованный проект) | "case" (с «планом»). */
-interface Props { title: string; href?: string; image?: string; imageAlt?: string; tags?: string[]; placeholder?: boolean; external?: boolean; num?: string; kind?: 'proj' | 'case' | 'plain' }
-const { title, href, image, imageAlt = '', tags = [], placeholder = false, external = false, num, kind = 'plain' } = Astro.props;
+interface Props { lang: Lang; title: string; href?: string; image?: string; imageAlt?: string; tags?: string[]; placeholder?: boolean; external?: boolean; num?: string; kind?: 'proj' | 'case' | 'plain' }
+const { lang, title, href, image, imageAlt = '', tags = [], placeholder = false, external = false, num, kind = 'plain' } = Astro.props;
 const extra = href && external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
 <article class:list={['card', `card--${kind}`]}>
   {num && <span class="num mono">{num}</span>}
   {kind === 'case' && <div class="plan" aria-hidden="true"></div>}
   {image && <img class="card__img" src={image} alt={imageAlt} loading="lazy" decoding="async" />}
-  {placeholder && <p class="badge-row"><Badge kind="placeholder" /></p>}
+  {placeholder && <p class="badge-row"><Badge kind="placeholder" lang={lang} /></p>}
   <h3 class="card__title">{href ? <a href={href} class="card__link" {...extra}>{title}</a> : title}</h3>
   <div class="card__text"><slot /></div>
-  {tags.length > 0 && <ul class="card__tags" aria-label="Теги">{tags.map((t) => <li>{t}</li>)}</ul>}
+  {tags.length > 0 && <ul class="card__tags" aria-label={t(lang).common.tags}>{tags.map((t) => <li>{t}</li>)}</ul>}
   <slot name="footer" />
 </article>
 <style>

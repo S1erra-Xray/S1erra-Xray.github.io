@@ -1,7 +1,14 @@
 {
   "title": "maya-dental-demo",
-  "description": "Прототип панели администратора стоматологической клиники: расписание, заявки на запись, пациенты, прейскурант. Работает на тестовых (mock) данных.",
-  "stack": ["TypeScript", "Frontend", "Demo"],
+  "description": {
+    "ru": "Прототип панели администратора стоматологической клиники: расписание, заявки на запись, пациенты, прейскурант. Работает на тестовых (mock) данных.",
+    "en": "A prototype of a dental clinic admin panel: schedule, appointment requests, patients, price list. Runs on mock data."
+  },
+  "stack": [
+    "TypeScript",
+    "Frontend",
+    "Demo"
+  ],
   "repo": "https://github.com/S1erra-Xray/maya-dental-demo",
   "demo": "https://s1erra-xray.github.io/maya-dental-demo/",
   "order": 20,

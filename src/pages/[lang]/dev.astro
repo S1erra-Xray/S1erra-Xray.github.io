@@ -1,62 +1,64 @@
 ---
-import Shape from '../components/Shape.astro';
+import Shape from '../../components/Shape.astro';
 import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Card from '../components/Card.astro';
-import Button from '../components/Button.astro';
-import { sections } from '../config/sections';
-import { services } from '../config/services';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+import Button from '../../components/Button.astro';
+import { loc, locales, t, type Lang } from '../../i18n/index';
+import { localeUrl } from '../../i18n/url';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const stack = [
-  { group: 'Языки', items: ['Python', 'TypeScript', 'JavaScript', 'SQL'] },
-  { group: 'Фреймворки и библиотеки', items: ['PyQt6 / PySide6', 'Telethon', 'SQLAlchemy', 'Astro', 'React'] },
-  { group: 'Инструменты', items: ['Git', 'GitHub Actions', 'SQLite', 'pnpm'] },
-];
+const services = d.dev.services;
+const stack = d.dev.stackGroups;
 ---
 <BaseLayout
+  lang={lang}
   section="dev"
-  title="Sierra — разработчик"
-  description="Sierra — разработчик: Python и TypeScript, приложения, парсеры, боты."
-  ogImageAlt="Sierra — разработчик"
-  toc={[{ id: 'services-h', label: 'Услуги' }, { id: 'projects-h', label: 'Проекты' }, { id: 'stack-h', label: 'Стек' }, ...stack.map((g, i) => ({ id: `stack-${i}`, label: g.group, level: 3 as const }))]}
+  title={d.dev.title}
+  description={d.dev.description}
+  ogImageAlt={d.dev.ogAlt}
+  toc={[{ id: 'services-h', label: d.dev.servicesH }, { id: 'projects-h', label: d.dev.projectsH }, { id: 'stack-h', label: d.dev.stackH }, ...stack.map((g, i) => ({ id: `stack-${i}`, label: g.group, level: 3 as const }))]}
 >
   <section class="hero">
     <p class="eyebrow">$ whoami</p>
-    <h1>{sections.dev.slogan}</h1>
-    <p>{sections.dev.lead}</p>
+    <h1>{d.sections.dev.slogan}</h1>
+    <p>{d.sections.dev.lead}</p>
     <p class="cta">
-      <Button href="#projects">Проекты</Button>
+      <Button href="#projects">{d.dev.projectsBtn}</Button>
       <Button href="https://github.com/S1erra-Xray" variant="secondary" external>GitHub</Button>
     </p>
   </section>
 
   <section id="services" class="sec" aria-labelledby="services-h">
-    <h2 id="services-h"><Shape index={0} />Услуги</h2>
+    <h2 id="services-h"><Shape index={0} />{d.dev.servicesH}</h2>
     <div class="svcs">
       {services.map((s, i) => (
         <article class="svc">
           <h3><Shape index={i} />{s.title}</h3>
           <p>{s.description}</p>
-          {s.stack && s.stack.length > 0 && <ul class="tags" aria-label="Стек">{s.stack.map((t) => <li>{t}</li>)}</ul>}
+          {s.stack && s.stack.length > 0 && <ul class="tags" aria-label={d.common.stack}>{s.stack.map((t) => <li>{t}</li>)}</ul>}
         </article>
       ))}
     </div>
-    <p class="svc-note">Сроки и стоимость — по договорённости.</p>
-    <p><Button href="/#contacts">Обсудить задачу →</Button></p>
+    <p class="svc-note">{d.dev.servicesNote}</p>
+    <p><Button href={`${localeUrl(lang)}#contacts`}>{d.dev.discuss}</Button></p>
   </section>
 
   <section id="projects" class="sec" aria-labelledby="projects-h">
-    <h2 id="projects-h"><Shape index={1} />Проекты</h2>
+    <h2 id="projects-h"><Shape index={1} />{d.dev.projectsH}</h2>
     {projects.length === 0
-      ? <div class="state" role="status">Проекты скоро появятся.</div>
+      ? <div class="state" role="status">{d.dev.projectsEmpty}</div>
       : <div class="projs">
           {projects.map((p, i) => (
-            <Card kind="proj" num={String(i + 1).padStart(2, '0')} title={p.data.title} href={p.data.repo} external tags={p.data.stack}>
-              <p>{p.data.description}</p>
+            <Card lang={lang} kind="proj" num={String(i + 1).padStart(2, '0')} title={loc(p.data.title, lang)} href={p.data.repo} external tags={p.data.stack}>
+              <p>{loc(p.data.description, lang)}</p>
               <p slot="footer" class="links">
-                {p.data.repo && <a class="over" href={p.data.repo} target="_blank" rel="noopener noreferrer">Код</a>}
-                {p.data.demo && <a class="over" href={p.data.demo} target="_blank" rel="noopener noreferrer">Демо</a>}
+                {p.data.repo && <a class="over" href={p.data.repo} target="_blank" rel="noopener noreferrer">{d.dev.code}</a>}
+                {p.data.demo && <a class="over" href={p.data.demo} target="_blank" rel="noopener noreferrer">{d.dev.demo}</a>}
               </p>
             </Card>
           ))}
@@ -64,7 +66,7 @@ const stack = [
   </section>
 
   <section id="stack" class="sec" aria-labelledby="stack-h">
-    <h2 id="stack-h"><Shape index={2} />Стек</h2>
+    <h2 id="stack-h"><Shape index={2} />{d.dev.stackH}</h2>
     <div class="stack">
       {stack.map((g, i) => (
         <div>

@@ -1,18 +1,21 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate, postNumber } from '../lib/blog';
-interface Props { posts: CollectionEntry<'blog'>[]; all: CollectionEntry<'blog'>[] }
-const { posts, all } = Astro.props;
+import { formatDate, postNumber, postSlug } from '../lib/blog';
+import { t, type Lang } from '../i18n/index';
+import { localeUrl } from '../i18n/url';
+interface Props { lang: Lang; posts: CollectionEntry<'blog'>[]; all: CollectionEntry<'blog'>[] }
+const { lang, posts, all } = Astro.props;
+const d = t(lang);
 ---
 <ol class="posts">
   {posts.map((p) => (
     <li class="post">
       <p class="meta mono"><span class="no">№ {postNumber(all, p.id)}</span><time datetime={formatDate(p.data.pubDate)}>{formatDate(p.data.pubDate)}</time></p>
-      <h3><a href={`/blog/${p.id}`}>{p.data.title}</a></h3>
+      <h3><a href={localeUrl(lang, `/blog/${postSlug(p.id)}`)}>{p.data.title}</a></h3>
       <p class="desc">{p.data.description}</p>
       {p.data.tags.length > 0 && (
-        <ul class="tags" aria-label="Теги">
-          {p.data.tags.map((t) => <li><a href={`/blog/tags/${encodeURIComponent(t)}`}>{t}</a></li>)}
+        <ul class="tags" aria-label={d.common.tags}>
+          {p.data.tags.map((tag) => <li><a href={localeUrl(lang, `/blog/tags/${encodeURIComponent(tag)}`)}>{tag}</a></li>)}
         </ul>
       )}
     </li>

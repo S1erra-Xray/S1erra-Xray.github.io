@@ -1,0 +1,105 @@
+---
+import Shape from '../../components/Shape.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+import Button from '../../components/Button.astro';
+import Badge from '../../components/Badge.astro';
+import { loc, locales, t, type Lang } from '../../i18n/index';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+
+const m = d.manager;
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout
+  lang={lang}
+  section="manager"
+  title={m.title}
+  description={m.description}
+  ogImageAlt={m.ogAlt}
+  toc={[
+    { id: 'services-h', label: m.servicesH },
+    { id: 'platforms-h', label: m.platformsH },
+    { id: 'cases-h', label: m.casesH },
+    { id: 'process-h', label: m.processH },
+  ]}
+>
+  <section class="hero">
+    <p class="eyebrow">{m.eyebrow}</p>
+    <h1>{m.h1Before} <em>{m.h1Em}</em></h1>
+    <p class="lead">{m.lead}</p>
+    <p class="cta">
+      <Button href="#services-h">{m.servicesBtn}</Button>
+      <Button href="#cases-h" variant="secondary">{m.casesBtn}</Button>
+    </p>
+    <ul class="trust" aria-label={m.trustLabel}>
+      {m.trust.map((x) => <li>{x}</li>)}
+    </ul>
+  </section>
+
+  <section id="services" class="sec" aria-labelledby="services-h">
+    <h2 id="services-h"><Shape index={0} />{m.servicesH}</h2>
+    <ul class="rows">
+      {m.services.map((x) => <li><strong>{x.t}</strong><span>{x.d}</span></li>)}
+    </ul>
+  </section>
+
+  <section id="platforms" class="sec" aria-labelledby="platforms-h">
+    <h2 id="platforms-h"><Shape index={1} />{m.platformsH}</h2>
+    <ul class="rows">
+      {m.platforms.map((x) => <li><strong>{x.t}</strong><span>{x.d}</span></li>)}
+      <li><strong>{m.platformExtra.t} <Badge kind="placeholder" lang={lang} /></strong><span>{m.platformExtra.d}</span></li>
+    </ul>
+  </section>
+
+  <section id="cases" class="sec" aria-labelledby="cases-h">
+    <h2 id="cases-h"><Shape index={2} />{m.casesH}</h2>
+    <p class="note">{m.casesNote}</p>
+    <div class="cases">
+      {cases.map((c) => (
+        <Card lang={lang} kind="case" title={loc(c.data.title, lang)} placeholder={c.data.placeholder}>
+          <p>{loc(c.data.summary, lang)}</p>
+          <p><strong>{loc(c.data.platform, lang)}</strong> · {loc(c.data.period, lang)}</p>
+          <dl class="metrics" slot="footer">
+            {c.data.metrics.map((x) => (
+              <div>
+                <dt>{loc(x.label, lang)}</dt>
+                <dd><s>{x.before}</s> → {x.after} {c.data.placeholder && <Badge kind="example" lang={lang} />}</dd>
+              </div>
+            ))}
+          </dl>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  <section id="process" class="sec" aria-labelledby="process-h">
+    <h2 id="process-h"><Shape index={3} />{m.processH}</h2>
+    <ol class="steps">
+      {m.steps.map((x) => <li><strong>{x.t}</strong><span>{x.d}</span></li>)}
+    </ol>
+  </section>
+</BaseLayout>
+<style>
+  .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .trust { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .trust li { padding: 0.15rem 0.8rem; border: 1px solid var(--text); border-radius: var(--radius-pill); background: var(--surface); font: var(--text-sm) var(--font-mono); }
+  .rows, .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .rows li, .steps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .steps li { counter-increment: s; grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.6fr); }
+  .steps li::before { content: "0" counter(s); font: var(--text-sm) var(--font-mono); color: var(--accent); padding-top: 0.2rem; }
+  .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--space-4); }
+  .metrics { margin: 0; }
+  .metrics div { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px dashed var(--line); padding: 0.5rem 0; }
+  .metrics dt { color: var(--muted); font-size: var(--text-sm); }
+  .metrics dd { margin: 0; font-family: var(--font-mono); color: var(--text); }
+  .metrics s { color: var(--muted); }
+  @media (max-width: 52rem) {
+    .rows li, .steps li { grid-template-columns: 1fr; }
+    .steps li { grid-template-columns: 2.5rem 1fr; }
+    .steps li span { grid-column: 2; }
+  }
+</style>

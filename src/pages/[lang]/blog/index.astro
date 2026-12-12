@@ -1,0 +1,45 @@
+---
+import Shape from '../../../components/Shape.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { collectTags, postsInLang, publishedSorted } from '../../../lib/blog';
+import { locales, t, type Lang } from '../../../i18n/index';
+import { localeUrl } from '../../../i18n/url';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+
+const all = postsInLang(await getCollection('blog'), lang);
+const posts = publishedSorted(all);
+const tags = collectTags(all, lang);
+const toc = [{ id: 'posts-h', label: d.blog.postsH }, ...(tags.length ? [{ id: 'tags-h', label: d.blog.tagsH }] : [])];
+---
+<BaseLayout lang={lang} section="blog" title={d.blog.title} description={d.blog.description} ogImageAlt={d.blog.ogAlt} toc={toc}>
+  <section class="hero">
+    <p class="eyebrow">{d.blog.eyebrow}</p>
+    <h1>{d.blog.h1}</h1>
+    <p class="lead">{d.blog.lead} <a href={`/${lang}/rss.xml`}>{d.blog.rssLink}</a>.</p>
+  </section>
+  <section class="sec" aria-labelledby="posts-h">
+    <h2 id="posts-h"><Shape index={0} />{d.blog.postsH}</h2>
+    {posts.length === 0
+      ? <div class="state" role="status">{d.blog.postsEmpty}</div>
+      : <PostList lang={lang} posts={posts} all={all} />}
+  </section>
+  {tags.length > 0 && (
+    <section class="sec" aria-labelledby="tags-h">
+      <h2 id="tags-h"><Shape index={1} />{d.blog.tagsH}</h2>
+      <ul class="tagcloud">
+        {tags.map((x) => <li><a href={localeUrl(lang, `/blog/tags/${encodeURIComponent(x.tag)}`)}>{x.tag} <span class="mono">{x.count}</span></a></li>)}
+      </ul>
+    </section>
+  )}
+</BaseLayout>
+<style>
+  .tagcloud { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .tagcloud a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tap); padding: 0 var(--space-4); border: 1px solid var(--text); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); text-decoration: none; }
+  .tagcloud a:hover { background: var(--accent-soft); }
+  .tagcloud .mono { color: var(--muted); }
+</style>

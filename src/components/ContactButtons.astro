@@ -1,14 +1,16 @@
 ---
 import { contacts, contactHref, type ContactKey } from '../config/contacts';
 import Badge from './Badge.astro';
-interface Props { keys?: ContactKey[] }
-const { keys = ['telegram', 'whatsapp', 'email'] } = Astro.props;
-const label = (k: ContactKey) => contacts[k].label;
+import { t, type Lang } from '../i18n/index';
+interface Props { lang: Lang; keys?: ContactKey[] }
+const { lang, keys = ['telegram', 'whatsapp', 'email'] } = Astro.props;
+const d = t(lang).contacts;
+const label = (k: ContactKey) => d.labels[k];
 const detail = (k: ContactKey) =>
   k === 'telegram' ? `@${contacts.telegram.handle}` : k === 'whatsapp' ? `+${contacts.whatsapp.phone}` : contacts.email.address;
 ---
 <div class="contacts-wrap">
-  <ul class="contacts" aria-label="Способы связи">
+  <ul class="contacts" aria-label={d.aria}>
     {keys.map((k) => (
       <li>
         <a class="cbtn" href={contactHref(k)} target={k !== 'email' ? '_blank' : undefined} rel={k !== 'email' ? 'noopener noreferrer' : undefined}>
@@ -17,7 +19,7 @@ const detail = (k: ContactKey) =>
       </li>
     ))}
   </ul>
-  {contacts.isPlaceholder && <p class="note"><Badge kind="placeholder" /> Контакты — заглушки в <code>src/config/contacts.ts</code></p>}
+  {contacts.isPlaceholder && <p class="note"><Badge kind="placeholder" lang={lang} /> {d.noteBefore} <code>src/config/contacts.ts</code></p>}
 </div>
 <style>
   .contacts { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; gap: var(--space-4); flex-wrap: wrap; }

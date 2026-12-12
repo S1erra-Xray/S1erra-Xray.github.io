@@ -1,15 +1,18 @@
 ---
+import { t, type Lang } from '../i18n/index';
+interface Props { lang: Lang }
+const d = t(Astro.props.lang).lightbox;
 /** Лайтбокс на нативном <dialog>. Подключить один раз на страницу, рядом с GalleryGrid.
     Без зависимостей: ←/→ листают, Esc закрывает, фокус возвращается на миниатюру. */
 ---
-<dialog class="lb" id="lightbox" aria-label="Просмотр фото">
-  <button class="lb__btn lb__close" type="button" data-lb="close" aria-label="Закрыть">×</button>
-  <button class="lb__btn lb__prev" type="button" data-lb="prev" aria-label="Предыдущее фото">‹</button>
+<dialog class="lb" id="lightbox" aria-label={d.label}>
+  <button class="lb__btn lb__close" type="button" data-lb="close" aria-label={d.close}>×</button>
+  <button class="lb__btn lb__prev" type="button" data-lb="prev" aria-label={d.prev}>‹</button>
   <figure class="lb__fig">
     <img class="lb__img" alt="" />
     <figcaption class="lb__cap" aria-live="polite"></figcaption>
   </figure>
-  <button class="lb__btn lb__next" type="button" data-lb="next" aria-label="Следующее фото">›</button>
+  <button class="lb__btn lb__next" type="button" data-lb="next" aria-label={d.next}>›</button>
 </dialog>
 <script>
   const dlg = document.getElementById('lightbox') as HTMLDialogElement | null;

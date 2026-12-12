@@ -1,21 +1,8 @@
-import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getCollection } from 'astro:content';
-import { publishedSorted } from '../lib/blog';
+import { defaultLang } from '../i18n/index';
+import { buildFeed } from '../lib/feed';
 
+/** Старый адрес ленты: остаётся русской лентой (то же, что /ru/rss.xml). */
 export async function GET(context: APIContext) {
-  const posts = publishedSorted(await getCollection('blog'));
-  return rss({
-    title: 'Sierra — блог',
-    description: 'Блог Sierra: заметки о коде, кадре и аренде.',
-    site: context.site ?? 'https://s1erra-xray.github.io',
-    items: posts.map((p) => ({
-      title: p.data.title,
-      description: p.data.description,
-      pubDate: p.data.pubDate,
-      link: `/blog/${p.id}/`,
-      categories: p.data.tags,
-    })),
-    customData: '<language>ru</language>',
-  });
+  return buildFeed(defaultLang, context.site);
 }

@@ -1,11 +1,14 @@
 {
-  "title": "Двухкомнатная квартира у метро",
-  "summary": "Пример кейса с другим набором метрик. Реальные цифры будут добавлены владельцем сайта.",
-  "platform": "Суточно · Booking",
-  "period": "6 месяцев (пример)",
+  "title": { "ru": "Двухкомнатная квартира у метро", "en": "Two-room apartment by the metro" },
+  "summary": {
+    "ru": "Пример кейса с другим набором метрик. Реальные цифры будут добавлены владельцем сайта.",
+    "en": "A sample case with a different set of metrics. The site owner will add real figures."
+  },
+  "platform": { "ru": "Суточно · Booking", "en": "Sutochno · Booking" },
+  "period": { "ru": "6 месяцев (пример)", "en": "6 months (example)" },
   "order": 20,
   "metrics": [
-    { "label": "Время ответа гостю, мин", "before": "00", "after": "00" },
-    { "label": "Рейтинг объекта", "before": "0.0", "after": "0.0" }
+    { "label": { "ru": "Время ответа гостю, мин", "en": "Guest response time, min" }, "before": "00", "after": "00" },
+    { "label": { "ru": "Рейтинг объекта", "en": "Property rating" }, "before": "0.0", "after": "0.0" }
   ]
 }

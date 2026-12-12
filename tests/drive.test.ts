@@ -27,6 +27,7 @@ describe('drive', () => {
   it('derives alt', () => {
     expect(altFromName('summer_walk.JPG')).toBe('summer walk');
     expect(altFromName('.jpg')).toBe('Фото');
+    expect(altFromName('.jpg', 'Photo')).toBe('Photo');
   });
   it('parses responses defensively', () => {
     expect(parseFilesResponse(null)).toEqual({ files: [], nextPageToken: undefined });

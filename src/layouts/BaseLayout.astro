@@ -1,5 +1,7 @@
 ---
 import { TAB_TITLE } from '../config/site';
+import { locales, ogLocale, stripLang, t, type Lang } from '../i18n/index';
+import { localeUrl } from '../i18n/url';
 import '../styles/global.css';
 import type { SectionId } from '../config/sections';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -7,6 +9,8 @@ import TocSidebar, { type TocItem } from '../components/TocSidebar.astro';
 import Footer from '../components/Footer.astro';
 
 export interface Props {
+  /** Язык страницы: <html lang>, словарь, hreflang. */
+  lang: Lang;
   title: string;
   description: string;
   section?: SectionId;
@@ -17,15 +21,26 @@ export interface Props {
   noindex?: boolean;
   /** Оглавление: только статические h2/h3 страницы (id должны существовать в разметке). */
   toc?: TocItem[];
+  /** Путь (без языкового префикса, напр. '/blog/hello-world') страницы на каждом языке, где она существует.
+      По умолчанию — тот же путь на обоих языках. Определяет hreflang и ссылки переключателя. */
+  alternates?: Partial<Record<Lang, string>>;
+  /** Куда ведёт переключатель, если на другом языке нет страницы (путь без префикса). По умолчанию — главная. */
+  switchFallback?: string;
 }
-const { title, description, section = 'hub', ogImage, ogImageAlt, ogType = 'website', noindex = false, toc = [] } = Astro.props;
+const { lang, title, description, section = 'hub', ogImage, ogImageAlt, ogType = 'website', noindex = false, toc = [], alternates, switchFallback = '' } = Astro.props;
+const d = t(lang);
 const site = Astro.site ?? new URL('https://s1erra-xray.github.io');
 const canonical = new URL(Astro.url.pathname, site).href;
-const ogSection = section;
-const image = new URL(ogImage ?? `/og/${ogSection}.png`, site).href;
+const image = new URL(ogImage ?? `/og/${section}.png`, site).href;
+// Страницы на каждом языке: есть ли перевод; для переключателя — запасной путь.
+const here = stripLang(Astro.url.pathname);
+const alt = alternates ?? Object.fromEntries(locales.map((l) => [l, here]));
+const hreflangs = locales.filter((l) => alt[l] !== undefined).map((l) => ({ l, href: new URL(localeUrl(l, alt[l]), site).href }));
+const switchHrefs = Object.fromEntries(locales.map((l) => [l, localeUrl(l, alt[l] ?? switchFallback)])) as Record<Lang, string>;
+const xDefault = hreflangs.find((h) => h.l === 'ru') ?? hreflangs[0];
 ---
 <!doctype html>
-<html lang="ru">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,6 +54,8 @@ const image = new URL(ogImage ?? `/og/${ogSection}.png`, site).href;
       (function () {
         try {
           var r = document.documentElement, t = localStorage.getItem('theme');
+          var hl = r.getAttribute('lang');
+          if (hl === 'ru' || hl === 'en') { try { localStorage.setItem('lang', hl); } catch (e) {} }
           if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t);
           var d = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
           document.getElementById('theme-color').setAttribute('content', d ? '#131412' : '#f2efe8');
@@ -46,10 +63,13 @@ const image = new URL(ogImage ?? `/og/${ogSection}.png`, site).href;
       })();
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title="Sierra — блог" href="/rss.xml" />
+    {hreflangs.map((h) => <link rel="alternate" hreflang={h.l} href={h.href} />)}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.href} />}
+    <link rel="alternate" type="application/rss+xml" title={d.common.blogRssTitle} href={`/${lang}/rss.xml`} />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Sierra" />
-    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {hreflangs.filter((h) => h.l !== lang).map((h) => <meta property="og:locale:alternate" content={ogLocale[h.l]} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -64,12 +84,12 @@ const image = new URL(ogImage ?? `/og/${ogSection}.png`, site).href;
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">К содержимому</a>
-    <SiteHeader />
+    <a class="skip-link" href="#main">{d.common.skip}</a>
+    <SiteHeader lang={lang} switchHrefs={switchHrefs} />
     <div class:list={['shell', { 'shell--toc': toc.length > 0 }]}>
       <main id="main"><slot /></main>
-      <TocSidebar items={toc} />
+      <TocSidebar items={toc} lang={lang} />
     </div>
-    <Footer><slot name="footer" /></Footer>
+    <Footer lang={lang}><slot name="footer" /></Footer>
   </body>
 </html>

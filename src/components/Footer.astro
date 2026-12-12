@@ -1,13 +1,18 @@
 ---
 import { nav, SITE_NAME } from '../config/sections';
+import { t, type Lang } from '../i18n/index';
+import { localeUrl } from '../i18n/url';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <p class="mono copy">© {year} {SITE_NAME}. <slot /></p>
-  <nav aria-label="Разделы сайта (подвал)" class="fnav">
-    <a href="/">Главная</a>
-    {nav.map((i) => <a href={i.href}>{i.label}</a>)}
-    <a href="/rss.xml">RSS</a>
+  <nav aria-label={d.common.footerNavLabel} class="fnav">
+    <a href={localeUrl(lang)}>{d.common.home}</a>
+    {nav.map((i) => <a href={localeUrl(lang, i.path)}>{d.nav[i.id]}</a>)}
+    <a href={`/${lang}/rss.xml`}>{d.common.rss}</a>
   </nav>
 </footer>
 <style>

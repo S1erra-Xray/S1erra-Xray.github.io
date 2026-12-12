@@ -1,8 +1,8 @@
-/** Единый конфиг контактов. Значения — ПЛЕЙСХОЛДЕРЫ; заменить перед публикацией. */
+/** Единый конфиг контактов. Значения — ПЛЕЙСХОЛДЕРЫ; заменить перед публикацией. Подписи кнопок — в src/i18n (contacts.labels). */
 export const contacts = {
-  telegram: { handle: 'your_username', label: 'Telegram' }, // https://t.me/<handle>
-  whatsapp: { phone: '70000000000', label: 'WhatsApp' },    // цифры без +, https://wa.me/<phone>
-  email: { address: 'hello@example.com', label: 'E-mail' },
+  telegram: { handle: 'your_username' }, // https://t.me/<handle>
+  whatsapp: { phone: '70000000000' },    // цифры без +, https://wa.me/<phone>
+  email: { address: 'hello@example.com' },
   isPlaceholder: true,
 } as const;
 

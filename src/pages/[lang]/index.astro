@@ -1,0 +1,80 @@
+---
+import Shape from '../../components/Shape.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Avatar from '../../components/Avatar.astro';
+import ContactButtons from '../../components/ContactButtons.astro';
+import Badge from '../../components/Badge.astro';
+import { sectionPath } from '../../config/sections';
+import { about } from '../../config/about';
+import { locales, t, type Lang } from '../../i18n/index';
+import { localeUrl } from '../../i18n/url';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+
+const roles = ['dev', 'photo', 'manager', 'blog'] as const;
+---
+<BaseLayout
+  lang={lang}
+  title={d.home.title}
+  description={d.home.description}
+  ogImageAlt={d.home.ogAlt}
+  toc={[{ id: 'sections', label: d.home.sectionsH }, { id: 'about', label: d.about.title }, { id: 'contacts', label: d.home.contactsH }]}
+>
+  <section class="hero hero-p">
+    <div>
+      <p class="eyebrow">{d.home.eyebrow}</p>
+      <h1>{d.home.h1Before} <em>{d.home.h1Em}</em>{d.home.h1After}</h1>
+      <p class="lead">{d.home.lead}</p>
+    </div>
+    <figure class="film">
+      <span class="cm tl"></span><span class="cm tr"></span><span class="cm bl"></span><span class="cm br"></span>
+      <div class="film-top"><span>▸ 000</span><span>000A</span></div>
+      <Avatar size={212} />
+      <figcaption>№ 000 · Sierra · Portrait</figcaption>
+    </figure>
+  </section>
+
+  <section id="sections" class="sec">
+    <h2><Shape index={0} />{d.home.sectionsH}</h2>
+    <div class="roles">
+      {roles.map((r) => (
+        <a class="role" href={localeUrl(lang, sectionPath[r])}>
+          <span class="mono">{d.home.roles[r].tag}</span>
+          <strong>{d.sections[r].title}</strong>
+          <span>{d.home.roles[r].text}</span>
+          <span class="go">{d.home.open}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="about" class="sec">
+    <h2><Shape index={1} />{d.about.title}</h2>
+    <p class="sub">{d.about.subtitle}</p>
+    <figure class="quote"><blockquote>{d.about.quote}</blockquote></figure>
+    {about.isPlaceholder && <p><Badge kind="placeholder" lang={lang} /></p>}
+    {d.about.paragraphs.map((t) => <p>{t}</p>)}
+  </section>
+
+  <section id="contacts" class="sec">
+    <h2><Shape index={2} />{d.home.contactsH}</h2>
+    <p class="sub">{d.home.contactsSub}</p>
+    <ContactButtons lang={lang} />
+  </section>
+</BaseLayout>
+<style>
+  .quote { margin: 0 0 var(--space-4); }
+  .quote blockquote { margin: 0; padding: 0.15rem 0 0.15rem var(--space-3); border-left: 2px solid var(--accent); font-family: var(--font-display, Fraunces, Georgia, serif); font-style: italic; font-size: var(--text-lg, 1.125rem); line-height: 1.4; color: var(--muted); max-width: 40ch; }
+  .roles { display: grid; gap: var(--space-4); grid-template-columns: repeat(2, 1fr); }
+  .role { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); background: var(--surface); border: 1px solid var(--text); color: var(--text); text-decoration: none; position: relative; min-height: 14rem; }
+  .role::before, .role::after { content: "+"; position: absolute; font: var(--text-sm) var(--font-mono); color: var(--accent); }
+  .role::before { top: 0.4rem; left: 0.5rem; }
+  .role::after { bottom: 0.4rem; right: 0.5rem; }
+  .role strong { font: 600 var(--text-xl)/1.15 var(--font-display); }
+  .role .mono { color: var(--muted); }
+  .role .go { margin-top: auto; color: var(--accent); font-weight: 600; }
+  .role:hover { background: var(--accent-soft); }
+  @media (max-width: 40rem) { .roles { grid-template-columns: 1fr; } .role { min-height: 0; } }
+</style>

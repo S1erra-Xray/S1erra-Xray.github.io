@@ -1,23 +1,31 @@
 ---
 import { contacts, contactHref, type ContactKey } from '../config/contacts';
-import Button from './Button.astro';
 import Badge from './Badge.astro';
-interface Props { keys?: ContactKey[]; variant?: 'primary' | 'secondary'; heading?: string }
-const { keys = ['telegram', 'whatsapp', 'email'], variant = 'primary', heading } = Astro.props;
+interface Props { keys?: ContactKey[] }
+const { keys = ['telegram', 'whatsapp', 'email'] } = Astro.props;
 const label = (k: ContactKey) => contacts[k].label;
+const detail = (k: ContactKey) =>
+  k === 'telegram' ? `@${contacts.telegram.handle}` : k === 'whatsapp' ? `+${contacts.whatsapp.phone}` : contacts.email.address;
 ---
-<div class="contacts">
-  {heading && <h2 id="contacts-title">{heading}</h2>}
-  <ul class="contacts__list" aria-label="Способы связи">
+<div class="contacts-wrap">
+  <ul class="contacts" aria-label="Способы связи">
     {keys.map((k) => (
-      <li><Button href={contactHref(k)} variant={variant} external={k !== 'email'}>{label(k)}</Button></li>
+      <li>
+        <a class="cbtn" href={contactHref(k)} target={k !== 'email' ? '_blank' : undefined} rel={k !== 'email' ? 'noopener noreferrer' : undefined}>
+          {label(k)}<span class="mono">{detail(k)}</span>
+        </a>
+      </li>
     ))}
   </ul>
-  {contacts.isPlaceholder && <p class="contacts__note"><Badge kind="placeholder" /> Контакты — заглушки в <code>src/config/contacts.ts</code></p>}
+  {contacts.isPlaceholder && <p class="note"><Badge kind="placeholder" /> Контакты — заглушки в <code>src/config/contacts.ts</code></p>}
 </div>
 <style>
-  .contacts__list { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .contacts__list li { flex: 1 1 10rem; max-width: 16rem; }
-  .contacts__list :global(.btn) { width: 100%; }
-  .contacts__note { font-size: var(--text-xs); color: var(--muted); }
+  .contacts { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; gap: var(--space-4); flex-wrap: wrap; }
+  .cbtn {
+    display: inline-flex; flex-direction: column; justify-content: center; min-height: var(--tap); padding: 0.5rem var(--space-5);
+    border: 2px solid var(--text); color: var(--text); background: var(--surface); text-decoration: none; font-weight: 600;
+    border-radius: var(--radius); box-shadow: 3px 3px 0 var(--text); transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .cbtn:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--text); }
+  .cbtn .mono { font-weight: 400; color: var(--muted); }
 </style>

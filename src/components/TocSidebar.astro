@@ -5,40 +5,43 @@ const { items } = Astro.props;
 ---
 {items.length > 0 && (
   <aside class="toc" aria-label="Оглавление страницы">
-    <p class="toc__title">На странице</p>
-    <ul>
-      {items.map((i) => <li class:list={{ 'toc__l3': i.level === 3 }}><a href={`#${i.id}`} data-toc-link={i.id}>{i.label}</a></li>)}
-    </ul>
+    <details open>
+      <summary>На этой странице</summary>
+      <ol>
+        {items.map((i) => <li class={i.level === 3 ? 'l3' : 'l2'}><a href={`#${i.id}`}>{i.label}</a></li>)}
+      </ol>
+    </details>
   </aside>
 )}
-<style>
-  .toc { display: none; }
-  @media (min-width: 64rem) {
-    .toc { display: block; position: sticky; top: calc(var(--header-h) + var(--space-5)); align-self: start; max-height: calc(100dvh - var(--header-h) - var(--space-6)); overflow-y: auto; padding-block: var(--space-7); font-size: var(--text-sm); }
-  }
-  .toc__title { font-family: var(--font-mono); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 var(--space-3); }
-  .toc ul { list-style: none; margin: 0; padding: 0; border-left: var(--border-w) solid var(--border); }
-  .toc a { display: block; padding: var(--space-1) var(--space-3); margin-left: calc(-1 * var(--border-w)); border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
-  .toc__l3 a { padding-left: var(--space-5); }
-  .toc a:hover { color: var(--fg); }
-  .toc a[aria-current="true"] { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
-</style>
-<script>
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
-  const targets = links
-    .map((l) => document.getElementById(l.dataset.tocLink ?? ''))
-    .filter((e): e is HTMLElement => !!e);
-  if (targets.length && 'IntersectionObserver' in window) {
-    const set = (id: string) => links.forEach((l) => {
-      if (l.dataset.tocLink === id) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
-    });
-    const visible = new Set<string>();
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
-      const first = targets.find((t) => visible.has(t.id));
-      if (first) set(first.id);
-    }, { rootMargin: '-72px 0px -60% 0px' });
-    targets.forEach((t) => io.observe(t));
-    set(targets[0].id);
-  }
+<script is:inline>
+  (function () {
+    var d = document.querySelector('.toc details');
+    if (!d) return;
+    if (window.matchMedia('(max-width:64rem)').matches) d.open = false;
+    var links = [].slice.call(document.querySelectorAll('.toc a'));
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var els = Object.keys(map).map(function (i) { return document.getElementById(i); }).filter(Boolean);
+    function set(id) {
+      links.forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+      if (map[id]) { map[id].classList.add('active'); map[id].setAttribute('aria-current', 'true'); }
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(e.target.id); }); }, { rootMargin: '-80px 0px -65% 0px' });
+      els.forEach(function (e) { io.observe(e); });
+    }
+    if (els[0]) set(els[0].id);
+  })();
 </script>
+<style>
+  .toc { position: sticky; top: 5rem; order: 2; font-size: var(--text-sm); background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--text); padding: var(--space-3) var(--space-4); }
+  .toc summary { font: 600 var(--text-sm) var(--font-mono); cursor: pointer; min-height: var(--tap); display: flex; align-items: center; text-transform: uppercase; letter-spacing: 0.06em; }
+  .toc ol { list-style: none; margin: 0; padding: 0 0 var(--space-2); }
+  .toc a { display: block; padding: 0.35rem 0.6rem; color: var(--muted); text-decoration: none; border-left: 2px solid transparent; }
+  .toc .l3 a { padding-left: 1.4rem; font-size: 0.8125rem; }
+  .toc a:hover { color: var(--text); }
+  .toc a.active { color: var(--text); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  @media (max-width: 64rem) {
+    .toc { order: -1; position: sticky; top: var(--header-h); z-index: 10; margin: 0 calc(var(--space-4) * -1) var(--space-4); border-left: 0; border-right: 0; max-height: 70vh; overflow: auto; }
+  }
+</style>

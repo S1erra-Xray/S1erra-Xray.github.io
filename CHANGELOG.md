@@ -4,14 +4,22 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
 ### Added
-- Общая шапка «Sierra» с навигацией `Разработчик | Фотограф | Менеджер недвижимости` (`SiteHeader`), `SectionHeader` для заголовков секций.
-- Правый sticky-сайдбар оглавления `TocSidebar` (статические h2/h3, подсветка через IntersectionObserver) на `/photo` и `/photo/poses`.
-- Блок «Обо мне» на главной; текст-плейсхолдер в `src/config/about.ts`.
+- Единый layout и шапка «Sierra» с навигацией `Разработчик | Фотограф | Менеджер недвижимости | Блог` (волна 2): `BaseLayout`, `SiteHeader`, `SectionHeader`.
+- Дизайн «Чертёж»: токены и стили из макета A, светлая/тёмная темы, шрифты Fraunces / Instrument Sans / IBM Plex Mono через `@fontsource` (self-host).
+- Аватар из GitHub (`Avatar.astro`, `githubLogin` в `src/config/site.ts`): мини-аватар в шапке и портрет-кадр на главной, фоллбек-монограмма «S».
+- Правый sticky-сайдбар оглавления (h2/h3) на всех страницах контента, сворачиваемый на мобильных.
+- Блок «Обо мне» с подзаголовком на главной (`src/config/about.ts`).
+- Блог: Content Collection `blog`, страницы `/blog`, `/blog/<slug>`, `/blog/tags/<tag>`, пример `hello-world`, RSS (`/rss.xml`) и sitemap (`@astrojs/sitemap`).
 
 ### Changed
 - Все разделы на едином `BaseLayout` и общих токенах; отдельные темы и layout'ы разделов удалены.
-- Контакты (Telegram, WhatsApp, e-mail) показываются только на главной.
+- Карточки, галереи (паспарту с номерами кадров), кнопки и страницы переверстаны под «Чертёж».
+
+### Removed
+- Контакты (Telegram, WhatsApp, e-mail) со всех страниц, кроме главной.
 
 ## [0.1.0] - 2026-12-12
 
@@ -24,5 +32,6 @@
 - Подборка поз из Pexels/Unsplash с fallback на Openverse и атрибуцией.
 - OG-картинки и favicon, workflow деплоя на GitHub Pages, `docker-compose.demo.yml`.
 
-[Unreleased]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.1.0...develop
+[Unreleased]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/releases/tag/v0.1.0

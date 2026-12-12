@@ -20,7 +20,8 @@ export interface Props {
 const { title, description, section = 'hub', ogImage, ogImageAlt, ogType = 'website', noindex = false, toc = [] } = Astro.props;
 const site = Astro.site ?? new URL('https://s1erra-xray.github.io');
 const canonical = new URL(Astro.url.pathname, site).href;
-const image = new URL(ogImage ?? `/og/${section}.png`, site).href;
+const ogSection = section === 'blog' ? 'hub' : section; // отдельной OG-картинки блога нет
+const image = new URL(ogImage ?? `/og/${ogSection}.png`, site).href;
 ---
 <!doctype html>
 <html lang="ru">
@@ -31,7 +32,9 @@ const image = new URL(ogImage ?? `/og/${section}.png`, site).href;
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Sierra — блог" href="/rss.xml" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Sierra" />
     <meta property="og:locale" content="ru_RU" />
@@ -51,7 +54,7 @@ const image = new URL(ogImage ?? `/og/${section}.png`, site).href;
   <body>
     <a class="skip-link" href="#main">К содержимому</a>
     <SiteHeader />
-    <div class:list={['page', { 'page--toc': toc.length > 0 }]}>
+    <div class:list={['shell', { 'shell--toc': toc.length > 0 }]}>
       <main id="main"><slot /></main>
       <TocSidebar items={toc} />
     </div>

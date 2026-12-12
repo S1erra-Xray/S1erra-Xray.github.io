@@ -1,6 +1,6 @@
 # S1erra-Xray.github.io
 
-Портфолио на Astro: хаб `/` и разделы `/dev`, `/photo` (+ `/photo/poses`), `/rent`. Статический сайт для GitHub Pages: <https://s1erra-xray.github.io>.
+Портфолио на Astro (дизайн «Чертёж»): хаб `/`, разделы `/dev`, `/photo` (+ `/photo/poses`), `/rent` и блог `/blog` (+ `/rss.xml`, `/sitemap-index.xml`). Статический сайт для GitHub Pages: <https://s1erra-xray.github.io>.
 
 Стек: Astro, TypeScript 6 (`astro check` пока не поддерживает TS 7), pnpm, Content Collections. Бэкенда и форм нет.
 
@@ -11,7 +11,7 @@ pnpm install
 pnpm dev          # локальный сервер
 pnpm build        # сборка в dist/
 pnpm check        # astro check (типы)
-pnpm test         # vitest: drive.ts и атрибуция поз
+pnpm test         # vitest: drive.ts, атрибуция поз, выборка постов блога
 node scripts/gen-og.mjs   # перегенерировать public/og/*.png (1200×630)
 ```
 
@@ -33,6 +33,31 @@ node scripts/gen-og.mjs   # перегенерировать public/og/*.png (12
 ```
 
 `demo` и `order` необязательны (меньший `order` — выше в списке). Схема — `src/content.config.ts`.
+
+## Как добавить пост в блог (`/blog`)
+
+1. Создайте файл `src/content/blog/<slug>.md` (`<slug>` станет URL: `/blog/<slug>`):
+
+   ```md
+   ---
+   title: "Заголовок поста"
+   description: "Короткое описание для списка, RSS и соцсетей"
+   pubDate: 2026-12-20
+   updatedDate: 2026-12-25   # необязательно
+   tags: ["код", "заметки"]  # необязательно, по умолчанию []
+   draft: false              # true — не попадёт в список, теги, RSS и sitemap
+   cover: "https://example.com/cover.jpg"  # необязательно, URL
+   ---
+
+   Текст в Markdown. Заголовки `##` и `###` попадают в оглавление справа.
+   ```
+
+2. Проверьте локально: `pnpm dev` → `/blog`.
+3. Закоммитьте и запушьте в `develop` — пост появится на сайте после следующего релиза (`release/*` → `main` → деплой). Лента: `/rss.xml`. Выборка и сортировка — `src/lib/blog.ts`.
+
+## Аватар
+
+`src/components/Avatar.astro` берёт картинку с `https://github.com/<login>.png` (логин — `githubLogin` в `src/config/site.ts`). При ошибке загрузки остаётся монограмма «S».
 
 ## Как добавить кейс (`/rent`)
 

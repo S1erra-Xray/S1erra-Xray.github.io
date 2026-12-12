@@ -134,12 +134,12 @@ const { folderId, apiKey, pageSize, albums } = Astro.props;
   .dg__albums { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
   .dg__chip, .dg__btn, .dg__retry {
     min-height: var(--tap); padding: var(--space-2) var(--space-5); font: inherit; cursor: pointer;
-    background: transparent; color: var(--fg); border: var(--border-w) solid var(--border); border-radius: var(--radius-card);
+    background: var(--surface); color: var(--text); border: 1px solid var(--text); border-radius: var(--radius-pill); font-size: var(--text-sm);
   }
   .dg__chip:hover, .dg__btn:hover, .dg__retry:hover { border-color: var(--accent); }
   .dg__chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
   .dg__grid { list-style: none; margin: 0; padding: 0; columns: 1; column-gap: var(--gallery-gap); }
-  .dg__item { break-inside: avoid; margin-bottom: var(--gallery-gap); background: var(--surface); min-height: 8rem; }
+  .dg__item { break-inside: avoid; margin-bottom: var(--gallery-gap); background: var(--mat); border: 1px solid var(--mat-line); padding: 0.9rem; min-height: 8rem; }
   .dg__item a { display: block; line-height: 0; cursor: zoom-in; }
   .dg__item img { width: 100%; height: auto; }
   .dg__item a:hover img { opacity: 0.9; }

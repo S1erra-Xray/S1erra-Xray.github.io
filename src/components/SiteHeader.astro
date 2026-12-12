@@ -1,24 +1,41 @@
 ---
 import { nav, SITE_NAME } from '../config/sections';
+import Avatar from './Avatar.astro';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
-<header class="hdr">
-  <div class="hdr__in">
-    <a class="hdr__brand" href="/" aria-label={`${SITE_NAME} — на главную`}>{SITE_NAME}</a>
-    <nav class="hdr__nav" aria-label="Разделы сайта">
-      <ul>
-        {nav.map((i) => <li><a href={i.href} aria-current={isCurrent(i.href) ? 'page' : undefined}>{i.label}</a></li>)}
-      </ul>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label={`${SITE_NAME} — на главную`}><Avatar size={36} variant="header" />{SITE_NAME}</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Разделы</button>
+    <nav id="nav" class="nav" aria-label="Разделы сайта">
+      {nav.map((i, k) => (
+        <a href={i.href} aria-current={isCurrent(i.href) ? 'page' : undefined}><span class="n">{String(k + 1).padStart(2, '0')}</span>{i.label}</a>
+      ))}
     </nav>
   </div>
 </header>
+<script is:inline>
+  (function () {
+    var b = document.querySelector('.menu-btn'), n = document.getElementById('nav');
+    if (!b || !n) return;
+    b.addEventListener('click', function () { var o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  })();
+</script>
 <style>
-  .hdr { border-bottom: var(--border-w) solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 50; }
-  .hdr__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-5); min-height: var(--header-h); max-width: var(--container-wide); margin-inline: auto; padding-inline: var(--gutter); }
-  .hdr__brand { font-family: var(--font-heading); font-weight: 700; font-size: var(--text-lg); color: var(--fg); text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
-  .hdr__nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
-  .hdr__nav a { display: flex; align-items: center; min-height: var(--tap); color: var(--fg); text-decoration: none; padding-inline: var(--space-2); font-size: var(--text-sm); }
-  .hdr__nav a:hover, .hdr__nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 0.35em; }
-  @media (min-width: 48rem) { .hdr__nav a { font-size: var(--text-base); } }
+  .site-header { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 2px solid var(--text); }
+  .bar { max-width: var(--maxw); margin: auto; display: flex; align-items: center; gap: var(--space-5); padding: 0 var(--space-4); min-height: var(--header-h); flex-wrap: wrap; }
+  .brand { font: 600 1.6rem/1 var(--font-display); color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 0.6rem; min-height: var(--tap); }
+  .nav { display: flex; gap: var(--space-2); margin-left: auto; }
+  .nav a { display: flex; align-items: center; gap: 0.5rem; min-height: var(--tap); padding: 0 var(--space-3); color: var(--text); text-decoration: none; font-weight: 600; border-bottom: 3px solid transparent; }
+  .nav .n { font: 400 0.75rem var(--font-mono); color: var(--muted); }
+  .nav a:hover { border-color: var(--line); }
+  .nav a[aria-current="page"] { border-color: var(--accent); background: var(--accent-soft); }
+  .menu-btn { display: none; margin-left: auto; min-height: var(--tap); padding: 0 var(--space-4); background: none; border: 1px solid var(--text); color: var(--text); font: 600 var(--text-sm) var(--font-mono); border-radius: var(--radius); cursor: pointer; }
+  @media (max-width: 52rem) {
+    .menu-btn { display: inline-flex; align-items: center; }
+    .nav { display: none; flex-direction: column; width: 100%; margin: 0 0 var(--space-3); }
+    .nav.open { display: flex; }
+    .nav a { border-bottom: 1px solid var(--line); }
+  }
 </style>

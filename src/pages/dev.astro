@@ -1,4 +1,5 @@
 ---
+import Shape from '../components/Shape.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Card from '../components/Card.astro';
@@ -30,7 +31,7 @@ const stack = [
   </section>
 
   <section id="projects" class="sec" aria-labelledby="projects-h">
-    <h2 id="projects-h"><span class="idx">01</span>Проекты</h2>
+    <h2 id="projects-h"><Shape index={0} />Проекты</h2>
     {projects.length === 0
       ? <div class="state" role="status">Проекты скоро появятся.</div>
       : <div class="projs">
@@ -47,7 +48,7 @@ const stack = [
   </section>
 
   <section id="stack" class="sec" aria-labelledby="stack-h">
-    <h2 id="stack-h"><span class="idx">02</span>Стек</h2>
+    <h2 id="stack-h"><Shape index={1} />Стек</h2>
     <div class="stack">
       {stack.map((g, i) => (
         <div>

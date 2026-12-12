@@ -1,4 +1,5 @@
 ---
+import Shape from '../components/Shape.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Avatar from '../components/Avatar.astro';
 import ContactButtons from '../components/ContactButtons.astro';
@@ -8,7 +9,7 @@ import { about } from '../config/about';
 
 const roles = [
   { id: 'dev', tag: '01 / код', text: 'Python и TypeScript: десктоп-приложения, парсеры, интеграции с Telegram, интерфейсы.' },
-  { id: 'photo', tag: '02 / кадр', text: 'Портфолио кадров и подборка референсов поз с указанием авторов.' },
+  { id: 'photo', tag: '02 / кадр', text: 'Портфолио кадров: портреты и репортаж.' },
   { id: 'rent', tag: '03 / пространство', text: 'Посуточная аренда: объявления, гости, заселение, отчётность.' },
   { id: 'blog', tag: '04 / заметки', text: 'Короткие тексты о коде, кадре и аренде. Доступна RSS-лента.' },
 ] as const;
@@ -34,7 +35,7 @@ const roles = [
   </section>
 
   <section id="sections" class="sec">
-    <h2><span class="idx">—</span>Разделы</h2>
+    <h2><Shape index={0} />Разделы</h2>
     <div class="roles">
       {roles.map((r) => (
         <a class="role" href={sections[r.id].home}>
@@ -48,14 +49,14 @@ const roles = [
   </section>
 
   <section id="about" class="sec">
-    <h2><span class="idx">—</span>{about.title}</h2>
+    <h2><Shape index={1} />{about.title}</h2>
     <p class="sub">{about.subtitle}</p>
     {about.isPlaceholder && <p><Badge kind="placeholder" /></p>}
     {about.paragraphs.map((t) => <p>{t}</p>)}
   </section>
 
   <section id="contacts" class="sec">
-    <h2><span class="idx">—</span>Контакты</h2>
+    <h2><Shape index={2} />Контакты</h2>
     <p class="sub">Выберите удобный канал</p>
     <ContactButtons />
   </section>

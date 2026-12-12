@@ -1,10 +1,11 @@
 ---
-interface Props { id?: string; eyebrow?: string; level?: 2 | 3; idx?: string }
-const { id, eyebrow, level = 2, idx } = Astro.props;
+import Shape from './Shape.astro';
+interface Props { id?: string; eyebrow?: string; level?: 2 | 3; index?: number }
+const { id, eyebrow, level = 2, index } = Astro.props;
 const H = `h${level}` as 'h2' | 'h3';
 ---
 <div class="sh">
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <H id={id}>{idx && <span class="idx">{idx}</span>}<slot /></H>
+  <H id={id}>{index !== undefined && <Shape index={index} />}<slot /></H>
 </div>
 <style>.sh { scroll-margin-top: 5rem; }</style>

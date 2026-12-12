@@ -1,8 +1,6 @@
 ---
-import Attribution from './Attribution.astro';
-import type { ComponentProps } from 'astro/types';
 /** Сетка фото «контактный лист»: кадр на паспарту + моно-номер. Каждый элемент — ссылка на полный размер; Lightbox подхватывает [data-lightbox]. */
-export interface GalleryItem { src: string; full?: string; alt: string; width?: number; height?: number; caption?: string; attr?: ComponentProps<typeof Attribution> }
+export interface GalleryItem { src: string; full?: string; alt: string; width?: number; height?: number; caption?: string }
 interface Props { items: GalleryItem[]; label?: string; layout?: 'masonry' | 'uniform'; emptyText?: string }
 const { items, label = 'Галерея', layout = 'masonry', emptyText = 'Фото пока нет.' } = Astro.props;
 const no = (i: number) => `№ ${String(i + 1).padStart(3, '0')}`;
@@ -18,7 +16,6 @@ const no = (i: number) => `№ ${String(i + 1).padStart(3, '0')}`;
             </a>
           </div>
           <p class="mono cap">{no(i)}</p>
-          {it.attr && <Attribution {...it.attr} compact />}
         </li>
       ))}
     </ul>}
@@ -31,5 +28,4 @@ const no = (i: number) => `№ ${String(i + 1).padStart(3, '0')}`;
   .gal--uniform .mat img { aspect-ratio: 3 / 2; object-fit: cover; }
   .mat a:hover img { opacity: 0.9; }
   .cap { margin: 0.4rem 0 0; color: var(--muted); letter-spacing: 0.08em; }
-  .gal__item :global(.attr) { margin-top: 0.15rem; }
 </style>

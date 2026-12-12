@@ -15,7 +15,7 @@ export const nav: NavItem[] = [
 export const sections: Record<SectionId, SectionDef> = {
   hub: { id: 'hub', title: SITE_NAME, tagline: 'Разработка, фотография, аренда', home: '/' },
   dev: { id: 'dev', title: 'Разработчик', tagline: 'Разработка интерфейсов и сервисов', home: '/dev', slogan: 'Код, который делает рутину за вас', lead: 'Python и TypeScript: десктопные приложения, парсеры, Telegram-боты и интеграции.' },
-  photo: { id: 'photo', title: 'Фотограф', tagline: 'Фотография и референсы поз', home: '/photo', slogan: 'Снимаю людей такими, какие они есть', lead: 'Портреты и репортаж. Съёмки по договорённости.' },
+  photo: { id: 'photo', title: 'Фотограф', tagline: 'Портреты и репортаж', home: '/photo', slogan: 'Снимаю людей такими, какие они есть', lead: 'Портреты и репортаж. Съёмки по договорённости.' },
   rent: { id: 'rent', title: 'Менеджер недвижимости', tagline: 'Управление посуточной арендой', home: '/rent' },
   blog: { id: 'blog', title: 'Блог', tagline: 'Заметки о коде, кадре и аренде', home: '/blog' },
 };

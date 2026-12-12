@@ -1,6 +1,6 @@
 # S1erra-Xray.github.io
 
-Портфолио на Astro (дизайн «Чертёж»): хаб `/`, разделы `/dev`, `/photo`, `/rent` и блог `/blog` (+ `/rss.xml`, `/sitemap-index.xml`). Статический сайт для GitHub Pages: <https://s1erra-xray.github.io>.
+Портфолио на Astro (дизайн «Чертёж») на двух языках: `/ru/…` и `/en/…`. Разделы `/<lang>/dev`, `/<lang>/photo`, `/<lang>/manager` (менеджер недвижимости, посуточная аренда), блог `/<lang>/blog`, ленты `/ru/rss.xml`, `/en/rss.xml` (+ `/rss.xml` — русская лента, `/sitemap-index.xml`). Корень `/` — выбор языка: по `localStorage['lang']`, затем по `navigator.language` (`en*` → `/en/`, иначе `/ru/`); без JS — `meta refresh` на `/ru/`. Статический сайт для GitHub Pages: <https://s1erra-xray.github.io>.
 
 Стек: Astro, TypeScript 6 (`astro check` пока не поддерживает TS 7), pnpm, Content Collections. Бэкенда и форм нет.
 
@@ -34,6 +34,15 @@ docker compose -f compose.dev.yml up --build
 
 Этот образ только для разработки. Сайт публикуется на GitHub Pages через Actions (см. ниже).
 
+## Языки (i18n)
+
+Встроенный i18n Astro: `ru` (по умолчанию) и `en`, оба с префиксом (`/ru/`, `/en/`). Страницы лежат в `src/pages/[lang]/…` — одна разметка на оба языка (`getStaticPaths`). Переключатель «RU | EN» в шапке ведёт на ту же страницу на другом языке (пост — на перевод с тем же slug; нет перевода — на индекс блога).
+
+- Строки интерфейса: `src/i18n/ru.ts` (эталон) и `src/i18n/en.ts` — у `en` обязан быть тот же набор ключей (иначе `pnpm check` падает). В коде: `t(lang)`.
+- Контент: локализуемые поля проектов и кейсов — `{ "ru": "…", "en": "…" }` в тех же JSON (обычная строка допустима, если текст одинаков).
+- Посты — отдельные файлы на язык: `src/content/blog/ru/<slug>.md` и `src/content/blog/en/<slug>.md`.
+- Старые адреса без языка (`/dev`, `/photo`, `/rent`, `/blog`, `/blog/<slug>`, `/blog/tags/<tag>`) отдают редиректы на `/ru/…`; `/rent` → `/ru/manager`.
+
 ## Как добавить проект (`/dev`)
 
 Создайте файл `src/content/projects/<slug>.json`:
@@ -41,7 +50,7 @@ docker compose -f compose.dev.yml up --build
 ```json
 {
   "title": "my-project",
-  "description": "Что делает проект",
+  "description": { "ru": "Что делает проект", "en": "What the project does" },
   "stack": ["Python", "FastAPI"],
   "repo": "https://github.com/S1erra-Xray/my-project",
   "demo": "https://example.com/",
@@ -49,11 +58,11 @@ docker compose -f compose.dev.yml up --build
 }
 ```
 
-`demo` и `order` необязательны (меньший `order` — выше в списке). Схема — `src/content.config.ts`.
+`title` и `description` можно задать как строку или как `{ ru, en }`. `demo` и `order` необязательны (меньший `order` — выше в списке). Схема — `src/content.config.ts`.
 
 ## Как добавить пост в блог (`/blog`)
 
-1. Создайте файл `src/content/blog/<slug>.md` (`<slug>` станет URL: `/blog/<slug>`):
+1. Создайте файл на каждом языке: `src/content/blog/ru/<slug>.md` и `src/content/blog/en/<slug>.md` (`<slug>` станет URL: `/<lang>/blog/<slug>`; одинаковый slug связывает перевод). Если перевода нет, пост виден только на своём языке, а переключатель ведёт на индекс блога. Теги пишите на языке поста:
 
    ```md
    ---
@@ -69,18 +78,18 @@ docker compose -f compose.dev.yml up --build
    Текст в Markdown. Заголовки `##` и `###` попадают в оглавление справа.
    ```
 
-2. Проверьте локально: `pnpm dev` → `/blog`.
-3. Закоммитьте и запушьте в `develop` — пост появится на сайте после следующего релиза (`release/*` → `main` → деплой). Лента: `/rss.xml`. Выборка и сортировка — `src/lib/blog.ts`.
+2. Проверьте локально: `pnpm dev` → `/ru/blog`, `/en/blog`.
+3. Закоммитьте и запушьте в `develop` — пост появится на сайте после следующего релиза (`release/*` → `main` → деплой). Ленты: `/ru/rss.xml`, `/en/rss.xml`. Выборка и сортировка — `src/lib/blog.ts`.
 
 ## Аватар
 
 `src/components/Avatar.astro` берёт картинку с `https://github.com/<login>.png` (логин — `githubLogin` в `src/config/site.ts`). При ошибке загрузки остаётся монограмма «S».
 
-## Как добавить кейс (`/rent`)
+## Как добавить кейс (`/manager`)
 
-Файл `src/content/cases/<slug>.json` (см. существующие). Пока цифры не реальные, оставляйте `"placeholder": true` — на странице будет бейдж «Пример». Для реальных данных поставьте `false` и заполните `metrics` (`label`, `before`, `after`).
+Раздел «Менеджер недвижимости» (посуточная аренда) живёт на `/<lang>/manager` (раньше `/rent`; старый адрес перенаправляет). Тексты страницы — `src/i18n/*.ts` (ключ `manager`). Кейс — файл `src/content/cases/<slug>.json` (см. существующие; `title`, `summary`, `period`, `metrics[].label` — `{ ru, en }`). Пока цифры не реальные, оставляйте `"placeholder": true` — на странице будет бейдж «Пример». Для реальных данных поставьте `false` и заполните `metrics` (`label`, `before`, `after`).
 
-## Фото: папка Google Drive (`/photo`)
+## Фото: папка Google Drive (`/photo`, `/<lang>/photo`)
 
 1. Сделайте папку с фото доступной «Всем, у кого есть ссылка» (просмотр). Подпапки станут альбомами.
 2. Возьмите ID папки из URL: `https://drive.google.com/drive/folders/<FOLDER_ID>`.
@@ -95,7 +104,7 @@ docker compose -f compose.dev.yml up --build
 
 ## Контакты
 
-Редактируйте `src/config/contacts.ts` (Telegram, WhatsApp, e-mail) и поставьте `isPlaceholder: false` — пометка «заглушки» исчезнет.
+Редактируйте `src/config/contacts.ts` (Telegram, WhatsApp, e-mail; подписи кнопок — в `src/i18n`) и поставьте `isPlaceholder: false` — пометка «заглушки» исчезнет.
 
 ## Публикация на GitHub Pages
 

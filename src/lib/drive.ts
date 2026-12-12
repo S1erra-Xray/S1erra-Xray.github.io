@@ -67,9 +67,9 @@ export function fullFallbackUrl(id: string, width = 2000): string {
 }
 
 /** Alt-текст из имени файла: убираем расширение и подчёркивания. */
-export function altFromName(name: string): string {
+export function altFromName(name: string, fallback = 'Фото'): string {
   const base = name.replace(/\.[A-Za-z0-9]{2,5}$/, '').replace(/[_]+/g, ' ').trim();
-  return base || 'Фото';
+  return base || fallback;
 }
 
 /** Разбор ответа files.list; мусорные элементы отбрасываются. */

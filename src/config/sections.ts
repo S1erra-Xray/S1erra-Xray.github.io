@@ -1,21 +1,23 @@
-export type SectionId = 'hub' | 'dev' | 'photo' | 'rent' | 'blog';
-export interface NavItem { id: Exclude<SectionId, 'hub'>; href: string; label: string }
-export interface SectionDef { id: SectionId; title: string; tagline: string; home: string; slogan?: string; lead?: string }
+/** Разделы сайта: id и путь (без языкового префикса). Подписи и тексты — в src/i18n/{ru,en}.ts. */
+export type SectionId = 'hub' | 'dev' | 'photo' | 'manager' | 'blog';
+export type NavId = Exclude<SectionId, 'hub'>;
+export interface NavItem { id: NavId; path: string }
 
 export const SITE_NAME = 'Sierra';
 
 /** Единая навигация шапки (одинаковая на всех страницах). */
 export const nav: NavItem[] = [
-  { id: 'dev', href: '/dev', label: 'Разработчик' },
-  { id: 'photo', href: '/photo', label: 'Фотограф' },
-  { id: 'rent', href: '/rent', label: 'Менеджер недвижимости' },
-  { id: 'blog', href: '/blog', label: 'Блог' },
+  { id: 'dev', path: '/dev' },
+  { id: 'photo', path: '/photo' },
+  { id: 'manager', path: '/manager' },
+  { id: 'blog', path: '/blog' },
 ];
 
-export const sections: Record<SectionId, SectionDef> = {
-  hub: { id: 'hub', title: SITE_NAME, tagline: 'Разработка, фотография, аренда', home: '/' },
-  dev: { id: 'dev', title: 'Разработчик', tagline: 'Разработка интерфейсов и сервисов', home: '/dev', slogan: 'Код, который делает рутину за вас', lead: 'Python и TypeScript: десктопные приложения, парсеры, Telegram-боты и интеграции.' },
-  photo: { id: 'photo', title: 'Фотограф', tagline: 'Портреты и репортаж', home: '/photo', slogan: 'Снимаю людей такими, какие они есть', lead: 'Портреты и репортаж. Съёмки по договорённости.' },
-  rent: { id: 'rent', title: 'Менеджер недвижимости', tagline: 'Управление посуточной арендой', home: '/rent' },
-  blog: { id: 'blog', title: 'Блог', tagline: 'Заметки о коде, кадре и аренде', home: '/blog' },
+/** Путь раздела без языкового префикса ('' — главная). */
+export const sectionPath: Record<SectionId, string> = {
+  hub: '',
+  dev: '/dev',
+  photo: '/photo',
+  manager: '/manager',
+  blog: '/blog',
 };

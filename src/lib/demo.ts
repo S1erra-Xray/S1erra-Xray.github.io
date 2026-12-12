@@ -1,4 +1,5 @@
 import type { GalleryItem } from '../components/GalleryGrid.astro';
+import { t, type Lang } from '../i18n/index';
 
 const palettes: [string, string][] = [
   ['#3a3a3a', '#8a8a8a'], ['#1f2937', '#9ca3af'], ['#4b4b4b', '#d4d4d4'],
@@ -13,10 +14,11 @@ export function demoSvg(i: number, w: number, h: number): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-export function demoItems(count = 6): GalleryItem[] {
+export function demoItems(lang: Lang, count = 6): GalleryItem[] {
+  const d = t(lang).photo;
   return Array.from({ length: count }, (_, i) => {
     const [w, h] = sizes[i % sizes.length];
     const src = demoSvg(i, w, h);
-    return { src, full: src, alt: `Демо-кадр ${i + 1} (заглушка)`, width: w, height: h, caption: `Демо-кадр ${i + 1} — заглушка, реальные фото появятся после подключения папки Google Drive` };
+    return { src, full: src, alt: d.demoAlt(i + 1), width: w, height: h, caption: d.demoCaption(i + 1) };
   });
 }

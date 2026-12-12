@@ -1,24 +1,12 @@
 ---
 import { githubLogin } from '../config/site';
-/** Аватар с GitHub. size — размер места в px (запрашивается size×2 для ретины).
+/** Портрет с GitHub (квадрат, показывается целиком). size — ширина места в px (запрашивается size×2 для ретины).
     Фоллбек: монограмма «S» под <img>; при onerror картинка удаляется. */
-interface Props { size: number; variant?: 'header' | 'portrait'; height?: number }
-const { size, variant = 'header', height = size } = Astro.props;
+interface Props { size: number }
+const { size } = Astro.props;
 const src = `https://github.com/${githubLogin}.png?size=${size * 2}`;
-const isHeader = variant === 'header';
 ---
-{isHeader
-  ? (
-    <span class="avm" aria-hidden="true">
-      <span class="av">
-        <span class="av-fb">S</span>
-        <img src={src} width={size} height={height} alt="Sierra" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" />
-      </span>
-    </span>
-  )
-  : (
-    <span class="av ph">
-      <span class="av-fb" aria-hidden="true">S</span>
-      <img src={src} width={size} height={height} alt="Sierra" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.setAttribute('role','img');this.parentNode.setAttribute('aria-label','Sierra');this.remove()" />
-    </span>
-  )}
+<span class="av ph">
+  <span class="av-fb" aria-hidden="true">S</span>
+  <img src={src} width={size} height={size} alt="Sierra" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.setAttribute('role','img');this.parentNode.setAttribute('aria-label','Sierra');this.remove()" />
+</span>

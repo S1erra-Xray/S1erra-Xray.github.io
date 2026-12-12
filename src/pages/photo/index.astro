@@ -1,4 +1,5 @@
 ---
+import Shape from '../../components/Shape.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryGrid from '../../components/GalleryGrid.astro';
 import DriveGallery from '../../components/DriveGallery.astro';
@@ -11,20 +12,20 @@ import { demoItems } from '../../lib/demo';
 ---
 <BaseLayout
   section="photo"
-  toc={[{ id: 'gallery-h', label: 'Работы' }, { id: 'poses-h', label: 'Позы для съёмки' }]}
+  toc={[{ id: 'gallery-h', label: 'Работы' }]}
   title="Sierra — фотограф"
-  description="Фотографии Sierra и подборка референсов поз для съёмок."
+  description="Фотографии Sierra: портреты и репортаж."
   ogImageAlt="S1erra Xray — фотограф"
 >
   <section class="hero">
     <p class="eyebrow">Контактный лист</p>
     <h1>{sections.photo.slogan}</h1>
     <p class="lead">{sections.photo.lead}</p>
-    <p class="cta"><Button href="#gallery">Галерея</Button><Button href="/photo/poses" variant="secondary">Подборка поз →</Button></p>
+    <p class="cta"><Button href="#gallery">Галерея</Button></p>
   </section>
 
   <section id="gallery" class="sec" aria-labelledby="gallery-h">
-    <h2 id="gallery-h"><span class="idx">01</span>Работы</h2>
+    <h2 id="gallery-h"><Shape index={0} />Работы</h2>
     {driveConfigured
       ? <DriveGallery folderId={photoConfig.folderId} apiKey={photoConfig.apiKey} pageSize={photoConfig.pageSize} albums={photoConfig.albums} />
       : <>
@@ -33,11 +34,6 @@ import { demoItems } from '../../lib/demo';
         </>}
   </section>
 
-  <section id="poses" class="sec" aria-labelledby="poses-h">
-    <h2 id="poses-h"><span class="idx">02</span>Позы для съёмки</h2>
-    <p>Готовитесь к съёмке? Посмотрите подборку референсов поз.</p>
-    <Button href="/photo/poses" variant="secondary">Открыть подборку</Button>
-  </section>
   <Lightbox />
 </BaseLayout>
 <style>

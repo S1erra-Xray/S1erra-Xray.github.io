@@ -1,0 +1,16 @@
+---
+interface Props { index?: number }
+const { index = 0 } = Astro.props;
+const n = ((index % 6) + 6) % 6;
+---
+<svg class="shape" viewBox="0 0 10 10" width="0.65em" height="0.65em" aria-hidden="true" focusable="false">
+  {n === 0 && <circle cx="5" cy="5" r="4.5" fill="currentColor" />}
+  {n === 1 && <rect x="0.75" y="0.75" width="8.5" height="8.5" fill="currentColor" />}
+  {n === 2 && <polygon points="5,0.5 9.6,9.2 0.4,9.2" fill="currentColor" />}
+  {n === 3 && <polygon points="5,0 10,5 5,10 0,5" fill="currentColor" />}
+  {n === 4 && <path d="M3.9 0.5h2.2v3.4h3.4v2.2H6.1v3.4H3.9V6.1H0.5V3.9h3.4z" fill="currentColor" />}
+  {n === 5 && <circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="2" />}
+</svg>
+<style>
+  .shape { flex: none; color: var(--accent); align-self: center; }
+</style>

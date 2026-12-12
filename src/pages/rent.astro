@@ -1,4 +1,5 @@
 ---
+import Shape from '../components/Shape.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Card from '../components/Card.astro';
@@ -54,14 +55,14 @@ const steps = [
   </section>
 
   <section id="services" class="sec" aria-labelledby="services-h">
-    <h2 id="services-h"><span class="idx">01</span>Услуги</h2>
+    <h2 id="services-h"><Shape index={0} />Услуги</h2>
     <ul class="rows">
       {services.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
     </ul>
   </section>
 
   <section id="platforms" class="sec" aria-labelledby="platforms-h">
-    <h2 id="platforms-h"><span class="idx">02</span>Площадки</h2>
+    <h2 id="platforms-h"><Shape index={1} />Площадки</h2>
     <ul class="rows">
       {platforms.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
       <li><strong>Авито / Островок <Badge kind="placeholder" /></strong><span>Шаблон: здесь можно добавить другие площадки, с которыми вы работаете.</span></li>
@@ -69,7 +70,7 @@ const steps = [
   </section>
 
   <section id="cases" class="sec" aria-labelledby="cases-h">
-    <h2 id="cases-h"><span class="idx">03</span>Кейсы</h2>
+    <h2 id="cases-h"><Shape index={2} />Кейсы</h2>
     <p class="note">Ниже — демонстрационные примеры формата. Реальные цифры будут добавлены после согласования с собственниками.</p>
     <div class="cases">
       {cases.map((c) => (
@@ -90,7 +91,7 @@ const steps = [
   </section>
 
   <section id="process" class="sec" aria-labelledby="process-h">
-    <h2 id="process-h"><span class="idx">04</span>Как я работаю</h2>
+    <h2 id="process-h"><Shape index={3} />Как я работаю</h2>
     <ol class="steps">
       {steps.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
     </ol>

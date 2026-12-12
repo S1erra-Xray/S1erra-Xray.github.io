@@ -1,6 +1,6 @@
 # S1erra-Xray.github.io
 
-Портфолио на Astro (дизайн «Чертёж»): хаб `/`, разделы `/dev`, `/photo` (+ `/photo/poses`), `/rent` и блог `/blog` (+ `/rss.xml`, `/sitemap-index.xml`). Статический сайт для GitHub Pages: <https://s1erra-xray.github.io>.
+Портфолио на Astro (дизайн «Чертёж»): хаб `/`, разделы `/dev`, `/photo`, `/rent` и блог `/blog` (+ `/rss.xml`, `/sitemap-index.xml`). Статический сайт для GitHub Pages: <https://s1erra-xray.github.io>.
 
 Стек: Astro, TypeScript 6 (`astro check` пока не поддерживает TS 7), pnpm, Content Collections. Бэкенда и форм нет.
 
@@ -11,11 +11,11 @@ pnpm install
 pnpm dev          # локальный сервер
 pnpm build        # сборка в dist/
 pnpm check        # astro check (типы)
-pnpm test         # vitest: drive.ts, атрибуция поз, выборка постов блога
+pnpm test         # vitest: drive.ts, выборка постов блога
 node scripts/gen-og.mjs   # перегенерировать public/og/*.png (1200×630)
 ```
 
-Сборка работает без ключей: галерея `/photo` показывает демо-заглушки, `/photo/poses` берёт фото из Openverse. Сбой сети или лимит API (429) не роняет сборку — категория остаётся пустой.
+Сборка работает без ключей: галерея `/photo` показывает демо-заглушки. Сборка не требует сетевых ключей.
 
 ## Как добавить проект (`/dev`)
 
@@ -76,16 +76,6 @@ node scripts/gen-og.mjs   # перегенерировать public/og/*.png (12
 
 Вся логика URL Drive — в `src/lib/drive.ts`, параметры (размер порции, альбомы) — в `src/config/photo.ts`. Фото грузятся порциями (кнопка «Показать ещё» + IntersectionObserver), миниатюры `loading=lazy`.
 
-## Позы (`/photo/poses`)
-
-Только официальные API фотостоков, на этапе сборки. Категории и англоязычные запросы — `src/config/poses.ts`.
-
-- `PEXELS_API_KEY` — ключ Pexels API;
-- `UNSPLASH_ACCESS_KEY` — Access Key Unsplash (demo-лимит 50 запросов/час: сборка делает не более одного запроса на категорию-источник);
-- без ключей (или при ошибке) — Openverse (CC), ключ не нужен.
-
-Задайте их в Settings → Secrets and variables → Actions → **Secrets**. Ключи читаются только в сборке и не попадают в `dist/` (проверка: `grep -rE "PEXELS_API_KEY|UNSPLASH_ACCESS_KEY" dist` — пусто). Фото подключаются ссылками на CDN источников, в репозиторий ничего не скачивается; у каждого фото видна атрибуция (Unsplash — со ссылками `utm_source/utm_medium=referral`). Unsplash `download_location` не вызывается осознанно: фото только показываются по hotlink-ссылкам, не скачиваются.
-
 ## Контакты
 
 Редактируйте `src/config/contacts.ts` (Telegram, WhatsApp, e-mail) и поставьте `isPlaceholder: false` — пометка «заглушки» исчезнет.
@@ -93,7 +83,7 @@ node scripts/gen-og.mjs   # перегенерировать public/og/*.png (12
 ## Публикация на GitHub Pages
 
 1. Settings → Pages → **Source: GitHub Actions**.
-2. Workflow `.github/workflows/deploy.yml` запускается при push в `main`, вручную и раз в сутки (обновление подборки поз).
+2. Workflow `.github/workflows/deploy.yml` запускается при push в `main` и вручную.
 
 ## Версионирование
 

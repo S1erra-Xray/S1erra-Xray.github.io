@@ -1,10 +1,10 @@
 ---
-interface Props { id?: string; eyebrow?: string; level?: 2 | 3 }
-const { id, eyebrow, level = 2 } = Astro.props;
+interface Props { id?: string; eyebrow?: string; level?: 2 | 3; idx?: string }
+const { id, eyebrow, level = 2, idx } = Astro.props;
 const H = `h${level}` as 'h2' | 'h3';
 ---
 <div class="sh">
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <H id={id}><slot /></H>
+  <H id={id}>{idx && <span class="idx">{idx}</span>}<slot /></H>
 </div>
-<style>.sh :global(h2), .sh :global(h3) { margin-bottom: var(--space-4); } .sh { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }</style>
+<style>.sh { scroll-margin-top: 5rem; }</style>

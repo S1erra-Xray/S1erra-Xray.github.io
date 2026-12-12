@@ -1,80 +1,44 @@
-/* Design tokens. Совместимо с Tailwind v4 @theme (имена --color-*, --font-*, --space-*),
-   но Tailwind не обязателен. Единая тема для всех разделов (BaseLayout).
-   Тема цвета: авто по prefers-color-scheme; принудительно — <html data-theme="light|dark">. */
+/* Design tokens — концепция «Чертёж» (макет A: projects/design-sierra/variants/a-blueprint).
+   Тема: prefers-color-scheme; принудительно — <html data-theme="light|dark">. */
 
 :root {
-  /* --- Шрифты: системные, без внешних запросов --- */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-heading: var(--font-display);
 
-  /* --- Шкала размеров (fluid, mobile first) --- */
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-base: 1.0625rem;
-  --text-lg: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
-  --text-xl: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
-  --text-2xl: clamp(1.8rem, 1.4rem + 2vw, 2.8rem);
-  --text-3xl: clamp(2.2rem, 1.5rem + 3.5vw, 4rem);
+  --bg: #f2efe8; --surface: #faf8f3; --text: #1b1c1e; --muted: #55564f; --line: #c9c5b8;
+  --accent: #a8420f; --accent-ink: #ffffff; --accent-soft: #ebdccf;
+  --mat: #e4e2dd; --mat-line: #b9b7b0; /* нейтральное паспарту для фото */
+  --warn-bg: #fff3cd; --warn-fg: #5c4400;
 
-  --leading-tight: 1.15;
-  --leading-normal: 1.6;
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2.5rem; --space-7: 4rem; --space-8: 6rem;
+  --radius: 2px; --radius-pill: 999px; --tap: 2.75rem; --toc-w: 15rem; --maxw: 72rem;
+  --header-h: 3.75rem; --border-w: 1px; --gallery-gap: var(--space-4);
 
-  /* --- Пространство (шаг 4px) --- */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4.5rem;
-  --space-9: 6.5rem;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1.0625rem; --text-lg: 1.2rem;
+  --text-xl: 1.5rem; --text-2xl: clamp(1.9rem, 4vw, 2.6rem); --text-hero: clamp(2.3rem, 7vw, 4.6rem);
 
-  --container: 72rem;
-  --container-wide: 96rem; /* галереи */
-  --toc-width: 15rem;
-  --header-h: 3.5rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
-  --tap: 2.75rem;          /* 44px — минимальная зона нажатия */
-
-  --radius: 0.5rem;
-  --radius-lg: 0.875rem;
-  --border-w: 1px;
+  /* алиасы для компонентов волн 1–2 */
+  --fg: var(--text);
+  --border: var(--text);
+  --accent-fg: var(--accent-ink);
+  --radius-card: var(--radius);
   --focus-ring: 3px solid var(--accent);
   --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
-  --dur: 160ms;
-
-  /* --- Семантические цвета (значения задаёт раздел ниже) --- */
-  --bg: #f6f5f2;
-  --surface: #ffffff;
-  --fg: #1b1b1f;
-  --muted: #5a5a63;
-  --border: #dcdad4;
-  --accent: #0f6b5c;
-  --accent-fg: #ffffff;
-  --warn-bg: #fff3cd;
-  --warn-fg: #5c4400;
-
-  /* --- Типографика раздела (переопределяется) --- */
-  --font-body: var(--font-sans);
-  --font-heading: var(--font-serif);
-  --heading-weight: 600;
-  --heading-tracking: -0.01em;
-  --radius-card: var(--radius);
-  --gallery-gap: var(--space-3);
+  --dur: 120ms;
 }
 
-/* ============ Тёмная тема (авто или data-theme="dark") ============ */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #131415; --surface: #1c1d1f; --fg: #ececea; --muted: #a6a6a0;
-    --border: #2e2f31; --accent: #4fd1b5; --accent-fg: #06201a;
-    --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
+    --bg: #131412; --surface: #1b1c19; --text: #ece9e1; --muted: #a9a89f; --line: #3a3b36;
+    --accent: #ff9a62; --accent-ink: #1b1c19; --accent-soft: #3a2a20;
+    --mat: #262626; --mat-line: #3d3d3d; --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #131415; --surface: #1c1d1f; --fg: #ececea; --muted: #a6a6a0;
-  --border: #2e2f31; --accent: #4fd1b5; --accent-fg: #06201a;
-  --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
+  --bg: #131412; --surface: #1b1c19; --text: #ece9e1; --muted: #a9a89f; --line: #3a3b36;
+  --accent: #ff9a62; --accent-ink: #1b1c19; --accent-soft: #3a2a20;
+  --mat: #262626; --mat-line: #3d3d3d; --warn-bg: #3a2f08; --warn-fg: #ffe9a6;
 }

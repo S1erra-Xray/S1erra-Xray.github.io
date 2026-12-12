@@ -2,19 +2,17 @@
 import { nav, SITE_NAME } from '../config/sections';
 const year = new Date().getFullYear();
 ---
-<footer class="ftr">
-  <div class="ftr__in">
-    <nav aria-label="Разделы сайта (подвал)" class="ftr__nav">
-      <a href="/">Главная</a>
-      {nav.map((i) => <a href={i.href}>{i.label}</a>)}
-    </nav>
-    <p class="ftr__copy muted">© {year} {SITE_NAME}. <slot /></p>
-  </div>
+<footer class="site-footer">
+  <nav aria-label="Разделы сайта (подвал)" class="fnav">
+    <a href="/">Главная</a>
+    {nav.map((i) => <a href={i.href}>{i.label}</a>)}
+    <a href="/rss.xml">RSS</a>
+  </nav>
+  <p class="mono copy">© {year} {SITE_NAME}. <slot /></p>
 </footer>
 <style>
-  .ftr { border-top: var(--border-w) solid var(--border); padding-block: var(--space-6); margin-top: var(--space-8); font-size: var(--text-sm); }
-  .ftr__in { max-width: var(--container-wide); margin-inline: auto; padding-inline: var(--gutter); }
-  .ftr__nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-3); }
-  .ftr__nav a { color: var(--fg); display: inline-flex; align-items: center; min-height: var(--tap); }
-  .ftr__copy { margin: 0; }
+  .site-footer { width: 100%; max-width: var(--maxw); margin: auto; padding: var(--space-5) var(--space-4); border-top: 2px solid var(--text); color: var(--muted); font-size: var(--text-sm); }
+  .fnav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-bottom: var(--space-2); }
+  .fnav a { color: var(--text); display: inline-flex; align-items: center; min-height: var(--tap); }
+  .copy { margin: 0; max-width: none; }
 </style>

@@ -13,7 +13,7 @@ const { author, authorUrl, source, sourceUrl, license, licenseUrl, compact = fal
   {license && <>{' · '}{licenseUrl ? <a href={licenseUrl} rel="noopener noreferrer" target="_blank">{license}</a> : license}</>}
 </p>
 <style>
-  .attr { margin: 0; font-size: var(--text-xs); color: var(--muted); }
+  .attr { margin: 0; font: var(--text-xs) var(--font-mono); color: var(--muted); }
   .attr a { color: inherit; }
   .attr--compact { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>

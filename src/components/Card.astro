@@ -1,33 +1,40 @@
 ---
 import Badge from './Badge.astro';
-interface Props { title: string; href?: string; image?: string; imageAlt?: string; tags?: string[]; placeholder?: boolean; external?: boolean }
-const { title, href, image, imageAlt = '', tags = [], placeholder = false, external = false } = Astro.props;
+/** Карточка-чертёж. num — моно-номер («01»), kind: "proj" (нумерованный проект) | "case" (с «планом»). */
+interface Props { title: string; href?: string; image?: string; imageAlt?: string; tags?: string[]; placeholder?: boolean; external?: boolean; num?: string; kind?: 'proj' | 'case' | 'plain' }
+const { title, href, image, imageAlt = '', tags = [], placeholder = false, external = false, num, kind = 'plain' } = Astro.props;
 const extra = href && external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
-<article class="card">
+<article class:list={['card', `card--${kind}`]}>
+  {num && <span class="num mono">{num}</span>}
+  {kind === 'case' && <div class="plan" aria-hidden="true"></div>}
   {image && <img class="card__img" src={image} alt={imageAlt} loading="lazy" decoding="async" />}
-  <div class="card__body">
-    {placeholder && <Badge kind="placeholder" />}
-    <h3 class="card__title">{href ? <a href={href} class="card__link" {...extra}>{title}</a> : title}</h3>
-    <div class="card__text"><slot /></div>
-    {tags.length > 0 && <ul class="card__tags" aria-label="Теги">{tags.map((t) => <li>{t}</li>)}</ul>}
-    <slot name="footer" />
-  </div>
+  {placeholder && <p class="badge-row"><Badge kind="placeholder" /></p>}
+  <h3 class="card__title">{href ? <a href={href} class="card__link" {...extra}>{title}</a> : title}</h3>
+  <div class="card__text"><slot /></div>
+  {tags.length > 0 && <ul class="card__tags" aria-label="Теги">{tags.map((t) => <li>{t}</li>)}</ul>}
+  <slot name="footer" />
 </article>
 <style>
-  .card {
-    position: relative; display: flex; flex-direction: column; background: var(--surface);
-    border: var(--border-w) solid var(--border); border-radius: var(--radius-card); overflow: hidden;
-    transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
-  }
-  .card:hover, .card:focus-within { border-color: var(--accent); }
+  .card { position: relative; background: var(--surface); border: 1px solid var(--line); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+  .card:hover, .card:focus-within { border-color: var(--text); }
+  .card--plain, .card--case { border-color: var(--text); }
+  .card--plain::before, .card--plain::after { content: "+"; position: absolute; font: var(--text-sm) var(--font-mono); color: var(--accent); }
+  .card--plain::before { top: 0.4rem; left: 0.5rem; }
+  .card--plain::after { bottom: 0.4rem; right: 0.5rem; }
+  .card--proj { display: grid; grid-template-columns: 3rem 1fr; column-gap: var(--space-4); row-gap: var(--space-3); }
+  .card--proj > * { grid-column: 2; }
+  .card--proj > .num { grid-column: 1; grid-row: 1 / 5; color: var(--accent); }
+  .card--proj .card__title { font-family: var(--font-mono); font-size: 1.2rem; }
+  .plan { height: 5rem; border: 2px solid var(--text);
+    background: linear-gradient(var(--text), var(--text)) 38% 0 / 2px 62% no-repeat, linear-gradient(var(--text), var(--text)) 38% 62% / 45% 2px no-repeat, var(--accent-soft); }
+  .badge-row { margin: 0; }
   .card__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-  .card__body { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); flex: 1; }
-  .card__title { font-size: var(--text-lg); margin: 0; }
+  .card__title { font-size: var(--text-xl); margin: 0; }
   .card__link { color: inherit; text-decoration: none; }
-  .card__link::after { content: ""; position: absolute; inset: 0; } /* вся карточка кликабельна */
+  .card__link::after { content: ""; position: absolute; inset: 0; }
   .card__text { color: var(--muted); font-size: var(--text-sm); }
   .card__text :global(p) { margin: 0 0 var(--space-2); }
   .card__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: auto 0 0; padding: 0; }
-  .card__tags li { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); border: var(--border-w) solid var(--border); padding: 0.1rem 0.5rem; border-radius: 999px; }
+  .card__tags li { font: var(--text-sm) var(--font-mono); border: 1px solid var(--text); padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); background: var(--surface); color: var(--text); }
 </style>

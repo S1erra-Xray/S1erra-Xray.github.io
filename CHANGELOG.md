@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-12
+
+### Added
+- Переключатель светлой/тёмной темы в шапке (по умолчанию — системная, выбор хранится в `localStorage`, без мигания при загрузке).
+
+### Changed
+- Шапка без нумерации разделов, пункты разделены «|».
+- Слоганы в шапках разделов Разработчик и Фотограф.
+
+### Fixed
+- Лаги при прокрутке: миллиметровка вынесена в композитный слой без `background-attachment: fixed` и полупрозрачного оверлея, `content-visibility` для карточек галереи, плавный скролл только без `prefers-reduced-motion`.
+
 ## [0.2.0] - 2026-12-12
 
 ### Added
@@ -32,6 +44,7 @@
 - Подборка поз из Pexels/Unsplash с fallback на Openverse и атрибуцией.
 - OG-картинки и favicon, workflow деплоя на GitHub Pages, `docker-compose.demo.yml`.
 
-[Unreleased]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/S1erra-Xray/S1erra-Xray.github.io/releases/tag/v0.1.0

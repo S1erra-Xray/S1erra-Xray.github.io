@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
+import { sections } from '../config/sections';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const stack = [
@@ -20,8 +21,8 @@ const stack = [
 >
   <section class="hero">
     <p class="eyebrow">$ whoami</p>
-    <h1>S1erra Xray — разработчик</h1>
-    <p>Python и TypeScript: десктопные приложения с GUI, парсеры, интеграции с Telegram, интерфейсы и прототипы.</p>
+    <h1>{sections.dev.slogan}</h1>
+    <p>{sections.dev.lead}</p>
     <p class="cta">
       <Button href="#projects">Проекты</Button>
       <Button href="https://github.com/S1erra-Xray" variant="secondary" external>GitHub</Button>

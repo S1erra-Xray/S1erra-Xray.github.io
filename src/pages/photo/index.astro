@@ -5,6 +5,7 @@ import DriveGallery from '../../components/DriveGallery.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import Badge from '../../components/Badge.astro';
 import Button from '../../components/Button.astro';
+import { sections } from '../../config/sections';
 import { driveConfigured, photoConfig } from '../../config/photo';
 import { demoItems } from '../../lib/demo';
 ---
@@ -17,8 +18,8 @@ import { demoItems } from '../../lib/demo';
 >
   <section class="hero">
     <p class="eyebrow">Контактный лист</p>
-    <h1>Фотография</h1>
-    <p class="lead">Портреты и репортаж. Съёмки по договорённости.</p>
+    <h1>{sections.photo.slogan}</h1>
+    <p class="lead">{sections.photo.lead}</p>
     <p class="cta"><Button href="#gallery">Галерея</Button><Button href="/photo/poses" variant="secondary">Подборка поз →</Button></p>
   </section>
 

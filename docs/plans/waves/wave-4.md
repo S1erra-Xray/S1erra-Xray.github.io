@@ -1,6 +1,6 @@
 # Волна 4 — RU/EN локализация, /rent → /manager
 
-Статус: в работе · начата 2026-12-12
+Статус: завершена · начата 2026-12-12
 
 Branching: model=gitflow, base=develop, pr-target=develop, branch=feature/wave-4-i18n, sync=merge с develop. Релиз в main не делается (решает пользователь после превью). Версия package.json не меняется.
 
@@ -31,16 +31,26 @@ Tester: нет — статический сайт; проверка grep по d
 Релиз в main, смена версии, новые языки, переименование коллекции cases, OG-картинки.
 
 ## Задачи волны
-### W4-A — i18n-ядро, страницы, переключатель, редиректы, SEO, /manager, переводы, README/CHANGELOG ⏳
+### W4-A — i18n-ядро, страницы, переключатель, редиректы, SEO, /manager, переводы, README/CHANGELOG ✅
 Исполнитель: writer · Зависит от: — · Файлы: astro.config.mjs, src/i18n/*, src/pages/**, src/layouts/*, src/components/*, src/config/*, src/content/**, src/content.config.ts, src/lib/blog.ts, tests/*, README.md, CHANGELOG.md
 Контракт: см. Глобальные ограничения.
 DoD: `pnpm check`, `pnpm test`, `pnpm build` без ошибок; dist содержит ru/ en/ index, dev, photo, manager, blog/hello-world, rss.xml (ru, en, корневой), редиректы /rent /dev /blog/hello-world.
 
-### W4-B — ревью code-reviewer ⏳
-Зависит от: W4-A.
+### W4-B — favicon в тёмном квадрате ✅
+Исполнитель: writer · Файлы: public/favicon.svg (коммит 735c383, слит).
+
+### W4-C — слеш в шапке в тёмном квадрате ✅
+Исполнитель: writer · Файлы: src/components/SiteHeader.astro, CHANGELOG.md (d5925dd).
+
+### W4-D — ревью code-reviewer и правки ✅
+Вердикт: approve, блокеров нет. Исправлено (2f50521): цели редиректов со слэшем и абсолютный canonical, channel link RSS по языку, x-default/canonical корня, запись localStorage 'lang' на любой языковой странице, заметка в README о редиректах блога. Принято без правок: переименование og/rent.png → manager.png.
 
 ## Порядок выполнения
 W4-A → code-reviewer → правки → регрессия coordinator → PR → merge в develop → demo-превью.
 
 ## Итоги волны
-(заполняется по завершении)
+- Коммиты: bed13b0, 35dbb12, 1ad294e, 2cb6d05 (i18n), 735c383 (favicon), d5925dd (слеш), 2f50521 (правки ревью).
+- Регрессия coordinator на 2f50521: `pnpm check` 0/0/0; `pnpm test` 18/18; `pnpm build` 18 страниц, exit 0.
+- dist: ru|en/{index,dev,photo,manager,blog/hello-world}, ru/rss.xml, en/rss.xml, rss.xml; редиректы /rent→/ru/manager/, /dev, /photo, /blog, /blog/hello-world, /blog/tags/*; /rent встречается только в dist/rent/index.html; кириллицы в dist/en нет (0 файлов).
+- Отклонения: /404 — одна страница на оба языка; `astro preview` в sandbox не стартует — /ru и /ru/ проверены через http.server (301 → /ru/, 200); en-цитата в «Обо мне» переведена.
+- Не проверено на живом GitHub Pages: редирект /rent. Релиз в main и версия не тронуты.

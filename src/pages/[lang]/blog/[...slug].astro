@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { formatDate, isoDate, postNumber, postSlug, postsInLang, publishedSorted, translationOf } from '../../../lib/blog';
 import { locales, t, type Lang } from '../../../i18n/index';
 import { localeUrl } from '../../../i18n/url';
+import { SITE_URL } from '../../../config/site';
 
 export async function getStaticPaths() {
   const everything = await getCollection('blog');
@@ -28,8 +29,21 @@ const slug = postSlug(post.id);
 const alternates = Object.fromEntries(
   locales.filter((l) => l === lang || translationOf(everything, post.id, l)).map((l) => [l, `/blog/${slug}`]),
 );
+const postJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  url: `${SITE_URL}/${lang}/blog/${slug}`,
+  datePublished: isoDate(pubDate),
+  ...(updatedDate && { dateModified: isoDate(updatedDate) }),
+  ...(cover && { image: new URL(cover, SITE_URL).href }),
+  inLanguage: lang,
+  author: { '@type': 'Person', name: 'Sierra', url: SITE_URL },
+};
 ---
 <BaseLayout lang={lang} section="blog" title={`${title} — ${d.blog.postTitleSuffix}`} description={description} ogType="article" ogImageAlt={title} toc={toc} alternates={alternates} switchFallback="/blog">
+  <script type="application/ld+json" set:html={JSON.stringify(postJsonLd)} slot="head" />
   <article>
     <header class="hero">
       <p class="eyebrow mono"><a href={localeUrl(lang, '/blog')}>{d.nav.blog}</a> · № {postNumber(all, post.id)}</p>

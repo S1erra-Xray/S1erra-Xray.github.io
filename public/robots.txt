@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://s1erra-xray.github.io/sitemap-index.xml

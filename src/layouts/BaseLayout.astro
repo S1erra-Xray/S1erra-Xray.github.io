@@ -1,5 +1,5 @@
 ---
-import { TAB_TITLE } from '../config/site';
+import { githubLogin } from '../config/site';
 import { locales, ogLocale, stripLang, t, type Lang } from '../i18n/index';
 import { localeUrl } from '../i18n/url';
 import '../styles/global.css';
@@ -7,6 +7,9 @@ import type { SectionId } from '../config/sections';
 import SiteHeader from '../components/SiteHeader.astro';
 import TocSidebar, { type TocItem } from '../components/TocSidebar.astro';
 import Footer from '../components/Footer.astro';
+import { contacts } from '../config/contacts';
+// Самая востребованная гарнитура/вес (текст body на всех страницах): preload с реальным хешированным URL из сборки.
+import bodyFontUrl from '@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2?url';
 
 export interface Props {
   /** Язык страницы: <html lang>, словарь, hreflang. */
@@ -38,16 +41,26 @@ const alt = alternates ?? Object.fromEntries(locales.map((l) => [l, here]));
 const hreflangs = locales.filter((l) => alt[l] !== undefined).map((l) => ({ l, href: new URL(localeUrl(l, alt[l]), site).href }));
 const switchHrefs = Object.fromEntries(locales.map((l) => [l, localeUrl(l, alt[l] ?? switchFallback)])) as Record<Lang, string>;
 const xDefault = hreflangs.find((h) => h.l === 'ru') ?? hreflangs[0];
+// JSON-LD: WebSite + Person (на всех страницах — сайт целиком принадлежит одному человеку).
+const sameAs = [`https://github.com/${githubLogin}`, `https://t.me/${contacts.telegram.handle}`];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', url: site.href, name: 'Sierra', inLanguage: locales },
+    { '@type': 'Person', name: 'Sierra', url: site.href, sameAs },
+  ],
+};
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{TAB_TITLE}</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    <link rel="preload" as="font" type="font/woff2" href={bodyFontUrl} crossorigin />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" id="theme-color" content="#f2efe8" />
     <script is:inline>
@@ -81,6 +94,7 @@ const xDefault = hreflangs.find((h) => h.l === 'ru') ?? hreflangs[0];
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <slot name="head" />
   </head>
   <body>
